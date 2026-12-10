@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 516" width="560" height="516" role="img" aria-labelledby="fig-title fig-desc" font-family="Helvetica, Arial, sans-serif">
+  <title id="fig-title">Figure 13.1. The three personas, and what each one may not do</title>
+  <desc id="fig-desc">From the top down. The Planner writes the spec delta and may not write code. At Gate 1, a person approves what to build, including the spec delta. After Gate 1, the Builder writes the code and the tests and may not change the spec. The Planner and the Builder share the same business context, but never the same session. The Verifier starts in a new session and shares no notes with them. It checks the feature against the spec and may not write code. A failure goes back to the Planner, and then to Gate 1, where a person approves the new spec delta. A pass goes to Gate 2, where a person approves the release.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#B91C1C"/>
+    </marker>
+  </defs>
+
+  <!-- The Planner: an AI agent, drawn as a blue rounded box. It works before Gate 1. -->
+  <rect x="170" y="16" width="220" height="64" rx="12" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="280" y="38" text-anchor="middle" font-size="15" font-weight="bold" fill="#1E3A8A">Planner</text>
+  <text x="280" y="56" text-anchor="middle" font-size="12" fill="#1E3A8A">writes the spec delta</text>
+  <text x="280" y="72" text-anchor="middle" font-size="12" font-weight="bold" fill="#1E3A8A">may not write code</text>
+  <line x1="280" y1="80" x2="280" y2="106" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Gate 1: a person, drawn as an amber diamond -->
+  <polygon points="280,108 320,148 280,188 240,148" fill="#FEF3C7" stroke="#B45309" stroke-width="3"/>
+  <text x="280" y="153" text-anchor="middle" font-size="14" font-weight="bold" fill="#78350F">Gate 1</text>
+  <text x="330" y="144" font-size="13" font-weight="bold" fill="#78350F">A person approves</text>
+  <text x="330" y="160" font-size="13" font-weight="bold" fill="#78350F">what to build</text>
+  <line x1="280" y1="188" x2="280" y2="214" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- The Builder: an AI agent, drawn as a blue rounded box -->
+  <rect x="170" y="216" width="220" height="64" rx="12" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="280" y="238" text-anchor="middle" font-size="15" font-weight="bold" fill="#1E3A8A">Builder</text>
+  <text x="280" y="256" text-anchor="middle" font-size="12" fill="#1E3A8A">writes the code and tests</text>
+  <text x="280" y="272" text-anchor="middle" font-size="12" font-weight="bold" fill="#1E3A8A">may not change the spec</text>
+  <line x1="280" y1="280" x2="280" y2="328" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- The Planner and the Builder share context, never a session -->
+  <line x1="156" y1="16" x2="156" y2="280" stroke="#334155" stroke-width="1.5"/>
+  <line x1="150" y1="16" x2="162" y2="16" stroke="#334155" stroke-width="1.5"/>
+  <line x1="150" y1="280" x2="162" y2="280" stroke="#334155" stroke-width="1.5"/>
+  <text x="146" y="132" text-anchor="end" font-size="12" fill="#334155">same business</text>
+  <text x="146" y="148" text-anchor="end" font-size="12" fill="#334155">context, never</text>
+  <text x="146" y="164" text-anchor="end" font-size="12" fill="#334155">the same session</text>
+
+  <!-- The Verifier: an AI agent in a new session, with no notes from the two above -->
+  <rect x="170" y="330" width="220" height="64" rx="12" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="280" y="352" text-anchor="middle" font-size="15" font-weight="bold" fill="#1E3A8A">Verifier</text>
+  <text x="280" y="370" text-anchor="middle" font-size="12" fill="#1E3A8A">checks the feature against the spec</text>
+  <text x="280" y="386" text-anchor="middle" font-size="12" font-weight="bold" fill="#1E3A8A">may not write code</text>
+  <text x="160" y="356" text-anchor="end" font-size="12" fill="#334155">new session,</text>
+  <text x="160" y="372" text-anchor="end" font-size="12" fill="#334155">no shared notes</text>
+
+  <!-- A failure goes back to the Planner, then to Gate 1: red and dashed -->
+  <path d="M 390 362 L 476 362 L 476 48 L 394 48" fill="none" stroke="#B91C1C" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow-red)"/>
+  <text x="484" y="216" font-size="12" font-weight="bold" fill="#7F1D1D">fails:</text>
+  <text x="484" y="232" font-size="12" fill="#7F1D1D">back to</text>
+  <text x="484" y="248" font-size="12" fill="#7F1D1D">the Planner</text>
+  <text x="484" y="264" font-size="12" fill="#7F1D1D">then Gate 1</text>
+
+  <!-- A pass goes to Gate 2 -->
+  <line x1="280" y1="394" x2="280" y2="414" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="288" y="410" font-size="12" font-weight="bold" fill="#15803D">passes</text>
+  <polygon points="280,416 320,456 280,496 240,456" fill="#FEF3C7" stroke="#B45309" stroke-width="3"/>
+  <text x="280" y="461" text-anchor="middle" font-size="14" font-weight="bold" fill="#78350F">Gate 2</text>
+  <text x="330" y="452" font-size="13" font-weight="bold" fill="#78350F">A person approves</text>
+  <text x="330" y="468" font-size="13" font-weight="bold" fill="#78350F">the release</text>
+</svg>

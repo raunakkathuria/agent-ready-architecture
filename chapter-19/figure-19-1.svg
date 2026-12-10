@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 690" width="600" height="690" role="img" aria-labelledby="fig-title fig-desc" font-family="Helvetica, Arial, sans-serif">
+  <title id="fig-title">Figure 19.1. The one-shot build, step by step</title>
+  <desc id="fig-desc">The five steps of a one-shot build, from the top down, inside a frame. Step 1: a person writes the problem statement. Step 2: a council of agents makes, attacks, defends and judges the design, and gives the design and the build plan. Step 3: a person approves the plan, which stands in for Gate 1. Step 4: the Builder and the principal, both agents, build one step of the plan from the specs and the decision log, with two checks. Step 5: a person approves the pull request and merges the step. The next step goes back to step 4. After the last step, the result is the first version. Below the frame, the specs of the first version become the living spec, and later changes are spec deltas on the line of Part 2.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#334155"/>
+    </marker>
+  </defs>
+
+  <!-- The frame marks the one-shot build -->
+  <rect x="20" y="6" width="560" height="590" rx="10" fill="none" stroke="#94A3B8" stroke-width="1.5"/>
+  <text x="36" y="30" font-size="13" font-weight="bold" fill="#0F172A">One-shot build</text>
+
+  <!-- Step 1: a person writes the problem statement -->
+  <text x="70" y="62" text-anchor="middle" font-size="18" font-weight="bold" fill="#64748B">1</text>
+  <polygon points="300,16 340,56 300,96 260,56" fill="#FEF3C7" stroke="#B45309" stroke-width="2.5"/>
+  <text x="300" y="61" text-anchor="middle" font-size="14" font-weight="bold" fill="#78350F">Person</text>
+  <text x="352" y="52" font-size="13" fill="#78350F">writes the problem</text>
+  <text x="352" y="68" font-size="13" fill="#78350F">statement</text>
+  <line x1="300" y1="96" x2="300" y2="124" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Step 2: the council designs -->
+  <text x="70" y="158" text-anchor="middle" font-size="18" font-weight="bold" fill="#64748B">2</text>
+  <rect x="190" y="126" width="220" height="52" rx="12" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="300" y="147" text-anchor="middle" font-size="14" font-weight="bold" fill="#1E3A8A">Council of agents</text>
+  <text x="300" y="166" text-anchor="middle" font-size="12" fill="#1E3A8A">make, attack, defend, judge</text>
+  <line x1="300" y1="178" x2="300" y2="214" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="308" y="200" font-size="12" fill="#0F172A">design and build plan</text>
+
+  <!-- Step 3: a person approves the plan -->
+  <text x="70" y="262" text-anchor="middle" font-size="18" font-weight="bold" fill="#64748B">3</text>
+  <polygon points="300,216 340,256 300,296 260,256" fill="#FEF3C7" stroke="#B45309" stroke-width="2.5"/>
+  <text x="300" y="261" text-anchor="middle" font-size="14" font-weight="bold" fill="#78350F">Person</text>
+  <text x="352" y="252" font-size="13" fill="#78350F">approves the plan:</text>
+  <text x="352" y="268" font-size="13" fill="#78350F">it stands in for Gate 1</text>
+  <line x1="300" y1="296" x2="300" y2="332" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="308" y="318" font-size="12" fill="#0F172A">specs and decision log</text>
+
+  <!-- Step 4: agents build one step -->
+  <text x="70" y="366" text-anchor="middle" font-size="18" font-weight="bold" fill="#64748B">4</text>
+  <rect x="190" y="334" width="220" height="52" rx="12" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="300" y="355" text-anchor="middle" font-size="14" font-weight="bold" fill="#1E3A8A">Builder and principal</text>
+  <text x="300" y="374" text-anchor="middle" font-size="12" fill="#1E3A8A">build one step, with two checks</text>
+  <line x1="300" y1="386" x2="300" y2="422" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="308" y="408" font-size="12" fill="#0F172A">pull request</text>
+
+  <!-- Step 5: a person merges the step; the next step goes back to step 4 -->
+  <text x="70" y="470" text-anchor="middle" font-size="18" font-weight="bold" fill="#64748B">5</text>
+  <polygon points="300,424 340,464 300,504 260,464" fill="#FEF3C7" stroke="#B45309" stroke-width="2.5"/>
+  <text x="300" y="469" text-anchor="middle" font-size="14" font-weight="bold" fill="#78350F">Person</text>
+  <text x="352" y="460" font-size="13" fill="#78350F">approves and merges</text>
+  <text x="352" y="476" font-size="13" fill="#78350F">the step</text>
+  <polyline points="260,464 150,464 150,360 188,360" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="144" y="416" text-anchor="end" font-size="12" fill="#0F172A">next step</text>
+
+  <!-- After the last step: the first version -->
+  <line x1="300" y1="504" x2="300" y2="540" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="308" y="526" font-size="12" fill="#0F172A">after the last step</text>
+  <rect x="210" y="542" width="180" height="40" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+  <text x="300" y="567" text-anchor="middle" font-size="14" font-weight="bold" fill="#0F172A">First version</text>
+
+  <!-- Later changes: spec deltas on the line -->
+  <line x1="300" y1="582" x2="300" y2="630" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="308" y="616" font-size="12" fill="#0F172A">its specs become the living spec</text>
+  <rect x="180" y="632" width="240" height="52" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+  <text x="300" y="653" text-anchor="middle" font-size="14" font-weight="bold" fill="#0F172A">Spec deltas</text>
+  <text x="300" y="672" text-anchor="middle" font-size="12" fill="#0F172A">the line of Part 2</text>
+</svg>

@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 500" width="560" height="500" role="img" aria-labelledby="fig-title fig-desc" font-family="Helvetica, Arial, sans-serif">
+  <title id="fig-title">Figure 12.1. Standards written once, and each repo pins one version</title>
+  <desc id="fig-desc">One shared skills repo holds the standards in two versions, with an owner for each rule. Three repos each pin one exact version: the web app and the API pin version 1, and the mobile app pins version 2. Its pin moved in a reviewed pull request. In each repo, an agent reads the standards before it acts, and a CI check runs. The checks in the web app and the mobile app pass. The check in the API fails, because a required standard is missing. The three repos are examples.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#334155"/>
+    </marker>
+  </defs>
+
+  <!-- The shared skills repo: one home for every standard, drawn as a white box with a thick border -->
+  <rect x="20" y="16" width="520" height="96" fill="#FFFFFF" stroke="#0F172A" stroke-width="3.5"/>
+  <text x="280" y="40" text-anchor="middle" font-size="16" font-weight="bold" fill="#0F172A">Shared skills repo</text>
+  <text x="280" y="58" text-anchor="middle" font-size="12" fill="#334155">one owner for each rule</text>
+  <rect x="120" y="68" width="140" height="32" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+  <text x="190" y="89" text-anchor="middle" font-size="13" fill="#0F172A">version 1</text>
+  <rect x="390" y="68" width="140" height="32" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+  <text x="460" y="89" text-anchor="middle" font-size="13" fill="#0F172A">version 2</text>
+
+  <!-- Pins: each repo refers to one exact version -->
+  <line x1="170" y1="100" x2="104" y2="166" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="210" y1="100" x2="276" y2="166" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="460" y1="100" x2="460" y2="166" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="450" y="136" text-anchor="end" font-size="12" fill="#334155">pin moved in a</text>
+  <text x="450" y="151" text-anchor="end" font-size="12" fill="#334155">reviewed pull request</text>
+
+  <!-- Three repos: white boxes -->
+  <rect x="20" y="168" width="160" height="50" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+  <text x="100" y="189" text-anchor="middle" font-size="14" font-weight="bold" fill="#0F172A">Web app</text>
+  <text x="100" y="207" text-anchor="middle" font-size="12" fill="#334155">pins version 1</text>
+  <rect x="200" y="168" width="160" height="50" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+  <text x="280" y="189" text-anchor="middle" font-size="14" font-weight="bold" fill="#0F172A">API</text>
+  <text x="280" y="207" text-anchor="middle" font-size="12" fill="#334155">pins version 1</text>
+  <rect x="380" y="168" width="160" height="50" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+  <text x="460" y="189" text-anchor="middle" font-size="14" font-weight="bold" fill="#0F172A">Mobile app</text>
+  <text x="460" y="207" text-anchor="middle" font-size="12" fill="#334155">pins version 2</text>
+
+  <line x1="100" y1="218" x2="100" y2="240" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="280" y1="218" x2="280" y2="240" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="460" y1="218" x2="460" y2="240" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- An agent in each repo: blue rounded boxes -->
+  <rect x="30" y="242" width="140" height="48" rx="12" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="100" y="262" text-anchor="middle" font-size="14" font-weight="bold" fill="#1E3A8A">Agent</text>
+  <text x="100" y="280" text-anchor="middle" font-size="12" fill="#1E3A8A">reads it first</text>
+  <rect x="210" y="242" width="140" height="48" rx="12" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="280" y="262" text-anchor="middle" font-size="14" font-weight="bold" fill="#1E3A8A">Agent</text>
+  <text x="280" y="280" text-anchor="middle" font-size="12" fill="#1E3A8A">reads it first</text>
+  <rect x="390" y="242" width="140" height="48" rx="12" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="460" y="262" text-anchor="middle" font-size="14" font-weight="bold" fill="#1E3A8A">Agent</text>
+  <text x="460" y="280" text-anchor="middle" font-size="12" fill="#1E3A8A">reads it first</text>
+
+  <line x1="100" y1="290" x2="100" y2="312" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="280" y1="290" x2="280" y2="312" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="460" y1="290" x2="460" y2="312" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- A CI check in each repo: gray square boxes -->
+  <rect x="40" y="314" width="120" height="38" fill="#F1F5F9" stroke="#334155" stroke-width="2"/>
+  <text x="100" y="338" text-anchor="middle" font-size="14" fill="#0F172A">CI check</text>
+  <rect x="220" y="314" width="120" height="38" fill="#F1F5F9" stroke="#334155" stroke-width="2"/>
+  <text x="280" y="338" text-anchor="middle" font-size="14" fill="#0F172A">CI check</text>
+  <rect x="400" y="314" width="120" height="38" fill="#F1F5F9" stroke="#334155" stroke-width="2"/>
+  <text x="460" y="338" text-anchor="middle" font-size="14" fill="#0F172A">CI check</text>
+
+  <line x1="100" y1="352" x2="100" y2="374" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="280" y1="352" x2="280" y2="374" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="460" y1="352" x2="460" y2="374" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Results: pass is green and solid; fail is red and dashed -->
+  <rect x="40" y="376" width="120" height="36" rx="18" fill="#DCFCE7" stroke="#15803D" stroke-width="2"/>
+  <text x="100" y="399" text-anchor="middle" font-size="14" font-weight="bold" fill="#14532D">Passes</text>
+  <rect x="200" y="376" width="160" height="50" rx="18" fill="#FEE2E2" stroke="#B91C1C" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="280" y="396" text-anchor="middle" font-size="14" font-weight="bold" fill="#7F1D1D">Fails</text>
+  <text x="280" y="414" text-anchor="middle" font-size="12" fill="#7F1D1D">a required rule is missing</text>
+  <rect x="400" y="376" width="120" height="36" rx="18" fill="#DCFCE7" stroke="#15803D" stroke-width="2"/>
+  <text x="460" y="399" text-anchor="middle" font-size="14" font-weight="bold" fill="#14532D">Passes</text>
+
+  <text x="280" y="470" text-anchor="middle" font-size="13" fill="#334155">Each standard has one home. No repo keeps a copy.</text>
+</svg>

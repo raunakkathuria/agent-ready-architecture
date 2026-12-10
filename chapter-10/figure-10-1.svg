@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 530" width="560" height="530" role="img" aria-labelledby="fig-title fig-desc" font-family="Helvetica, Arial, sans-serif">
+  <title id="fig-title">Figure 10.1. The four parts of product development. Two of them hold your data and your customers' trust</title>
+  <desc id="fig-desc">Product development has four parts. At the top, the Business Layer holds the company's data: specs, business facts, customer data, and goals. It is the first half of the moat. Two build systems, A and B, read the same Business Layer. Either one can be swapped. Both run on a line with stations, checks and two gates. At the bottom, the Verification Layer checks every result. It earns the customers' trust, the second half of the moat. A result that passes ships, and a result that fails is sent back.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#334155"/>
+    </marker>
+  </defs>
+
+  <!-- The Business Layer: the company's data, drawn as a white box with a thick border -->
+  <rect x="60" y="16" width="440" height="82" fill="#FFFFFF" stroke="#0F172A" stroke-width="3.5"/>
+  <text x="280" y="41" text-anchor="middle" font-size="16" font-weight="bold" fill="#0F172A">Business Layer</text>
+  <text x="280" y="62" text-anchor="middle" font-size="13" fill="#334155">specs, facts, customer data, and goals</text>
+  <text x="280" y="84" text-anchor="middle" font-size="13" font-weight="bold" fill="#0F172A">Moat, part 1: your data</text>
+
+  <line x1="200" y1="98" x2="152" y2="136" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="360" y1="98" x2="408" y2="136" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Two build systems: a team's own agents and tools, drawn as blue rounded boxes -->
+  <rect x="40" y="138" width="220" height="52" rx="12" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="150" y="160" text-anchor="middle" font-size="14" font-weight="bold" fill="#1E3A8A">Build system A</text>
+  <text x="150" y="178" text-anchor="middle" font-size="12" fill="#1E3A8A">one team's agents and tools</text>
+  <rect x="300" y="138" width="220" height="52" rx="12" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="410" y="160" text-anchor="middle" font-size="14" font-weight="bold" fill="#1E3A8A">Build system B</text>
+  <text x="410" y="178" text-anchor="middle" font-size="12" fill="#1E3A8A">another team's agents and tools</text>
+  <text x="280" y="210" text-anchor="middle" font-size="12" fill="#334155">Either one can be swapped.</text>
+
+  <line x1="150" y1="190" x2="236" y2="236" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="410" y1="190" x2="324" y2="236" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- The line: drawn as a gray square box -->
+  <rect x="120" y="238" width="320" height="52" fill="#F1F5F9" stroke="#334155" stroke-width="2"/>
+  <text x="280" y="260" text-anchor="middle" font-size="14" font-weight="bold" fill="#0F172A">The line</text>
+  <text x="280" y="278" text-anchor="middle" font-size="12" fill="#334155">stations, checks, and two gates</text>
+  <line x1="280" y1="290" x2="280" y2="314" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- The Verification Layer: agents that did not build the work, drawn as a blue rounded box with a thick border -->
+  <rect x="60" y="316" width="440" height="82" rx="14" fill="#DBEAFE" stroke="#1E3A8A" stroke-width="3.5"/>
+  <text x="280" y="341" text-anchor="middle" font-size="16" font-weight="bold" fill="#1E3A8A">Verification Layer</text>
+  <text x="280" y="362" text-anchor="middle" font-size="13" fill="#1E3A8A">checks that did not build the work</text>
+  <text x="280" y="384" text-anchor="middle" font-size="13" font-weight="bold" fill="#1E3A8A">Moat, part 2: your customers' trust</text>
+
+  <line x1="200" y1="398" x2="164" y2="428" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="360" y1="398" x2="396" y2="428" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- The results: pass is green and solid; fail is red and dashed -->
+  <rect x="70" y="430" width="180" height="38" rx="19" fill="#DCFCE7" stroke="#15803D" stroke-width="2"/>
+  <text x="160" y="454" text-anchor="middle" font-size="14" font-weight="bold" fill="#14532D">Passes: it ships</text>
+  <rect x="310" y="430" width="180" height="38" rx="19" fill="#FEE2E2" stroke="#B91C1C" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="400" y="454" text-anchor="middle" font-size="14" font-weight="bold" fill="#7F1D1D">Fails: sent back</text>
+
+  <text x="280" y="508" text-anchor="middle" font-size="13" fill="#334155">The build systems can change. The data and the checks stay the same.</text>
+</svg>

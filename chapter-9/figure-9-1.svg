@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 712" width="560" height="712" role="img" aria-labelledby="fig-title fig-desc" font-family="Helvetica, Arial, sans-serif">
+  <title id="fig-title">Figure 9.1. From request to production, with the spec updated last</title>
+  <desc id="fig-desc">A request and a bug both enter the line through triage. A bug is also reproduced with a failing test. The Planner writes a spec delta, a change to version N of the living spec. At Gate 1, a person approves what to build, including the spec delta. The delta stays open while it splits into one pull request for each repo it touches, here the web app and the API. Each pull request passes its own checks. At Gate 2 a person approves the release, and the change goes to production. Only then does the delta join the living spec, which becomes version N+1.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#334155"/>
+    </marker>
+  </defs>
+
+  <!-- Two ways in, one triage. Every issue is triaged. Only a bug is reproduced. -->
+  <rect x="60" y="16" width="120" height="40" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+  <text x="120" y="41" text-anchor="middle" font-size="14" fill="#0F172A">Request</text>
+  <rect x="380" y="16" width="120" height="40" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+  <text x="440" y="41" text-anchor="middle" font-size="14" fill="#0F172A">Bug</text>
+  <line x1="120" y1="56" x2="236" y2="78" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="440" y1="56" x2="324" y2="78" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="200" y="80" width="160" height="46" rx="12" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="280" y="100" text-anchor="middle" font-size="14" font-weight="bold" fill="#1E3A8A">Triage</text>
+  <text x="280" y="118" text-anchor="middle" font-size="12" fill="#1E3A8A">sorts each issue</text>
+  <line x1="280" y1="126" x2="280" y2="148" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <line x1="360" y1="112" x2="398" y2="146" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="400" y="146" width="140" height="48" rx="12" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="470" y="166" text-anchor="middle" font-size="14" font-weight="bold" fill="#1E3A8A">Reproduce</text>
+  <text x="470" y="184" text-anchor="middle" font-size="12" fill="#1E3A8A">bugs: a failing test</text>
+  <line x1="400" y1="174" x2="352" y2="174" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Planner: an AI agent, drawn as a blue rounded box. It writes the delta before Gate 1. -->
+  <rect x="210" y="150" width="140" height="48" rx="12" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="280" y="170" text-anchor="middle" font-size="14" font-weight="bold" fill="#1E3A8A">Planner</text>
+  <text x="280" y="188" text-anchor="middle" font-size="12" fill="#1E3A8A">writes the delta</text>
+  <line x1="280" y1="198" x2="280" y2="224" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- The living spec, version N, and the spec delta that changes it: artifacts, drawn as white boxes -->
+  <rect x="20" y="228" width="130" height="48" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+  <text x="85" y="248" text-anchor="middle" font-size="14" font-weight="bold" fill="#0F172A">Living spec</text>
+  <text x="85" y="266" text-anchor="middle" font-size="12" fill="#334155">version N</text>
+  <line x1="150" y1="252" x2="208" y2="252" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="179" y="244" text-anchor="middle" font-size="12" fill="#334155">changes it</text>
+  <rect x="210" y="226" width="140" height="52" fill="#FFFFFF" stroke="#334155" stroke-width="2.5"/>
+  <text x="280" y="248" text-anchor="middle" font-size="14" font-weight="bold" fill="#0F172A">Spec delta</text>
+  <text x="280" y="267" text-anchor="middle" font-size="12" fill="#334155">stays open</text>
+  <line x1="280" y1="278" x2="280" y2="300" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Gate 1: a human gate, drawn as an amber diamond -->
+  <polygon points="280,302 320,342 280,382 240,342" fill="#FEF3C7" stroke="#B45309" stroke-width="2.5"/>
+  <text x="280" y="347" text-anchor="middle" font-size="14" font-weight="bold" fill="#78350F">Gate 1</text>
+  <text x="230" y="338" text-anchor="end" font-size="13" fill="#78350F">A person approves</text>
+  <text x="230" y="354" text-anchor="end" font-size="13" fill="#78350F">what to build</text>
+
+  <!-- One pull request per repo: artifacts -->
+  <text x="20" y="412" font-size="12" fill="#334155">one pull request per repo</text>
+  <line x1="276" y1="378" x2="190" y2="426" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="284" y1="378" x2="370" y2="426" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="120" y="428" width="120" height="40" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+  <text x="180" y="453" text-anchor="middle" font-size="14" fill="#0F172A">Web app</text>
+  <rect x="320" y="428" width="120" height="40" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+  <text x="380" y="453" text-anchor="middle" font-size="14" fill="#0F172A">API</text>
+  <line x1="180" y1="468" x2="180" y2="486" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="380" y1="468" x2="380" y2="486" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Checks: one for each pull request, drawn as gray square boxes -->
+  <rect x="136" y="488" width="88" height="34" fill="#F1F5F9" stroke="#334155" stroke-width="2"/>
+  <text x="180" y="510" text-anchor="middle" font-size="13" fill="#0F172A">Checks</text>
+  <rect x="336" y="488" width="88" height="34" fill="#F1F5F9" stroke="#334155" stroke-width="2"/>
+  <text x="380" y="510" text-anchor="middle" font-size="13" fill="#0F172A">Checks</text>
+  <line x1="180" y1="522" x2="254" y2="564" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="380" y1="522" x2="306" y2="564" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Gate 2: a human gate -->
+  <polygon points="280,540 320,580 280,620 240,580" fill="#FEF3C7" stroke="#B45309" stroke-width="2.5"/>
+  <text x="280" y="585" text-anchor="middle" font-size="14" font-weight="bold" fill="#78350F">Gate 2</text>
+  <text x="230" y="600" text-anchor="end" font-size="13" fill="#78350F">A person approves</text>
+  <text x="230" y="616" text-anchor="end" font-size="13" fill="#78350F">the release</text>
+  <line x1="280" y1="620" x2="280" y2="646" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Release to production, then the spec merges last -->
+  <rect x="215" y="648" width="130" height="40" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+  <text x="280" y="673" text-anchor="middle" font-size="14" fill="#0F172A">Production</text>
+  <line x1="345" y1="668" x2="414" y2="668" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="380" y="690" text-anchor="middle" font-size="12" font-weight="bold" fill="#0F172A">the spec</text>
+  <text x="380" y="704" text-anchor="middle" font-size="12" font-weight="bold" fill="#0F172A">merges last</text>
+  <rect x="416" y="644" width="134" height="48" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+  <text x="483" y="664" text-anchor="middle" font-size="14" font-weight="bold" fill="#0F172A">Living spec</text>
+  <text x="483" y="682" text-anchor="middle" font-size="12" fill="#334155">version N+1</text>
+
+</svg>

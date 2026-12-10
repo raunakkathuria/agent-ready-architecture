@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 700" width="560" height="700" role="img" aria-labelledby="fig-title fig-desc" font-family="Helvetica, Arial, sans-serif">
+  <title id="fig-title">Figure 17.1. People decide at the two gates, and no person decides in between</title>
+  <desc id="fig-desc">The assembly line from Chapter 8, with the band between its two gates marked. A request and a bug both pass triage, and a bug is also reproduced with a failing test. The Planner writes the spec delta. At Gate 1, a person approves what to build, including the spec delta. Between the gates, no person approves anything. The Builder writes the code, and four checks look at the result: the build check, the Verifier, the reviewer and the quality station. In the book's design, once the checks have proven that they work, code may merge on green checks. A manual step in this band is a defect in the line. At Gate 2, a person approves the release to production. Later, a path may earn release without a person at Gate 2, after evidence.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#334155"/>
+    </marker>
+  </defs>
+
+  <!-- Two ways in, one triage. Every issue is triaged. Only a bug is reproduced. -->
+  <rect x="60" y="16" width="120" height="40" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+  <text x="120" y="41" text-anchor="middle" font-size="14" fill="#0F172A">Request</text>
+  <rect x="380" y="16" width="120" height="40" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+  <text x="440" y="41" text-anchor="middle" font-size="14" fill="#0F172A">Bug</text>
+  <line x1="120" y1="56" x2="236" y2="78" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="440" y1="56" x2="324" y2="78" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="200" y="80" width="160" height="46" rx="12" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="280" y="100" text-anchor="middle" font-size="14" font-weight="bold" fill="#1E3A8A">Triage</text>
+  <text x="280" y="118" text-anchor="middle" font-size="12" fill="#1E3A8A">sorts each issue</text>
+  <line x1="280" y1="126" x2="280" y2="140" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <line x1="360" y1="112" x2="398" y2="140" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="400" y="140" width="140" height="48" rx="12" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="470" y="160" text-anchor="middle" font-size="14" font-weight="bold" fill="#1E3A8A">Reproduce</text>
+  <text x="470" y="178" text-anchor="middle" font-size="12" fill="#1E3A8A">bugs: a failing test</text>
+  <line x1="400" y1="166" x2="352" y2="166" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Planner: an AI agent, drawn as a blue rounded box. It writes the spec delta before Gate 1. -->
+  <rect x="210" y="142" width="140" height="48" rx="12" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="280" y="162" text-anchor="middle" font-size="14" font-weight="bold" fill="#1E3A8A">Planner</text>
+  <text x="280" y="180" text-anchor="middle" font-size="12" fill="#1E3A8A">writes the spec delta</text>
+  <line x1="280" y1="190" x2="280" y2="204" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Gate 1: a human gate, drawn as an amber diamond, marked with a wide halo -->
+  <polygon points="280,206 326,252 280,298 234,252" fill="#FDE68A" opacity="0.6"/>
+  <polygon points="280,212 320,252 280,292 240,252" fill="#FEF3C7" stroke="#B45309" stroke-width="3.5"/>
+  <text x="280" y="257" text-anchor="middle" font-size="14" font-weight="bold" fill="#78350F">Gate 1</text>
+  <text x="226" y="248" text-anchor="end" font-size="13" font-weight="bold" fill="#78350F">A person approves</text>
+  <text x="226" y="264" text-anchor="end" font-size="13" font-weight="bold" fill="#78350F">what to build</text>
+  <line x1="280" y1="298" x2="280" y2="318" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Builder: an AI agent, drawn as a blue rounded box -->
+  <rect x="210" y="320" width="140" height="48" rx="12" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="280" y="340" text-anchor="middle" font-size="14" font-weight="bold" fill="#1E3A8A">Builder</text>
+  <text x="280" y="358" text-anchor="middle" font-size="12" fill="#1E3A8A">writes the code</text>
+  <line x1="280" y1="368" x2="280" y2="390" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- The checks: one check with no AI model (gray square box) and three AI agents (blue rounded boxes) -->
+  <rect x="150" y="392" width="260" height="116" rx="6" fill="none" stroke="#94A3B8" stroke-width="1.5"/>
+  <text x="280" y="412" text-anchor="middle" font-size="13" font-weight="bold" fill="#334155">Checks guard the merge</text>
+  <rect x="162" y="422" width="114" height="34" fill="#F1F5F9" stroke="#334155" stroke-width="2"/>
+  <text x="219" y="444" text-anchor="middle" font-size="13" fill="#0F172A">Build check</text>
+  <rect x="284" y="422" width="114" height="34" rx="10" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="341" y="444" text-anchor="middle" font-size="13" fill="#1E3A8A">Verifier</text>
+  <rect x="162" y="464" width="114" height="34" rx="10" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="219" y="486" text-anchor="middle" font-size="13" fill="#1E3A8A">Reviewer</text>
+  <rect x="284" y="464" width="114" height="34" rx="10" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="341" y="486" text-anchor="middle" font-size="13" fill="#1E3A8A">Quality station</text>
+  <line x1="280" y1="508" x2="280" y2="530" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Between the gates: no person -->
+  <line x1="130" y1="320" x2="130" y2="508" stroke="#334155" stroke-width="1.5"/>
+  <line x1="124" y1="320" x2="136" y2="320" stroke="#334155" stroke-width="1.5"/>
+  <line x1="124" y1="508" x2="136" y2="508" stroke="#334155" stroke-width="1.5"/>
+  <text x="118" y="386" text-anchor="end" font-size="13" font-weight="bold" fill="#334155">No person</text>
+  <text x="118" y="402" text-anchor="end" font-size="13" font-weight="bold" fill="#334155">here.</text>
+  <text x="118" y="428" text-anchor="end" font-size="13" fill="#B91C1C">A manual step</text>
+  <text x="118" y="444" text-anchor="end" font-size="13" fill="#B91C1C">is a defect</text>
+  <text x="118" y="460" text-anchor="end" font-size="13" fill="#B91C1C">in the line.</text>
+
+  <!-- Gate 2: a human gate, drawn as an amber diamond, marked with a wide halo -->
+  <polygon points="280,532 326,578 280,624 234,578" fill="#FDE68A" opacity="0.6"/>
+  <polygon points="280,538 320,578 280,618 240,578" fill="#FEF3C7" stroke="#B45309" stroke-width="3.5"/>
+  <text x="280" y="583" text-anchor="middle" font-size="14" font-weight="bold" fill="#78350F">Gate 2</text>
+  <text x="336" y="598" font-size="13" font-weight="bold" fill="#78350F">A person approves</text>
+  <text x="336" y="614" font-size="13" font-weight="bold" fill="#78350F">the release</text>
+  <text x="352" y="632" font-size="12" fill="#78350F">later, a path may earn release</text>
+  <text x="352" y="646" font-size="12" fill="#78350F">without a person, after evidence</text>
+  <line x1="280" y1="624" x2="280" y2="644" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Production: drawn as a white box -->
+  <rect x="215" y="646" width="130" height="40" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+  <text x="280" y="671" text-anchor="middle" font-size="14" fill="#0F172A">Production</text>
+</svg>

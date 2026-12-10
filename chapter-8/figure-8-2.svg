@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 629" width="580" height="629" role="img" aria-labelledby="fig-title fig-desc" font-family="Helvetica, Arial, sans-serif">
+  <title id="fig-title">Figure 8.2. The eight stages of the product cycle, with context and intelligence at the center</title>
+  <desc id="fig-desc">Eight stages of product development in a circle, clockwise from the top: Discover, Define, Design, Build, Validate, Launch, Grow, and Operate and learn, which leads back to Discover. At the center is the context, with the intelligence of AI, across every stage. Gate 1, where a person approves what to build, sits between Design and Build. Gate 2, where a person approves the release, sits between Validate and Launch. Build and Validate are marked as the assembly line, where agents build and check the work. When a check fails on the code, the work goes back from Validate to Build. When a check shows that a requirement is wrong or missing, the work goes back from Validate to Gate 1, as a new spec delta that a person approves. A bug or a small change skips Discover and Design, and enters at Gate 1 as a spec delta. Before Gate 1, people and agents decide what to build. After Gate 2, what the team learns becomes new context for the next round.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#B91C1C"/>
+    </marker>
+    <marker id="arrow-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748B"/>
+    </marker>
+  </defs>
+  <!-- The line: Build and Validate, between the two gates, drawn as a light blue band -->
+  <path d="M 425 417 A 205 205 0 0 1 280 477" fill="none" stroke="#BFDBFE" stroke-width="34" stroke-linecap="round"/>
+  <line x1="322" y1="84" x2="382" y2="109" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="442" y1="169" x2="467" y2="229" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="468" y1="314" x2="461" y2="329" stroke="#334155" stroke-width="2"/>
+  <line x1="448" y1="360" x2="443" y2="374" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="383" y1="434" x2="323" y2="459" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="238" y1="460" x2="223" y2="453" stroke="#334155" stroke-width="2"/>
+  <line x1="192" y1="440" x2="178" y2="435" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="118" y1="375" x2="93" y2="315" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="92" y1="230" x2="117" y2="170" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="177" y1="110" x2="237" y2="85" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <!-- Stages: white circles; the two stages on the line are blue, because agents do that work -->
+  <circle cx="280" cy="67" r="40" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+  <text x="280" y="72" text-anchor="middle" font-size="13" font-weight="bold" fill="#0F172A">Discover</text>
+  <circle cx="425" cy="127" r="40" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+  <text x="425" y="132" text-anchor="middle" font-size="13" font-weight="bold" fill="#0F172A">Define</text>
+  <circle cx="485" cy="272" r="40" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+  <text x="485" y="277" text-anchor="middle" font-size="13" font-weight="bold" fill="#0F172A">Design</text>
+  <circle cx="425" cy="417" r="40" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="425" y="422" text-anchor="middle" font-size="13" font-weight="bold" fill="#1E3A8A">Build</text>
+  <circle cx="280" cy="477" r="40" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="280" y="482" text-anchor="middle" font-size="13" font-weight="bold" fill="#1E3A8A">Validate</text>
+  <circle cx="135" cy="417" r="40" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+  <text x="135" y="422" text-anchor="middle" font-size="13" font-weight="bold" fill="#0F172A">Launch</text>
+  <circle cx="75" cy="272" r="40" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+  <text x="75" y="277" text-anchor="middle" font-size="13" font-weight="bold" fill="#0F172A">Grow</text>
+  <circle cx="135" cy="127" r="40" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+  <text x="135" y="124" text-anchor="middle" font-size="13" font-weight="bold" fill="#0F172A">Operate</text>
+  <text x="135" y="140" text-anchor="middle" font-size="13" font-weight="bold" fill="#0F172A">&amp; learn</text>
+  <!-- The gates: a person decides, drawn as amber diamonds -->
+  <polygon points="455,329 470,344 455,359 440,344" fill="#FEF3C7" stroke="#B45309" stroke-width="2.5"/>
+  <text x="455" y="349" text-anchor="middle" font-size="12" font-weight="bold" fill="#78350F">1</text>
+  <text x="434" y="343" text-anchor="end" font-size="12" font-weight="bold" fill="#78350F">Gate 1</text>
+  <text x="434" y="358" text-anchor="end" font-size="12" fill="#78350F">what to build</text>
+  <!-- A bug or a small change skips Discover and Design, and enters at Gate 1 -->
+  <line x1="560" y1="362" x2="472" y2="348" stroke="#64748B" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrow-gray)"/>
+  <text x="496" y="388" font-size="12" fill="#475569">a bug or</text>
+  <text x="496" y="403" font-size="12" fill="#475569">small change</text>
+  <!-- A failed check sends the work back from Validate to Build -->
+  <path d="M 312 452 Q 343 398 384 409" fill="none" stroke="#B91C1C" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrow-red)"/>
+  <text x="332" y="404" text-anchor="end" font-size="12" fill="#B91C1C">fails</text>
+  <!-- A wrong or missing requirement sends the work back from Validate to Gate 1, as a new spec delta -->
+  <path d="M 315 497 Q 545 500 464 354" fill="none" stroke="#B91C1C" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrow-red)"/>
+  <text x="440" y="508" font-size="12" fill="#B91C1C">spec wrong</text>
+  <text x="440" y="523" font-size="12" fill="#B91C1C">or missing</text>
+  <polygon points="208,432 223,447 208,462 193,447" fill="#FEF3C7" stroke="#B45309" stroke-width="2.5"/>
+  <text x="208" y="452" text-anchor="middle" font-size="12" font-weight="bold" fill="#78350F">2</text>
+  <text x="196" y="481" text-anchor="middle" font-size="12" font-weight="bold" fill="#78350F">Gate 2</text>
+  <text x="196" y="496" text-anchor="middle" font-size="12" fill="#78350F">the release</text>
+  <!-- The center: the shared context -->
+  <circle cx="280" cy="272" r="92" fill="#0F172A"/>
+  <text x="280" y="258" text-anchor="middle" font-size="18" font-weight="bold" fill="#FFFFFF">Context</text>
+  <text x="280" y="282" text-anchor="middle" font-size="16" font-weight="bold" fill="#FFFFFF">+ intelligence</text>
+  <text x="280" y="306" text-anchor="middle" font-size="12" fill="#CBD5E1">across every stage</text>
+  <rect x="40" y="532" width="22" height="14" rx="7" fill="#BFDBFE" stroke="#1D4ED8" stroke-width="1.5"/>
+  <text x="70" y="544" font-size="12" fill="#334155">Build and Validate: agents on the line build and check, between the gates.</text>
+  <line x1="40" y1="563" x2="62" y2="563" stroke="#B91C1C" stroke-width="2" stroke-dasharray="5 4"/>
+  <text x="70" y="567" font-size="12" fill="#334155">A check fails on the code, and the work goes back to Build.</text>
+  <line x1="40" y1="609" x2="62" y2="609" stroke="#B91C1C" stroke-width="2" stroke-dasharray="5 4"/>
+  <text x="70" y="613" font-size="12" fill="#334155">A requirement is wrong or missing, and a new spec delta goes to Gate 1.</text>
+  <line x1="40" y1="586" x2="62" y2="586" stroke="#64748B" stroke-width="2" stroke-dasharray="5 4"/>
+  <text x="70" y="590" font-size="12" fill="#334155">A bug or a small change enters at Gate 1, as a spec delta.</text>
+</svg>

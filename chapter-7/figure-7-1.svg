@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="560" viewBox="0 0 560 560" font-family="Helvetica, Arial, sans-serif" role="img" aria-labelledby="title desc">
+  <title id="title">Figure 7.1. Tools that you can replace, the data that you own, and the trust that you earn</title>
+  <desc id="desc">Three bands, from top to bottom. Rent the tools: a database service, an AI model and a rules engine sit in one row, and each one can be replaced. Own the data: one wide box holds your data, which is the customer records, the payments data, and the rule files and facts. Under it, the facts register points to the home of each fact in that data. Earn the trust: an AI agent asks the facts register for a fact. A checked fact goes to the customer. A fact that cannot be checked comes back as unknown, not as a guess, and goes to a person who settles it.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#B91C1C"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="560" height="560" fill="#FFFFFF"/>
+
+  <!-- Band 1: rent the tools -->
+  <text x="20" y="30" font-size="15" font-weight="bold" fill="#334155">Rent the tools</text>
+  <text x="540" y="30" font-size="12" font-style="italic" text-anchor="end" fill="#334155">each one can be replaced</text>
+
+  <rect x="20" y="44" width="150" height="40" fill="#FFFFFF" stroke="#334155" stroke-width="1.5"/>
+  <text x="95" y="69" font-size="13" text-anchor="middle" fill="#334155">Database service</text>
+  <rect x="205" y="44" width="150" height="40" rx="10" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.5"/>
+  <text x="280" y="69" font-size="13" text-anchor="middle" fill="#1D4ED8">AI model</text>
+  <rect x="390" y="44" width="150" height="40" fill="#FFFFFF" stroke="#334155" stroke-width="1.5"/>
+  <text x="465" y="69" font-size="13" text-anchor="middle" fill="#334155">Rules engine</text>
+
+  <line x1="20" y1="106" x2="540" y2="106" stroke="#CBD5E1" stroke-width="1"/>
+
+  <!-- Band 2: own the data -->
+  <text x="20" y="134" font-size="15" font-weight="bold" fill="#334155">Own the data</text>
+
+  <rect x="20" y="148" width="520" height="62" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+  <text x="280" y="172" font-size="14" font-weight="bold" text-anchor="middle" fill="#334155">Your data</text>
+  <text x="280" y="195" font-size="13" text-anchor="middle" fill="#334155">customer records  ·  payments data  ·  rule files and facts</text>
+
+  <rect x="170" y="240" width="220" height="50" fill="#FFFFFF" stroke="#334155" stroke-width="1.5"/>
+  <text x="280" y="261" font-size="14" font-weight="bold" text-anchor="middle" fill="#334155">Facts register</text>
+  <text x="280" y="279" font-size="12" text-anchor="middle" fill="#334155">points to the home of each fact</text>
+  <line x1="280" y1="240" x2="280" y2="214" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <line x1="20" y1="314" x2="540" y2="314" stroke="#CBD5E1" stroke-width="1"/>
+
+  <!-- Band 3: earn the trust -->
+  <text x="20" y="342" font-size="15" font-weight="bold" fill="#334155">Earn the trust</text>
+
+  <rect x="190" y="356" width="180" height="40" rx="10" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.5"/>
+  <text x="280" y="381" font-size="13" text-anchor="middle" fill="#1D4ED8">AI agent asks for a fact</text>
+  <line x1="280" y1="356" x2="280" y2="294" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Pass: a checked fact reaches the customer -->
+  <line x1="230" y1="396" x2="134" y2="472" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="120" y="420" width="110" height="28" rx="14" fill="#DCFCE7" stroke="#15803D" stroke-width="1.5"/>
+  <text x="175" y="439" font-size="13" text-anchor="middle" fill="#15803D">checked fact</text>
+
+  <circle cx="130" cy="488" r="9" fill="#FFFFFF" stroke="#334155" stroke-width="1.5"/>
+  <path d="M114,522 C114,506 120,499 130,499 C140,499 146,506 146,522 Z" fill="#FFFFFF" stroke="#334155" stroke-width="1.5"/>
+  <text x="130" y="542" font-size="13" text-anchor="middle" fill="#334155">Customer</text>
+
+  <!-- Unknown: goes to a person, not a guess -->
+  <line x1="330" y1="396" x2="426" y2="466" stroke="#B91C1C" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#arrow-red)"/>
+  <rect x="300" y="420" width="160" height="28" rx="14" fill="#FEE2E2" stroke="#B91C1C" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="380" y="439" font-size="13" text-anchor="middle" fill="#B91C1C">unknown, not a guess</text>
+
+  <path d="M430,470 L505,506 L430,542 L355,506 Z" fill="#FEF3C7" stroke="#B45309" stroke-width="1.5"/>
+  <text x="430" y="503" font-size="12" text-anchor="middle" fill="#B45309">A person</text>
+  <text x="430" y="519" font-size="12" text-anchor="middle" fill="#B45309">settles it</text>
+</svg>

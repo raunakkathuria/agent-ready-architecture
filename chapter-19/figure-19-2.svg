@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 790" width="600" height="790" role="img" aria-labelledby="fig-title fig-desc" font-family="Helvetica, Arial, sans-serif">
+  <title id="fig-title">Figure 19.2. A council of agents writes and attacks the design</title>
+  <desc id="fig-desc">The council of a one-shot build, from the top down. A person writes the problem statement and decides the rules. The problem statement and the public documents go to two researchers: one studies the market, and the other reads the documents of the payment providers. Their facts go to a debate. The architect writes the design, the critic attacks it, and the advocate answers each attack. The answers go back to the architect, who changes the design, and the debate can go around more than once. Then the judge decides each point. A final check, by a fresh agent, reads the judge's result. If it finds a problem, the judge fixes it and the fix is checked again. When the check passes, the result is the design and the build plan, with every decision and its reason. A person approves the plan, which stands in for Gate 1.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#B91C1C"/>
+    </marker>
+  </defs>
+
+  <!-- A person sets the inputs: an amber diamond -->
+  <polygon points="300,6 340,46 300,86 260,46" fill="#FEF3C7" stroke="#B45309" stroke-width="2.5"/>
+  <text x="300" y="51" text-anchor="middle" font-size="14" font-weight="bold" fill="#78350F">Person</text>
+  <text x="250" y="42" text-anchor="end" font-size="13" fill="#78350F">writes the problem</text>
+  <text x="250" y="58" text-anchor="end" font-size="13" fill="#78350F">and decides the rules</text>
+  <line x1="300" y1="86" x2="300" y2="104" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- The input: a document, so a white box -->
+  <rect x="190" y="106" width="220" height="48" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+  <text x="300" y="126" text-anchor="middle" font-size="14" font-weight="bold" fill="#0F172A">Problem statement</text>
+  <text x="300" y="144" text-anchor="middle" font-size="12" fill="#0F172A">and public documents</text>
+  <line x1="250" y1="154" x2="182" y2="186" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="350" y1="154" x2="418" y2="186" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Two researchers, at the same time -->
+  <rect x="90" y="188" width="170" height="46" rx="12" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="175" y="208" text-anchor="middle" font-size="14" font-weight="bold" fill="#1E3A8A">Researcher</text>
+  <text x="175" y="226" text-anchor="middle" font-size="12" fill="#1E3A8A">the market</text>
+  <rect x="340" y="188" width="170" height="46" rx="12" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="425" y="208" text-anchor="middle" font-size="14" font-weight="bold" fill="#1E3A8A">Researcher</text>
+  <text x="425" y="226" text-anchor="middle" font-size="12" fill="#1E3A8A">payment providers</text>
+  <line x1="175" y1="234" x2="258" y2="298" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="425" y1="234" x2="342" y2="298" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- The debate: make, attack, answer, and again -->
+  <rect x="100" y="266" width="400" height="184" rx="10" fill="none" stroke="#94A3B8" stroke-width="1.5"/>
+  <text x="114" y="290" font-size="13" font-weight="bold" fill="#0F172A">Debate</text>
+
+  <rect x="230" y="300" width="140" height="46" rx="12" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="300" y="320" text-anchor="middle" font-size="14" font-weight="bold" fill="#1E3A8A">Architect</text>
+  <text x="300" y="338" text-anchor="middle" font-size="12" fill="#1E3A8A">writes the design</text>
+
+  <rect x="120" y="388" width="150" height="46" rx="12" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="195" y="408" text-anchor="middle" font-size="14" font-weight="bold" fill="#1E3A8A">Critic</text>
+  <text x="195" y="426" text-anchor="middle" font-size="12" fill="#1E3A8A">attacks the design</text>
+
+  <rect x="330" y="388" width="150" height="46" rx="12" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="405" y="408" text-anchor="middle" font-size="14" font-weight="bold" fill="#1E3A8A">Advocate</text>
+  <text x="405" y="426" text-anchor="middle" font-size="12" fill="#1E3A8A">answers each attack</text>
+
+  <line x1="262" y1="346" x2="214" y2="386" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="228" y="370" text-anchor="end" font-size="12" fill="#0F172A">design</text>
+  <line x1="270" y1="411" x2="328" y2="411" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="299" y="403" text-anchor="middle" font-size="12" fill="#0F172A">attacks</text>
+  <line x1="386" y1="386" x2="340" y2="348" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="374" y="370" font-size="12" fill="#0F172A">answers</text>
+
+  <!-- The judge decides each point -->
+  <line x1="300" y1="450" x2="300" y2="478" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="230" y="480" width="140" height="46" rx="12" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="300" y="500" text-anchor="middle" font-size="14" font-weight="bold" fill="#1E3A8A">Judge</text>
+  <text x="300" y="518" text-anchor="middle" font-size="12" fill="#1E3A8A">decides each point</text>
+
+  <!-- The final check: a fresh agent, so a blue rounded box. A failure goes back to the judge. -->
+  <line x1="300" y1="526" x2="300" y2="554" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="230" y="556" width="140" height="46" rx="12" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="300" y="576" text-anchor="middle" font-size="14" font-weight="bold" fill="#1E3A8A">Final check</text>
+  <text x="300" y="594" text-anchor="middle" font-size="12" fill="#1E3A8A">a fresh agent reads</text>
+  <polyline points="370,579 412,579 412,503 372,503" fill="none" stroke="#B91C1C" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrow-red)"/>
+  <text x="420" y="538" font-size="12" fill="#B91C1C">fix, then</text>
+  <text x="420" y="554" font-size="12" fill="#B91C1C">check again</text>
+
+  <!-- Passed: the design and the build plan -->
+  <line x1="300" y1="602" x2="300" y2="638" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="310" y="610" width="58" height="20" rx="10" fill="#DCFCE7" stroke="#15803D" stroke-width="1.5"/>
+  <text x="339" y="624" text-anchor="middle" font-size="12" fill="#166534">passed</text>
+  <rect x="180" y="640" width="240" height="48" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+  <text x="300" y="660" text-anchor="middle" font-size="14" font-weight="bold" fill="#0F172A">Design and build plan</text>
+  <text x="300" y="678" text-anchor="middle" font-size="12" fill="#0F172A">each decision, with its reason</text>
+
+  <!-- A person approves the plan before the build: this stands in for Gate 1 -->
+  <line x1="300" y1="688" x2="300" y2="706" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <polygon points="300,708 340,748 300,788 260,748" fill="#FEF3C7" stroke="#B45309" stroke-width="2.5"/>
+  <text x="300" y="753" text-anchor="middle" font-size="14" font-weight="bold" fill="#78350F">Person</text>
+  <text x="352" y="744" font-size="13" fill="#78350F">approves the plan:</text>
+  <text x="352" y="760" font-size="13" fill="#78350F">it stands in for Gate 1</text>
+</svg>
