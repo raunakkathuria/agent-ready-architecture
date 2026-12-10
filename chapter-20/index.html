@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>20. The future: what to keep as tools change · Agent-Ready Architecture</title>
+<meta name="description" content="Every build is temporary, so keep what lasts and let people own it">
+<meta name="author" content="Raunak Kathuria">
+<link rel="canonical" href="https://raunakkathuria.github.io/agent-ready-architecture/chapter-20/">
+<link rel="alternate" type="text/markdown" href="https://raunakkathuria.github.io/agent-ready-architecture/chapter-20/index.md">
+<meta property="og:type" content="article">
+<meta property="og:title" content="20. The future: what to keep as tools change · Agent-Ready Architecture">
+<meta property="og:description" content="Every build is temporary, so keep what lasts and let people own it">
+<meta property="og:url" content="https://raunakkathuria.github.io/agent-ready-architecture/chapter-20/">
+<meta property="og:image" content="https://raunakkathuria.github.io/agent-ready-architecture/cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Chapter", "name": "20. The future: what to keep as tools change", "description": "Every build is temporary, so keep what lasts and let people own it", "url": "https://raunakkathuria.github.io/agent-ready-architecture/chapter-20/", "author": {"@type": "Person", "name": "Raunak Kathuria"}, "isPartOf": {"@type": "Book", "name": "Agent-Ready Architecture", "url": "https://raunakkathuria.github.io/agent-ready-architecture/"}, "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/"}</script>
+</head>
+<body>
+<header><a href="../">Agent-Ready Architecture</a><a class="buy" href="https://leanpub.com/agent-ready-architecture">Get the PDF and EPUB</a></header>
+<main>
+<h1 id="20-the-future-what-to-keep-as-tools-change">20. The future: what to keep as tools change</h1>
+<p><strong>Every build is temporary, so keep what lasts and let people own it</strong></p>
+<p><em>Why every build that you make today will be replaced. What lasts when agents can write the code again. How to rebuild one part at a time, beside the old one. How people’s work changes when agents join the team as staff.</em></p>
+<p align="center">* * *</p>
+
+<blockquote>
+<p>“The best way to predict the future is to invent it.”<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+<p>Alan Kay</p>
+</blockquote>
+<p>Chapter 19 showed agents that design a whole new product and then build it from the specs. If agents can build a whole product, they can also build it again. So what lasts when the code can be rebuilt, and what do the people on the team do?</p>
+<p>New AI models and tools arrive often, and each one changes what agents can build. So I expect every build that you make today to be replaced, and that is a reason to keep building. Build so that the next rebuild is cheap: keep the spec, the API contracts, the checks, and the data, and let agents write the code again.</p>
+<p>The steps below use the terms of Part 2. <em>The line</em> is the assembly line of agents that builds each change. A <em>spec delta</em> is one proposed change to the <em>living spec</em> (the spec that describes what the product does today). People decide at two gates: <em>Gate 1</em> (what to build) and <em>Gate 2</em> (what to release).</p>
+<p>Here is the whole idea in six steps:</p>
+<ol type="1">
+<li><strong>Keep the spec, contracts, checks, and data.</strong> The team keeps the spec, the contracts, and the checks in its repos, under review, and the data in a place that it controls. These outlive every build. From them, agents can write the code again.</li>
+<li><strong>Rebuild one part at a time.</strong> The team rebuilds one part beside the old one, behind the same contract. Agents build the new part through the line, as a series of spec deltas.</li>
+<li><strong>Move customers, then shut down the old part.</strong> Customers move to the new part in steps, while checks compare the two parts. When no customer uses the old part, a person approves its shutdown.</li>
+<li><strong>Let people own the decisions and the standards.</strong> A product owner decides what to build at Gate 1, and a code owner approves the release at Gate 2. Experienced engineers write their judgment into skills that every agent reads.</li>
+<li><strong>Manage each agent like a member of staff.</strong> Each agent keeps the controls of Chapter 18: its own identity, a role, named owners, and a record. A new role needs a new approval. People and agents appear on one org chart. An agent that routes work across teams comes last, after a shared standard.</li>
+<li><strong>Try each new tool on one part.</strong> When a new model or tool arrives, the team tries it on one part first. If the run shows that it is better, the next rebuild uses it.</li>
+</ol>
+<h2 id="every-build-you-make-is-temporary">Every build you make is temporary</h2>
+<p>As the Introduction described, Deriv replaced an old system that had become slow to change with a new one. It built the new system with low-code tools, where people build apps mostly by visual setup. That was a bet, made because agents could not yet write the code well.</p>
+<p>The bet did not last. When agents could write the code well, Deriv started to replace its low-code services with code that agents write, one service at a time. Each rebuilt service kept its API (Chapter 4), so the apps that called it did not change.</p>
+<p>The same holds for your tools. Old code also carries a risk of its own. As Chapter 18 showed, attackers use AI to find old flaws quickly. Code that nobody can change safely cannot be fixed quickly. So the useful question is how cheap your next rebuild will be.</p>
+<h2 id="keep-four-things-when-you-rebuild">Keep four things when you rebuild</h2>
+<p>A rebuild is cheap only if the right things survive it. The code does not need to survive, because agents can write it again. What must survive is everything that tells the agents what to build and how to check it.</p>
+<p>Four things last:</p>
+<ul>
+<li><strong>The spec,</strong> the written description of what the product must do, with the business knowledge behind it.</li>
+<li><strong>The contracts,</strong> the APIs through which the parts call each other.</li>
+<li><strong>The checks,</strong> the tests and reviews that decide whether the work is done.</li>
+<li><strong>The data,</strong> which the company owns (Chapter 7). A rebuild brings new tools and new services, but the data stays where it is.</li>
+</ul>
+<p>One kind of rebuild is a special case. When customers move to a whole new system, their data moves with them, and it may have to change to fit. In most rebuilds, the new part works on the same data as the old part, and no data has to move.</p>
+<p>My own working rules show the same split on a small scale. I keep them as plain text files in a Git repo, and AI tools read them from there. Git holds the truth, and the tools are only where the rules are used. So the files work in whatever tool I use next.</p>
+<p>The same split gives a rule for a failed build. When agents fail to build a change, keep the spec deltas and the tests, and throw away the code. Then build again from a clean start, in a new session. The spec deltas and the tests hold what the team learned from the attempt, and the code is cheap to write again.</p>
+<p>A spec that lasts must be good enough to build from. The public website from Chapter 10 shows the test. Agents rebuilt that website from its product documents, and the live website served only as a reference. Ask the same of every part: could agents rebuild it from its spec at any time? If they could not, the weak point is the spec, not the code.</p>
+<p>Code with no spec behind it cannot be rebuilt this way, because nothing says what it must do. Chapter 1 called such building <em>vibe coding</em>: building with AI, with no spec, no plan, and no checks. Do not build a production system that way.</p>
+<h2 id="replace-a-part-while-the-old-one-still-runs">Replace a part while the old one still runs</h2>
+<p>With these four things in place, the next question is how to replace the code.</p>
+<p>Chapter 2 described a rewrite that stalled. Four engineers set out to rewrite the main services of an old platform, and after eight months the rewrite stopped. The old code had no borders inside it, so the engineers could not move one part and leave the rest running.</p>
+<p>A rebuild beside the old system avoids this problem. Deriv built its new system beside the old one and carried no code over. Customers moved in waves. A few weeks after the last wave, Deriv closed the old system.</p>
+<p>That was one large rebuild. Chapter 19 showed another large way to build: a one-shot build of a new product from a problem statement. It also said that one-shot work fits a full rebuild, because neither a new product nor a full rebuild has a living spec to change.</p>
+<p>For a product that already has a living spec, I recommend a smaller approach. Rebuild one part at a time, behind a stable contract, as a series of spec deltas. The spec of each delta describes what the part already does, not a new feature. So the rebuild moves along the same line as any other change, and the team can check each step and undo it.</p>
+<p>Figure 20.1 shows the pattern. Agents read the old part to learn what it does, and the spec carries that knowledge across. They do not copy the old code or its form, because a faithful copy also copies its old mistakes.</p>
+<p><img src="figure-20-1.svg" alt="Figure 20.1. Build the new part beside the old one, then shut the old one down." /></p>
+<p>Figure 20.1. Build the new part beside the old one, then shut the old one down.</p>
+<p>The move itself happens in steps. A common way is to run both parts on the same inputs and compare the results. Then comes a <em>canary</em>: a small share of real customers goes to the new part first, while the team watches for errors. The rest move only when the results match. Last, a person approves the shutdown of the old part.</p>
+<p>Plan the shutdown when you approve the new part. A part that is never shut down keeps its costs and its old flaws, so removing old code is part of the work.</p>
+<h2 id="people-own-the-decisions-and-the-standards">People own the decisions and the standards</h2>
+<p>Rebuilding often is safe only if someone owns what lasts. That owner is a person. When agents build, people move to the decisions that agents cannot make for them:</p>
+<ul>
+<li><strong>The intent.</strong> A product owner decides what to build, and approves the spec delta at Gate 1.</li>
+<li><strong>The release.</strong> The code owner of each repo approves what goes to production at Gate 2.</li>
+<li><strong>The standards.</strong> Experienced engineers write down how good work is done, as skills (Chapter 12). Skills are the files that carry a team’s standards to every agent.</li>
+</ul>
+<p>The third role comes with agents. Experienced engineers “shift from doing reviews to defining what a good review looks like,” as I wrote in a post whose main example is an agent that reviews code.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> Their judgment goes into skills. One engineer’s judgment then reaches every change, not only the changes that the engineer has time to read.</p>
+<p>Writing judgment down takes the most work. When I wrote down my own rules, most of the work was to decide what I believe. The same is true for a team. Its standards help an agent only when someone writes them down.</p>
+<p>Specs and skills name roles, not people. People change roles and leave, and the product stays. So a rule says “the product owner approves”, not the name of a person. Only the decision log, which records each decision and its reason, says who decided (Chapter 10).</p>
+<h2 id="manage-agents-like-members-of-staff">Manage agents like members of staff</h2>
+<p>When people own the intent, the gates, and the standards, agents do the rest of the work. Their number grows, and a team needs a way to manage them.</p>
+<p>An <em>org chart</em> shows the roles in a company and who reports to whom. In the book’s design, it becomes an <em>agentic org chart</em>: one chart that holds both people and agents. Adding an agent is like hiring a member of staff to do one job. Each agent appears under the person who owns it.</p>
+<p>Chapter 18 gave each agent the controls of a member of staff, from the approval that lets it join to the removal of its identity when it leaves. These controls can grow into a <em>virtual workforce</em>: agents with the whole working life of staff. The new part is the middle of that life. When an agent changes roles, the new role needs a new approval, just as joining did.</p>
+<p>Figure 20.2 shows one team in this chart.</p>
+<p><img src="figure-20-2.svg" alt="Figure 20.2. People and agents in one team." /></p>
+<p>Figure 20.2. People and agents in one team.</p>
+<p>One team’s chart sits inside a company with many teams. Across teams, the shared part stays small. Every team shares the API contracts, the specs, the data, and the checks. Each team keeps its own build system (Chapter 2). A build system is made of the agents and tools that turn an approved change into code.</p>
+<p>An agent that routes work across all teams comes later, after the shared standard. Such an agent needs every repo to have the same form and to publish its skills in the same place. So it follows from the standard, and it cannot replace the standard.</p>
+<h2 id="try-each-new-tool-on-one-part">Try each new tool on one part</h2>
+<p>The last step is the one that never ends. New models and tools will keep arriving, and the team must decide which ones to use.</p>
+<p>Try each new tool on one part first. Run the same kind of change with the current tool and with the new one, and compare the results. Chapter 2 made the same point about AI models: a swap counts only after a real run. A new check is tried the same way, in one pilot repo first (Chapter 5).</p>
+<p>If the new tool is better, the next rebuild of that part uses it. Either way, the team risks one small trial, not the product.</p>
+<h2 id="for-leaders">For leaders</h2>
+<p>Ask of every important part of the product: could agents rebuild it from its spec at any time? A part that cannot be rebuilt depends on code that nobody can replace. Improve its spec first.</p>
+<p>Budget for shutdowns, not only for new builds. When you approve a new part, approve the date and the owner for retiring the old one.</p>
+<p>Two choices about agents need a leader:</p>
+<ul>
+<li>Treat agents as you treat staff, as in Chapter 18, and start early. I expect the number of agents to grow faster than the number of people.</li>
+<li>Do not start with an agent that routes work across all teams.</li>
+</ul>
+<p>In my experience, people resist AI more than other tools, because it challenges their skill. What helps is to explain why, show what they gain, and work alongside them.</p>
+<p>Keep building, and start with one question for your own product: which part will you rebuild next?</p>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn1"><p>Alan Kay said this at a meeting at Xerox PARC in 1971, as he later recalled. Quote Investigator traces it in <a href="https://quoteinvestigator.com/2012/09/27/invent-the-future/">“We Cannot Predict the Future, But We Can Invent It”</a>.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>Raunak Kathuria, <a href="https://raunakkathuria.substack.com/p/the-agentic-stack">“The Agentic Stack”</a>, 29 March 2026.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+<nav class="pages"><a href="../chapter-19/">← Previous</a> · <a href="../">Contents</a> · <a href="../acknowledgments/">Next →</a></nav>
+</main>
+<footer>© 2026 Raunak Kathuria. Free to read and share with credit, under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>. <a href="../llms.txt">llms.txt</a></footer>
+</body>
+</html>

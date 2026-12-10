@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7. Data sovereignty · Agent-Ready Architecture</title>
+<meta name="description" content="Why your data and your customers&#x27; trust are your moat">
+<meta name="author" content="Raunak Kathuria">
+<link rel="canonical" href="https://raunakkathuria.github.io/agent-ready-architecture/chapter-7/">
+<link rel="alternate" type="text/markdown" href="https://raunakkathuria.github.io/agent-ready-architecture/chapter-7/index.md">
+<meta property="og:type" content="article">
+<meta property="og:title" content="7. Data sovereignty · Agent-Ready Architecture">
+<meta property="og:description" content="Why your data and your customers&#x27; trust are your moat">
+<meta property="og:url" content="https://raunakkathuria.github.io/agent-ready-architecture/chapter-7/">
+<meta property="og:image" content="https://raunakkathuria.github.io/agent-ready-architecture/cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Chapter", "name": "7. Data sovereignty", "description": "Why your data and your customers' trust are your moat", "url": "https://raunakkathuria.github.io/agent-ready-architecture/chapter-7/", "author": {"@type": "Person", "name": "Raunak Kathuria"}, "isPartOf": {"@type": "Book", "name": "Agent-Ready Architecture", "url": "https://raunakkathuria.github.io/agent-ready-architecture/"}, "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/"}</script>
+</head>
+<body>
+<header><a href="../">Agent-Ready Architecture</a><a class="buy" href="https://leanpub.com/agent-ready-architecture">Get the PDF and EPUB</a></header>
+<main>
+<h1 id="7-data-sovereignty">7. Data sovereignty</h1>
+<p><strong>Why your data and your customers’ trust are your moat</strong></p>
+<p><em>Why models and tools cannot be your moat. How to own your data while you rent the tools. Why every business fact needs one home, and why an agent must answer “unknown” instead of guessing. How customers’ trust comes from evidence, not from claims. Why agents should work with test data, not with one customer’s data.</em></p>
+<p align="center">* * *</p>
+
+<blockquote>
+<p>“…in the cloud, … we became borrowers of our own data.”<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+<p>Martin Kleppmann, Adam Wiggins, Peter van Hardenberg, and Mark McGranaghan</p>
+</blockquote>
+<p>Chapter 6 gave each business rule one home. The next question is who owns the data under those rules and facts, and why that ownership is your <em>moat</em>: a lasting advantage that competitors cannot easily copy. Every company can buy the same AI models, coding tools, and database services, so none of them can be a moat. In the AI world, two things are hard to copy: your own data, and your customers’ trust.</p>
+<p>This book calls the data half of the moat <em>“data sovereignty</em>“: you own your data, even when you rent every tool around it. In the LEGO® terms of Chapter 2, the tools are bricks that you can swap, and your data is the baseplate under them. The trust half comes from showing customers only what that data can prove.</p>
+<p>Here is the whole idea in five steps:</p>
+<ul>
+<li><strong>Rent the tools, and expect to replace them.</strong> A team rents its AI models, coding tools, database services, and rules engine. When a better tool appears, the team swaps it, and the data stays.</li>
+<li><strong>Own your data, whatever tools you use.</strong> The company keeps the <em>schema</em> (the structure of its database) as code in its own repo. It keeps a full copy of all its data from the start, and a restore that it has tested without the tool.</li>
+<li><strong>Keep each business fact in one place.</strong> Each business fact, such as a fee or a limit, has one home: the system that owns it. A <em>facts register</em> is an index that points to each home. It keeps a checked copy of each value, which a daily sync refreshes.</li>
+<li><strong>Answer “unknown” instead of guessing.</strong> When an agent cannot check a value against its home, the agent says so and gives the reason. When two systems disagree, the fact waits until a named person settles it.</li>
+<li><strong>Earn trust: show only what you can prove.</strong> The product shows customers only what a fact supports. The company keeps its agents on test data and totals, away from the data of any one customer.</li>
+</ul>
+<p>Figure 7.1 groups the five steps into three bands: what you rent, what you own, and how you earn trust. You can replace a tool because the data stays, and a fact reaches a customer only after it is checked against that data. The rules engine sits with the rented tools, and its rule files and facts sit with your data, as Chapter 6 advised.</p>
+<p><img src="figure-7-1.svg" alt="Figure 7.1. Tools that you can replace, the data that you own, and the trust that you earn." /></p>
+<p>Figure 7.1. Tools that you can replace, the data that you own, and the trust that you earn.</p>
+<h2 id="every-company-can-buy-the-same-model">Every company can buy the same model</h2>
+<p>The tools at the top of Figure 7.1 are the easiest part to copy. One model can be much better than another for a given job, but every company can buy the same models from the same providers. As I wrote in a post, “The model is no longer what separates you.”<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
+<p>The other tools are on sale to everyone too: coding tools, database services, and rules engines. Even the line of Part 2 can be copied, because the demo shop runs it in public.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a></p>
+<p>So no tool can be a moat, because a competitor can buy the same tool. What a competitor cannot buy is what your company has built up on its own: its data and its customers’ trust.</p>
+<h2 id="prove-you-can-restore-your-data-yourself">Prove you can restore your data yourself</h2>
+<p>When a service is rebuilt with new tools, as in the Introduction, its data stays where it is. Owning the data also means that you can restore it without the service that hosts it.</p>
+<p>On one new platform, the main database ran on a hosted database service. At first, the structure of the database existed only inside that service, so both the structure and the data lived with another company. Early on, someone asked what would happen if the service raised its prices sharply.</p>
+<p>That question changed the plan. While the database was still small, the team built three things:</p>
+<ul>
+<li><strong>The schema as code.</strong> Files in the team’s own repo describe the structure of the database. A tool creates the database from them, on this service or any other.</li>
+<li><strong>A full copy.</strong> The data was copied continuously to a data warehouse (a database for analysis that the team controls).</li>
+<li><strong>A restore.</strong> The team set up a way to rebuild the database from the schema files and the full copy, without the hosted service.</li>
+</ul>
+<p>Later, the team tested the restore. It rebuilt the database in staging on another cloud’s database service, and put it under load there. The restore worked, and the team stayed with the service. I learned then that a real choice has value even when you never use it.</p>
+<p>A legal right to your data is not data sovereignty. You have data sovereignty only when you can restore the data without the service, and you know that only after you have done it once.</p>
+<h2 id="data-you-never-saved-is-gone">Data you never saved is gone</h2>
+<p>A full copy protects only the data that you saved. A rented tool often keeps only the latest value, or only a short history. For example, a hosted analytics tool may keep its events for only a few months. If a later study needs the older values, and nobody saved them, that history is gone. Such data exists only from the day you start to save it.</p>
+<p>So do not count on a rented tool to keep your history. Copy every table from the start, even one that looks unimportant today.</p>
+<h2 id="your-data-makes-your-agents-useful">Your data makes your agents useful</h2>
+<p>In the AI world, your data does one more job: it makes your agents better than a competitor’s.</p>
+<p>An operations agent was asked about the common causes of failure in one of a team’s tools. It answered from general knowledge, the same answer that any company would get. It said nothing about the team’s own recent incidents. I asked why the agent had missed them, since they were in the team’s incident channels. The question had been too general, and the agent had never been given the incident data.</p>
+<p>Two companies can buy the same model, and the one that gives the model its own history gets the better answer. That history includes the specs, the business facts, what agents learn while they work, and the record of what the company decided and why.</p>
+<h2 id="keep-each-business-fact-in-one-place">Keep each business fact in one place</h2>
+<p>Part of that history is the business facts. A <em>business fact</em> is a value that the company shows customers or runs on, such as a fee amount or a limit. A business rule, from Chapter 6, is a decision that uses facts, such as who pays which fee. Like a rule, a fact needs one home: the system that owns it.</p>
+<p>The home depends on who decides the value. For a value that the company decides, such as a fee or a limit, the home is the rules engine. For a value that another system owns, such as which payment methods the payments system offers, the home is that system.</p>
+<p>The facts register keeps track of these homes. It is an index: for each fact, it holds an ID that never changes, and it points that ID to the fact’s home. It also keeps a checked copy of each value, with the date of the check, and a daily sync refreshes that copy from the home. If the sync has not refreshed a value in time, the register refuses to give it out. Three rules keep the register honest:</p>
+<ul>
+<li><strong>Only production counts.</strong> A fact’s home is a live system, never a document, a spreadsheet, or the website.</li>
+<li><strong>Apps cite facts and never supply them.</strong> In the design, apps, specs, and agents cite a fact by its ID and resolve it through the register. For a decision, such as who pays a fee, they ask the rules engine’s API. A number written into an app’s code is only a copy.</li>
+<li><strong>A wrong fact is fixed in its home.</strong> If the rules engine holds a wrong value, the team fixes the rules engine, not the register.</li>
+</ul>
+<p>With these rules, every page, app, and agent that reads a fact gets the same value.</p>
+<h2 id="mark-unknown-facts-as-unknown-never-guess">Mark unknown facts as unknown, never guess</h2>
+<p>An index that points to each fact’s home also needs a way to say what it does not know. Each fact in the register has one of three states:</p>
+<ul>
+<li><em>Resolved</em>: the fact has a value, and the home that the value came from.</li>
+<li><em>Unknown</em>: nobody could check the value. The fact has a reason, and a named person who is responsible for it.</li>
+<li><em>Contested</em>: two systems disagree. The fact waits until a named person settles it.</li>
+</ul>
+<p>There is no fourth state for a good guess. A guess that an agent made while it built the register shows why.</p>
+<p>The payments system added a marker to the name of one payment option, and the other systems did not know what the marker meant. The agent saw the marker and guessed that it meant “retired”. On that guess, it built a guard in the code, stopped two facts from being updated, and wrote three paragraphs of notes. Nothing in that work said that it rested on a guess. The register’s rules say that anything built on a guess looks as trustworthy as the checked facts around it.</p>
+<p>The guess was taken out, and a rule took its place. When the daily sync finds two systems that disagree about a fact, the register does not pick one. It marks the fact contested, and the fact waits for a person. Here, a person on the payments team confirmed what the marker means.</p>
+<p>The guess had been close, but until a person confirmed it, nobody could tell it from a checked fact. A refusal costs one more run after a person answers, but this guess had spread into code and notes before anyone checked it.</p>
+<h2 id="say-only-what-you-can-prove">Say only what you can prove</h2>
+<p>Data is one half of the moat. The other half is your customers’ trust, and it rests on the same rule as the register: say only what you can prove. Customers trust a product when what it says and does turns out to be true, every time. That record builds up one true claim at a time.</p>
+<p>Agents put that record at risk, because they write claims faster than anyone can check them. A rule that lives only in a document may not stop them. So put each rule about what the product may claim into the spec, and add a test that fails the build when a page breaks it.</p>
+<p>As Chapter 1 explains, agents are non-deterministic, so the system must check their work. But a check is only as good as what it checks against: your specs and your facts.</p>
+<p>A stricter rule goes further than a test for each rule. Every claim on a page must point to a fact in the register, and a claim with no fact stays off the page, whatever the spec allows.</p>
+<h2 id="keep-each-customers-data-away-from-agents">Keep each customer’s data away from agents</h2>
+<p>Customers also trust you with their own data: their names, their documents, and their money. So make it a rule that agents work with test data or totals, never with any one customer’s data.</p>
+<p>The rule changes how agents are built. An agent that tests the live product the way a new customer would uses only test accounts. It does not accept a customer’s account ID, and it hides codes and passwords. Another agent built a guide from a data API using only totals and reference data (the shared lists that describe no single customer).</p>
+<p>The same idea keeps personal data out of rented tools: as Chapter 3 showed, the identity provider holds as little personal data as it can.</p>
+<p>Here the two halves of the moat meet: a company that loses its customers’ data also loses much of the trust that brought those customers.</p>
+<h2 id="for-leaders">For leaders</h2>
+<p>Data sovereignty has a cost every month: a full copy, its storage, and the time to test a restore. Its value shows only on a bad day, such as a sudden price change or a service that closes. Decide to pay that cost while the data is small, when a full copy is easiest to start.</p>
+<p>Ask when your team last restored the data without the service, and what broke. Put a restore drill on a schedule, such as once a quarter.</p>
+<p>When a team says that a number “lives in a spreadsheet”, do not accept the sheet as the number’s home. The team has found a fact with no system behind it. Decide which system will be its home.</p>
+<p>Chapter 8 asks how to turn product development into an assembly line.</p>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn1"><p>Martin Kleppmann, Adam Wiggins, Peter van Hardenberg, and Mark McGranaghan, <a href="https://www.inkandswitch.com/essay/local-first/#conclusions">“Local-first software: You own your data, in spite of the cloud”</a>, Ink &amp; Switch, 2019. The quote is from the section “Conclusions”.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p><a href="https://raunakkathuria.substack.com/p/ai-model-is-commodity-taste-isnt">“The AI model is a commodity. Taste isn’t.”</a>, my post on Substack.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>The demo shop is the public repo <a href="https://github.com/raunakkathuria/adlc/tree/2fba9c063f97813d754cf4f2103cd35a57da5b5a">raunakkathuria/adlc</a>.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+<nav class="pages"><a href="../chapter-6/">← Previous</a> · <a href="../">Contents</a> · <a href="../part-2/">Next →</a></nav>
+</main>
+<footer>© 2026 Raunak Kathuria. Free to read and share with credit, under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>. <a href="../llms.txt">llms.txt</a></footer>
+</body>
+</html>

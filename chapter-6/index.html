@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6. Business rules outside the code · Agent-Ready Architecture</title>
+<meta name="description" content="Keep each business rule in one place, so that every system gives the same answer">
+<meta name="author" content="Raunak Kathuria">
+<link rel="canonical" href="https://raunakkathuria.github.io/agent-ready-architecture/chapter-6/">
+<link rel="alternate" type="text/markdown" href="https://raunakkathuria.github.io/agent-ready-architecture/chapter-6/index.md">
+<meta property="og:type" content="article">
+<meta property="og:title" content="6. Business rules outside the code · Agent-Ready Architecture">
+<meta property="og:description" content="Keep each business rule in one place, so that every system gives the same answer">
+<meta property="og:url" content="https://raunakkathuria.github.io/agent-ready-architecture/chapter-6/">
+<meta property="og:image" content="https://raunakkathuria.github.io/agent-ready-architecture/cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Chapter", "name": "6. Business rules outside the code", "description": "Keep each business rule in one place, so that every system gives the same answer", "url": "https://raunakkathuria.github.io/agent-ready-architecture/chapter-6/", "author": {"@type": "Person", "name": "Raunak Kathuria"}, "isPartOf": {"@type": "Book", "name": "Agent-Ready Architecture", "url": "https://raunakkathuria.github.io/agent-ready-architecture/"}, "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/"}</script>
+</head>
+<body>
+<header><a href="../">Agent-Ready Architecture</a><a class="buy" href="https://leanpub.com/agent-ready-architecture">Get the PDF and EPUB</a></header>
+<main>
+<h1 id="6-business-rules-outside-the-code">6. Business rules outside the code</h1>
+<p><strong>Keep each business rule in one place, so that every system gives the same answer</strong></p>
+<p><em>Why a copy of a business rule drifts away from the rule. Why a rule split across systems has no owner. How every system, AI agents included, asks one rules engine for the answer. Which values belong in the rules engine, and which do not. Why every change to a rule must go through the same steps.</em></p>
+<p align="center">* * *</p>
+
+<blockquote>
+<p>“There should be one cohesive body of rules, enforced consistently across all relevant areas of business activity.”<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+<p>The Business Rules Manifesto</p>
+</blockquote>
+<p>A <em>business rule</em> is a decision that a company wants to make the same way everywhere, such as who pays which fee, or who may open an account. A rule uses business facts (Chapter 3). Business facts are the values that the company decides, such as a fee or a limit. When each system keeps its own copy of a rule, the copies drift apart. Then a customer, a partner, or an AI agent gets two answers to one question, and nobody can say which one is right.</p>
+<p>So give each rule one home outside the code: a <em>rules engine</em>. A rules engine is a service that holds the rules as data and answers questions about them through an API. So the business rules are exposed as an API, like any other component. The API mandate of Chapter 5 applies to them too: every system, AI agents included, reaches the rules only through that API. Every system sends the inputs of a case and acts on the answer. Whoever changes a rule, the change must go through the same steps, with tests and review, before it reaches production.</p>
+<p>Here is the model in four steps:</p>
+<ul>
+<li><strong>Keep each rule in one place.</strong> The team that owns a rule writes it once, in the rules engine. No other system keeps a copy, in its code or anywhere else.</li>
+<li><strong>Every system asks the rules engine.</strong> The app on a customer’s phone, the payment service, and an AI agent all ask the rules engine through its API. Each one sends the inputs, such as the amount and the currency, and acts on the answer.</li>
+<li><strong>Stop two rules from giving different answers.</strong> Inside the rules engine, two rules must never answer the same question. A check runs on every change to the rules, and it stops a change that adds a second answer. The check has no AI model in it, so it gives the same result every time.</li>
+<li><strong>Send every rule change through a pull request.</strong> A compliance person starts a change in the rules engine’s editor. A developer starts one in the rule files, which are kept in Git. Either way, the change must go through a pull request, tests, review, and staging before it reaches production.</li>
+</ul>
+<p>Figure 6.1 compares the two ways to hold a rule. When each system keeps a copy, one copy can drift, and the answers differ. When every system asks one rules engine, all of them get one answer, and a change to the rule happens in one place.</p>
+<p><img src="figure-6-1.svg" alt="Figure 6.1. A rule copied into every system, or kept in one place." /></p>
+<p>Figure 6.1. A rule copied into every system, or kept in one place.</p>
+<h2 id="copies-of-a-rule-drift-apart">Copies of a rule drift apart</h2>
+<p>Think of a shop that charges a delivery fee. The rules that decide the fee live in the database. The shop’s app also shows the fee to customers before they order. If no API serves the fee to the app, the app keeps its own copy of it, typed in from the design files.</p>
+<p>Nothing checks the copy in the app against the rules in the database. So when someone changes the fee in the database, the app goes on showing the old fee. The app then shows one fee, and the shop charges another.</p>
+<p>The app has a real need: it has to show the fee. But no test fails when the copy and the database drift apart.</p>
+<p>A copy of a rule, or of the facts that it uses, is a second answer that nobody keeps up to date. To stop the drift, remove the copy. Keep the rule in one home, and let every other system ask that home through an API.</p>
+<h2 id="a-rule-split-across-systems-breaks-too">A rule split across systems breaks too</h2>
+<p>A rule can also break with no copy at all, when its parts sit in different systems.</p>
+<p>Picture the same delivery fee, this time with no copy. An order can pass through three systems, and each one can hold a part of the fee:</p>
+<ul>
+<li>The API logic adds the fee.</li>
+<li>The rules engine holds a <em>decision table</em> for the fee. In a decision table, each row is one case, with its conditions and its result.</li>
+<li>The payment service charges the fee.</li>
+</ul>
+<p>Then no one system holds the whole decision of when to charge the fee. Each system does its own part, and the fee can still come out wrong, because no system owns the decision.</p>
+<p>The API contract can hide the problem too. When an endpoint takes a decision, such as a fee, as an input, a developer who reads the contract cannot see where that decision is made.</p>
+<p>So one home must hold the whole decision, not a part of it. The caller sends the inputs, such as the items and the delivery address. The rules engine returns the decision, such as the fee. The caller acts on that answer and does not decide the same question again before or after the call. When a service takes a decision as an input, ask which system made that decision.</p>
+<h2 id="every-system-asks-the-same-rules-engine">Every system asks the same rules engine</h2>
+<p>The rules engine is that one home. In the LEGO® terms of Chapter 2, it is one brick, and its API is the studs that every other brick connects to. A system that needs a rule does not read the rules engine’s files or keep a copy. It calls the API, as it calls any other service, because the API mandate of Chapter 5 allows no other way in.</p>
+<p>Payment checks show how a service asks. A payment service asks the rules engine before any money moves. When a customer asks to deposit money, the payment service sends the inputs to the rules engine: the customer’s status, the currency, and the amount. The rules engine answers with a pass, or with an error that holds a code and a description. The payment service acts on the answer.</p>
+<p>The web app and the mobile app (the user application layer of Chapter 3) must not hold a rule either. A rule in an app’s code can change only when a new version of the app ships, so the test in Chapter 3 finds it in the wrong layer.</p>
+<p>For an AI agent, the risk is a number from memory. An agent that writes a page must not write a fee or a limit from memory, because that number is one more copy, and nothing keeps it up to date. In the design, the agent asks the rules engine’s API, as any service does, and uses the answer.</p>
+<h2 id="not-every-value-belongs-in-the-engine">Not every value belongs in the engine</h2>
+<p>When every system can ask the rules engine, a team may want to put every value in it. A rules engine is the right home only for the rules and facts that change when a person decides to change them. A useful split puts rules, facts, settings, and checks into three homes:</p>
+<ul>
+<li><strong>Business rules and business facts go to the rules engine.</strong> These are the rules and the values that a regulator or a product owner can change, such as a fee, a minimum, or which customers may use a product. The facts register of Chapter 7 points each of these facts to its home in the rules engine, and agents ask the rules engine’s API for decisions.</li>
+<li><strong>Settings that change while the system runs go to the database.</strong> The system reads them there, and they can change without new code.</li>
+<li><strong>Checks that need live data stay in the service (the code that handles the request).</strong> These checks hold locks, make a repeated request safe, and check that a price quote has not expired. They need the current state of an account, which the rules engine does not keep.</li>
+</ul>
+<p>The payment checks are split the same way. The rules engine checks only the data in the request: the amounts, the currencies, and the rates. It needs no memory of earlier requests. The payment service should do the rest. It takes a lock, so that two requests cannot spend the same money. It makes a repeated request safe, so that a request sent twice has no extra effect. And it checks the time limit on a price quote.</p>
+<p>There is one exception to the one-home rule: a <em>sanity check</em>, which refuses a value that cannot be right, such as a negative balance. A sanity check may repeat a rule at each layer, to stop <em>exploits</em> (attempts to profit from a gap in the checks). It does not count as a second copy of the rule. It only refuses an impossible value, and the rules engine still makes the decision.</p>
+<h2 id="two-rules-in-one-engine-can-conflict">Two rules in one engine can conflict</h2>
+<p>Even with every rule in one rules engine, two rules inside it can give different answers to one question.</p>
+<p>A <em>decision graph</em> joins several decision tables into one decision. Two decision graphs can answer the same question, such as where a product is offered. Then one graph is, in effect, a copy of the other inside the rules engine. When one graph changes and the other does not, the answer that a system gets depends on which graph it asks.</p>
+<p>A check in CI (the checks that run on every pull request) can guard against such copies. The check finds any two decision tables or graphs that answer the same question, and it fails the build.</p>
+<p>The check has no AI model in it, so it gives the same result on every run, whoever made the change. AI agents edit these rules too. They follow written guidelines, but an agent can miss an instruction, and the check in CI does not depend on the agent.</p>
+<h2 id="every-rule-change-needs-a-pull-request">Every rule change needs a pull request</h2>
+<p>The check in CI runs on a pull request, so it protects the rules only if every change arrives as a pull request.</p>
+<p>Two kinds of people change rules. A compliance person, who knows what the law and the company require, edits a rule in the rules engine’s editor. A developer edits the rule files in Git directly, by hand or with an AI agent. The design gives both of them the same steps:</p>
+<ol type="1">
+<li><strong>A pull request holds the change.</strong> A change made in the editor must be copied into Git first, so that it arrives as files too.</li>
+<li><strong>The existing tests run.</strong> A rule that breaks a known case fails here.</li>
+<li><strong>A developer reviews the change.</strong></li>
+<li><strong>The change goes to staging.</strong></li>
+<li><strong>The change goes to production</strong> as a numbered release (a snapshot of the rules that does not change). Customers get the answers of the release in production, not of a Git branch.</li>
+</ol>
+<p>The editor must not release a rule to production. Every production release must go through Git and its checks.</p>
+<p>A change to a rule can break a customer’s journey, as a change to code can. If a rule could be published from the editor, a change could reach customers with no test and no review.</p>
+<h2 id="for-leaders">For leaders</h2>
+<p>Buy the rules engine, as Chapter 2 advises, but keep every rule as a file in your own Git, so that each change can be reviewed and recorded.</p>
+<p>Decide who may change each kind of rule: a compliance person, a developer, or both.</p>
+<p>Give each domain, such as payments, its own Git repository for its rule files, so that each team can change and release its rules on its own.</p>
+<p>Pick one rule change from the last month. Ask to see its pull request, its test run, and the name of the person who approved it. If nobody can show you all three, the change skipped those steps, and the next one can too.</p>
+<p>Chapter 7 asks why data and trust form the most important moat in the AI world.</p>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn1"><p>Business Rules Group, <a href="https://www.businessrulesgroup.org/brmanifesto.htm">“The Business Rules Manifesto”</a>, version 2.0, edited by Ronald G. Ross, 2003, article 2.3.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+<nav class="pages"><a href="../chapter-5/">← Previous</a> · <a href="../">Contents</a> · <a href="../chapter-7/">Next →</a></nav>
+</main>
+<footer>© 2026 Raunak Kathuria. Free to read and share with credit, under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>. <a href="../llms.txt">llms.txt</a></footer>
+</body>
+</html>

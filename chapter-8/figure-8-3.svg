@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 760" width="560" height="760" role="img" aria-labelledby="fig-title fig-desc" font-family="Helvetica, Arial, sans-serif">
+  <title id="fig-title">Figure 8.3. Every request becomes one issue and moves through the same stations</title>
+  <desc id="fig-desc">Requests arrive from a chat, a ticket, an email or a metric, and each becomes one tracked issue. The issue moves down a fixed line of stations. Each station does one job, and a check that did not do the work sits after it. A check can send the work back. Triage sorts the issue. For a bug, a Reproduce station also shows that the bug is real with a test that fails, before the work goes to the Planner. The Planner writes the spec delta, and a spec review checks it. At Gate 1, a person approves what to build, including the spec delta. After Gate 1, the Builder writes the code, and tests and a code review check it. The Verifier and the quality station check the whole feature. At Gate 2, a person approves the release to production. Moving the change to staging is automatic, and it is not a gate. No person works between the two gates.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#B91C1C"/>
+    </marker>
+  </defs>
+
+  <!-- Anything in: four sources, drawn as white boxes -->
+  <rect x="36" y="16" width="106" height="36" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+  <text x="89" y="39" text-anchor="middle" font-size="14" fill="#0F172A">Chat</text>
+  <rect x="160" y="16" width="106" height="36" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+  <text x="213" y="39" text-anchor="middle" font-size="14" fill="#0F172A">Ticket</text>
+  <rect x="284" y="16" width="106" height="36" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+  <text x="337" y="39" text-anchor="middle" font-size="14" fill="#0F172A">Email</text>
+  <rect x="408" y="16" width="106" height="36" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+  <text x="461" y="39" text-anchor="middle" font-size="14" fill="#0F172A">A metric</text>
+  <line x1="89" y1="52" x2="250" y2="92" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="213" y1="52" x2="266" y2="90" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="337" y1="52" x2="294" y2="90" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="461" y1="52" x2="310" y2="92" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- One shape out: one tracked issue -->
+  <rect x="200" y="94" width="160" height="40" fill="#FFFFFF" stroke="#334155" stroke-width="2.5"/>
+  <text x="280" y="119" text-anchor="middle" font-size="15" font-weight="bold" fill="#0F172A">One issue</text>
+  <line x1="280" y1="134" x2="280" y2="150" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Triage station and its check -->
+  <rect x="200" y="152" width="160" height="44" rx="12" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="280" y="171" text-anchor="middle" font-size="14" font-weight="bold" fill="#1E3A8A">Triage</text>
+  <text x="280" y="188" text-anchor="middle" font-size="12" fill="#1E3A8A">sorts the issue</text>
+  <line x1="280" y1="196" x2="280" y2="210" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="215" y="212" width="130" height="28" fill="#F1F5F9" stroke="#334155" stroke-width="2"/>
+  <text x="280" y="231" text-anchor="middle" font-size="12" fill="#0F172A">one clear change?</text>
+  <line x1="280" y1="240" x2="280" y2="254" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Reproduce station: only a bug goes here, then on to the Planner -->
+  <line x1="345" y1="226" x2="394" y2="226" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="396" y="206" width="140" height="44" rx="12" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="466" y="225" text-anchor="middle" font-size="14" font-weight="bold" fill="#1E3A8A">Reproduce</text>
+  <text x="466" y="242" text-anchor="middle" font-size="12" fill="#1E3A8A">bugs: a failing test</text>
+  <path d="M 466 250 L 466 278 L 362 278" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Planner station and its check, before Gate 1 -->
+  <rect x="200" y="256" width="160" height="44" rx="12" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="280" y="275" text-anchor="middle" font-size="14" font-weight="bold" fill="#1E3A8A">Planner</text>
+  <text x="280" y="292" text-anchor="middle" font-size="12" fill="#1E3A8A">writes the spec delta</text>
+  <line x1="280" y1="300" x2="280" y2="314" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="215" y="316" width="130" height="28" fill="#F1F5F9" stroke="#334155" stroke-width="2"/>
+  <text x="280" y="335" text-anchor="middle" font-size="12" fill="#0F172A">spec review</text>
+  <line x1="280" y1="344" x2="280" y2="358" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Gate 1 -->
+  <polygon points="280,360 316,396 280,432 244,396" fill="#FEF3C7" stroke="#B45309" stroke-width="2.5"/>
+  <text x="280" y="401" text-anchor="middle" font-size="13" font-weight="bold" fill="#78350F">Gate 1</text>
+  <text x="326" y="392" font-size="13" fill="#78350F">A person approves</text>
+  <text x="326" y="408" font-size="13" fill="#78350F">what to build</text>
+  <line x1="280" y1="432" x2="280" y2="448" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Builder station and its check -->
+  <rect x="200" y="450" width="160" height="44" rx="12" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="280" y="469" text-anchor="middle" font-size="14" font-weight="bold" fill="#1E3A8A">Builder</text>
+  <text x="280" y="486" text-anchor="middle" font-size="12" fill="#1E3A8A">writes the code</text>
+  <line x1="280" y1="494" x2="280" y2="508" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="200" y="510" width="160" height="28" fill="#F1F5F9" stroke="#334155" stroke-width="2"/>
+  <text x="280" y="529" text-anchor="middle" font-size="12" fill="#0F172A">tests and code review</text>
+
+  <!-- Work sent back: a red dashed arrow from the check to the Builder -->
+  <path d="M 360 524 L 404 524 L 404 472 L 364 472" fill="none" stroke="#B91C1C" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrow-red)"/>
+  <text x="412" y="494" font-size="12" fill="#B91C1C">sent back</text>
+  <text x="412" y="509" font-size="12" fill="#B91C1C">if it fails</text>
+  <line x1="280" y1="538" x2="280" y2="554" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Checks on the whole feature: two AI agents -->
+  <rect x="150" y="556" width="124" height="40" rx="12" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="212" y="581" text-anchor="middle" font-size="13" font-weight="bold" fill="#1E3A8A">Verifier</text>
+  <rect x="286" y="556" width="124" height="40" rx="12" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="348" y="581" text-anchor="middle" font-size="13" font-weight="bold" fill="#1E3A8A">Quality station</text>
+  <line x1="280" y1="596" x2="280" y2="612" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Gate 2 -->
+  <polygon points="280,614 316,650 280,686 244,650" fill="#FEF3C7" stroke="#B45309" stroke-width="2.5"/>
+  <text x="280" y="655" text-anchor="middle" font-size="13" font-weight="bold" fill="#78350F">Gate 2</text>
+  <text x="326" y="638" font-size="13" fill="#78350F">A person approves</text>
+  <text x="326" y="654" font-size="13" fill="#78350F">the release.</text>
+  <text x="326" y="676" font-size="12" fill="#78350F">Staging is automatic, not a gate.</text>
+  <line x1="280" y1="686" x2="280" y2="702" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Production -->
+  <rect x="215" y="704" width="130" height="40" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+  <text x="280" y="729" text-anchor="middle" font-size="14" fill="#0F172A">Production</text>
+
+  <!-- Between the gates: no person on the line -->
+  <line x1="120" y1="450" x2="120" y2="596" stroke="#334155" stroke-width="1.5"/>
+  <line x1="114" y1="450" x2="126" y2="450" stroke="#334155" stroke-width="1.5"/>
+  <line x1="114" y1="596" x2="126" y2="596" stroke="#334155" stroke-width="1.5"/>
+  <text x="108" y="508" text-anchor="end" font-size="13" fill="#334155">No person</text>
+  <text x="108" y="524" text-anchor="end" font-size="13" fill="#334155">works</text>
+  <text x="108" y="540" text-anchor="end" font-size="13" fill="#334155">here.</text>
+
+</svg>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3. The three layers · Agent-Ready Architecture</title>
+<meta name="description" content="Why a system in three layers is easier to change">
+<meta name="author" content="Raunak Kathuria">
+<link rel="canonical" href="https://raunakkathuria.github.io/agent-ready-architecture/chapter-3/">
+<link rel="alternate" type="text/markdown" href="https://raunakkathuria.github.io/agent-ready-architecture/chapter-3/index.md">
+<meta property="og:type" content="article">
+<meta property="og:title" content="3. The three layers · Agent-Ready Architecture">
+<meta property="og:description" content="Why a system in three layers is easier to change">
+<meta property="og:url" content="https://raunakkathuria.github.io/agent-ready-architecture/chapter-3/">
+<meta property="og:image" content="https://raunakkathuria.github.io/agent-ready-architecture/cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Chapter", "name": "3. The three layers", "description": "Why a system in three layers is easier to change", "url": "https://raunakkathuria.github.io/agent-ready-architecture/chapter-3/", "author": {"@type": "Person", "name": "Raunak Kathuria"}, "isPartOf": {"@type": "Book", "name": "Agent-Ready Architecture", "url": "https://raunakkathuria.github.io/agent-ready-architecture/"}, "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/"}</script>
+</head>
+<body>
+<header><a href="../">Agent-Ready Architecture</a><a class="buy" href="https://leanpub.com/agent-ready-architecture">Get the PDF and EPUB</a></header>
+<main>
+<h1 id="3-the-three-layers">3. The three layers</h1>
+<p><strong>Why a system in three layers is easier to change</strong></p>
+<p><em>What each layer holds, and what it must never hold. How the layers talk to each other only through APIs. Why an AI agent has less to read when the layers keep their rules.</em></p>
+<p align="center">* * *</p>
+
+<blockquote>
+<p>“By separating these elements I narrow the scope of my thinking in each piece, which makes it easier for me to follow what I need to do.”<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+<p>Martin Fowler</p>
+</blockquote>
+<p>Divide the system into three layers, counted from the bottom: data, API logic, and user application. Each layer has one job, and the layers talk to each other only through APIs. The design lets each layer change at its own speed, so the user application can be replaced while the company’s data stays put.</p>
+<p>The same split is meant to help AI agents. To change one thing, an agent should need only one layer and the API contract next to it, not the whole system.</p>
+<p>Here are the three layers from the bottom up, then the contracts that join them and the agent that changes them. In this book, the word “<em>layer</em>” means only one of these three. Two names in Part 2 contain the word: the Business Layer and the Verification Layer. They name parts of product development, not layers of the system (Chapter 10).</p>
+<ul>
+<li><strong>Keep the data in the data layer.</strong> The data layer holds the records that the company owns, such as customers, accounts, and payments. Only the API logic layer reads and writes this data. The user application never does.</li>
+<li><strong>Put the business logic in the API logic layer.</strong> The services in this layer hold the <em>business logic</em>: the rules that decide what the business allows, such as what a customer may do. Every call from the user application enters this layer through one of two parts. The <em>identity provider</em> handles login and sign-up, and the <em>API gateway</em> takes every other call.</li>
+<li><strong>Keep business logic out of the user application.</strong> The user application is made up of the apps and pages that customers use, such as the web app and the mobile app. These apps show what the API returns and send what the customer enters. They hold no business logic and no <em>business facts</em>: values that the company decides, such as a fee or a limit.</li>
+<li><strong>Connect the layers only through APIs.</strong> One layer reaches the next only through its API (the calls that it offers to the layer above it). The API contract from Chapter 2 describes those calls, and it is all that one layer knows about the other.</li>
+<li><strong>Change one layer at a time.</strong> An AI agent is not part of any layer. It works on one <em>spec delta</em>: one proposed change to the spec. For each layer that the change touches, the agent reads that layer and the contracts at its edges. It looks up anything else only when it needs it.</li>
+</ul>
+<p>Figure 3.1 shows the whole model during one change to the user application. The blue band marks what the agent reads for that change. The rest of the system stays outside the band on purpose. The API contract tells the agent all that it needs to know about the layers below, so the agent does not read their insides.</p>
+<p><img src="figure-3-1.svg" alt="Figure 3.1. For one change, an agent reads one layer." /></p>
+<p>Figure 3.1. For one change, an agent reads one layer.</p>
+<h2 id="each-layer-changes-at-its-own-speed">Each layer changes at its own speed</h2>
+<p>The three layers in Figure 3.1 are stacked by how long each one lasts.</p>
+<p>The Introduction described how my team designed these layers at Deriv, for low-code tools, before agents could write the code. The data was the part that Deriv owned and would keep. The API logic could move to other tools. The user application was the easiest part to replace. In the LEGO® terms of Chapter 2, the data layer is the baseplate, and the bricks above it join through their studs (the API contracts).</p>
+<p>Then the user application and the API logic layer changed at different speeds. AI agents rewrote the web app and the mobile app as code. The design of the apps was already final, so the agents kept it, and the new apps replaced the low-code apps. The Introduction describes the next step: rebuilding the apps from the spec, on the line of Part 2. The API logic layer changed piece by piece. Agents kept the low-code services running, while services written as code began to replace them, as Chapter 4 explains.</p>
+<p>So put parts that change at different speeds in different layers. Then one layer can be rebuilt as a whole while the layer under it changes one part at a time.</p>
+<h2 id="one-service-decides-what-its-data-means">One service decides what its data means</h2>
+<p>Splitting the system into layers also splits the work. Each piece of work must go to one layer, including the work of deciding what the data means.</p>
+<p>When a customer’s status changes, other services need to know what the change means for them. In this design, the service that owned the customer data told them through an <em>event</em> (a message saying that a record has changed). Two questions decided which layer did the work:</p>
+<ol type="1">
+<li><strong>Where does the event come from?</strong> The API raises it. A <em>database trigger</em> (code that the database runs when a row changes) does not.</li>
+<li><strong>What does the event carry?</strong> If it carried the raw status, every service that read it would have to work out what that status allows. The same business logic would then live in each of those services. So we asked the service that owned the data to work out what the customer may now do, and to put those permissions in the event.</li>
+</ol>
+<p>So the status stays a plain record in the data layer. Its meaning is worked out once, by the service that owns the data, and the other services do not repeat that work.</p>
+<h2 id="gateway-and-identity-provider-each-do-one-job">Gateway and identity provider each do one job</h2>
+<p>The event story kept the business logic inside one service of the API logic layer. Every call from the user application reaches the services of that layer through one of two parts, and the design gives each of them one job:</p>
+<ul>
+<li>The <strong>identity provider</strong> takes login and sign-up. It stores as little personal data as it can. The customer’s profile and the results of identity checks live in the data layer.</li>
+<li>The <strong>API gateway</strong> takes every other call. It limits how often a caller may call, checks which websites may call, and sends each call to the right service. It holds no business logic.</li>
+</ul>
+<p>Every call depends on these two parts, and either part may be replaced one day. Keep business logic out of the gateway, and keep only the personal data that login needs in the identity provider. Then either part can be replaced on its own, with no logic or data to move.</p>
+<h2 id="apps-never-hard-code-fees-or-rules">Apps never hard-code fees or rules</h2>
+<p>The gateway and the identity provider each keep to one job. The user application (the layer that customers see) has a rule of its own: it holds no business logic and no business facts. Those facts live in the API logic layer, for example in the rules engine (the service that keeps rules and facts as data, outside the code). The API contract declares the facts, and the web app and the mobile app only show them.</p>
+<p>Reviewers can use one test for this rule. If changing a limit, a fee, or an eligibility condition needs a new release of the user application, that fact or rule is in the wrong layer.</p>
+<p>The test works because a fact in the wrong layer shows itself when it changes. A fee that the API contract declares changes in one place, and both apps show the new fee. A fee that is written into the web app changes only when someone finds every copy and releases the app again.</p>
+<h2 id="layers-connect-only-through-their-apis">Layers connect only through their APIs</h2>
+<p>The rules so far keep each layer to its own job. They hold only if the calls between the layers keep to one fixed path. The design’s rule is that every call between two layers goes through an API that is documented, versioned, and authenticated:</p>
+<ul>
+<li><strong>Documented:</strong> an API contract describes every call of the API.</li>
+<li><strong>Versioned:</strong> a change that would break the callers gets a new version.</li>
+<li><strong>Authenticated:</strong> every caller proves who it is.</li>
+</ul>
+<p>The same design also forbids shortcuts around the contract, such as the user application querying the database, or two layers sharing database credentials. Each shortcut joins two layers outside the contract. A change on one side can then break the other side, and the contract gives no warning, because it does not describe the shortcut.</p>
+<p>A caller that knows only the contract keeps working when the part behind the contract changes, as long as the contract stays the same.</p>
+<h2 id="agents-change-the-system-from-the-spec">Agents change the system from the spec</h2>
+<p>The layers and their contracts describe the system. The AI agents that change the system do not sit in any of the three layers. They work one level above them, from the spec, one spec delta at a time.</p>
+<p>The spec describes the product as a customer meets it, not layer by layer. The demo shop writes one spec for each <em>capability</em>. A capability is one thing that the product does for the customer, such as the catalog or orders. The demo shop’s instructions for writing specs say: “A capability is a slice of the product, not a layer of it.”<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> So the spec of each capability covers both the API and the page that the customer uses.</p>
+<p>One spec delta can therefore touch more than one layer. A new field on a page may need a change to the API as well. Each part of the change still needs only its own layer and the contracts at its edges. If the contract itself must change, it changes first, and both sides build against the new contract, as Chapter 4 explains.</p>
+<p>The agent can still reach everything that the company has written down, through a small map of where each document lives, which Chapter 10 describes. The agent uses the map the way a reader uses the index of a book. It looks up what the change needs, rather than reading everything at once.</p>
+<h2 id="with-layers-an-agent-reads-less-of-the-system">With layers, an agent reads less of the system</h2>
+<p>Reading only one layer and its contracts is the main reason layers suit agents. A system split in this way is called <em>modular</em>, and it gives an agent <em>less context to manage</em>.</p>
+<p><em>Modular</em> means that the system is built from separate parts, and each part has a fixed way in: its API. <em>Less context to manage</em> means less for the agent to read. To make one change, the agent reads the spec delta, the code that it changes, and the API contracts at the edges of that code. For a change to a screen, that is the user application and the contract below it, as the blue band in Figure 3.1 shows. The agent does not need the insides of the API logic layer or the data layer.</p>
+<p>So far this is a claim of the design. No one has yet measured how much less an agent reads in a layered system, or whether it then makes fewer mistakes.</p>
+<p>The saving lasts only while the layer rules hold. If a fee is copied into the web app, the agent that changes the fee must read both the web app and the API logic layer. If the user application reads the database, the agent that changes a table must read the user application as well. Each broken rule makes the blue band in Figure 3.1 wider.</p>
+<h2 id="for-leaders">For leaders</h2>
+<p>Plan each layer for its own lifetime. Expect to replace the tools of the user application and the API logic, and choose them with that in mind. Expect to keep your data, and the way you store it, much longer. Before you buy a tool for the user application or the API logic, ask what it would cost to leave it.</p>
+<p>The shortcuts that join two layers, such as the user application reading the database, are quick to build. Each one ties two layers together, so that neither can be replaced alone. Refuse them in review, before they reach production, because removing one later means changing both layers.</p>
+<p>Chapter 4 asks what API-first means.</p>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn1"><p>Martin Fowler, <a href="https://martinfowler.com/bliki/PresentationDomainDataLayering.html">“Presentation Domain Data Layering”</a>, 2015.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p><a href="https://github.com/raunakkathuria/adlc/blob/2fba9c063f97813d754cf4f2103cd35a57da5b5a/prompts/spec.md#L40">Line 40 of the demo shop’s instructions for writing specs, <code>prompts/spec.md</code></a>. The demo shop is the public repo raunakkathuria/adlc.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+<nav class="pages"><a href="../chapter-2/">← Previous</a> · <a href="../">Contents</a> · <a href="../chapter-4/">Next →</a></nav>
+</main>
+<footer>© 2026 Raunak Kathuria. Free to read and share with credit, under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>. <a href="../llms.txt">llms.txt</a></footer>
+</body>
+</html>

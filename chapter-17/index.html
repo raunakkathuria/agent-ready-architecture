@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>17. No human in the loop for building · Agent-Ready Architecture</title>
+<meta name="description" content="How to automate everything between two decisions by a person">
+<meta name="author" content="Raunak Kathuria">
+<link rel="canonical" href="https://raunakkathuria.github.io/agent-ready-architecture/chapter-17/">
+<link rel="alternate" type="text/markdown" href="https://raunakkathuria.github.io/agent-ready-architecture/chapter-17/index.md">
+<meta property="og:type" content="article">
+<meta property="og:title" content="17. No human in the loop for building · Agent-Ready Architecture">
+<meta property="og:description" content="How to automate everything between two decisions by a person">
+<meta property="og:url" content="https://raunakkathuria.github.io/agent-ready-architecture/chapter-17/">
+<meta property="og:image" content="https://raunakkathuria.github.io/agent-ready-architecture/cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Chapter", "name": "17. No human in the loop for building", "description": "How to automate everything between two decisions by a person", "url": "https://raunakkathuria.github.io/agent-ready-architecture/chapter-17/", "author": {"@type": "Person", "name": "Raunak Kathuria"}, "isPartOf": {"@type": "Book", "name": "Agent-Ready Architecture", "url": "https://raunakkathuria.github.io/agent-ready-architecture/"}, "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/"}</script>
+</head>
+<body>
+<header><a href="../">Agent-Ready Architecture</a><a class="buy" href="https://leanpub.com/agent-ready-architecture">Get the PDF and EPUB</a></header>
+<main>
+<h1 id="17-no-human-in-the-loop-for-building">17. No human in the loop for building</h1>
+<p><strong>How to automate everything between two decisions by a person</strong></p>
+<p><em>Why people stand at two points only. What a person decides at Gate 1, and why that decision cannot be handed to an agent. Why a manual step between the gates is a defect in the line. How a path can earn release without a person at Gate 2, after evidence. How to switch the line off.</em></p>
+<p align="center">* * *</p>
+
+<blockquote>
+<p>“One great advantage which we may derive from machinery is from the check which it affords against the inattention, the idleness, or the dishonesty of human agents.”<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+<p>Charles Babbage</p>
+</blockquote>
+<p>Chapter 9 and Chapters 14 to 16 followed a change through the line. Agents wrote the spec delta, built the code, checked it, and sent problems back to their causes. People stand at two points only: Gate 1 and Gate 2, where Chapter 8 placed them.</p>
+<p>Babbage saw that a machine can check what tired people miss. The line uses its machines for the checks that repeat, and keeps people for the decisions.</p>
+<p>To keep people at the gates, and only there, everything between the gates runs with no person. A manual step there counts as a defect in the line. Once the checks have proven that they work, code that passes every check may merge on its own before Gate 2.</p>
+<p>A product can also release without a person at Gate 2, but only one path at a time, and only after evidence. A <em>path</em> is one class of changes, such as changes to the help pages. Each path must first run through an audit period with no compliance problems that got past the checks. Changes to a protected path (Chapter 11), such as payments and login, need a higher bar. The whole line also has one switch that turns it off.</p>
+<p>At Deriv, two rules stay in place: code owners and service owners approve what goes to production, and payments, login, balances, and data migrations carry a higher bar.</p>
+<p>Figure 17.1 shows the line again, with the band between the gates marked. A request and a bug both pass triage, and the line also reproduces a bug with a failing test. The Planner writes the spec delta before Gate 1. Between the gates, agents build and check, and no person approves anything.</p>
+<p><img src="figure-17-1.svg" alt="Figure 17.1. People decide at the two gates, and no person decides in between." /></p>
+<p>Figure 17.1. People decide at the two gates, and no person decides in between.</p>
+<h2 id="people-approve-the-spec-and-checks-test-the-code">People approve the spec, and checks test the code</h2>
+<p>The first version of my build tool asked a person for one decision: to read a short spec and say yes. After that, CI merged the code by itself. The tool promised that nobody needed to read the code. That first version ran only on internal repos that carried no risk, never on production code. Six weeks later, I removed the automatic merge, because how code merges is each team’s own decision. A person merged every change again, and I later dropped that promise.</p>
+<p>Months later, I wrote about that promise: “Half of that was right and half was wrong.” The right half was to decide the intent before any code exists, because a diff cannot show why a change should exist. The wrong half was to think that the automated checks of that time made a later review by a person unnecessary. An approved purpose cannot show that the code is safe.</p>
+<p>The line in this book keeps the right half: a person approves the intent at Gate 1. For the wrong half, the line adds checks that the early tool did not have. The code reviewer from Chapter 14 should use a model from a different provider from the Builder’s. The Verifier checks the whole feature against the spec. Once these checks have proven that they work, code may merge on its own, as Chapter 9 explains. The person’s review then moves to the release, at Gate 2.</p>
+<h2 id="only-a-person-approves-what-to-build">Only a person approves what to build</h2>
+<p>The first decision is what the product should do. At Gate 1, a person approves three things together:</p>
+<ul>
+<li><strong>The product spec:</strong> the business document that says what the product must do and why, for leaders. Stakeholders review it before Gate 1.</li>
+<li><strong>A working preview of the change:</strong> an agent makes it before any code is built. So the person sees the change before its code exists.</li>
+<li><strong>The spec delta:</strong> the Planner writes it before Gate 1. It changes the feature spec, which says what one feature must do, for engineers. It also holds any change to an API contract.</li>
+</ul>
+<p>After that approval, the build and the checks start on their own. An agent can help a person prepare the documents, but only a person approves. An agent never approves its own intent.</p>
+<p>The line also checks who approved. In the demo shop from Chapter 8, the build starts only after an approval from someone with write access to the repo. An approval from anyone else, including the bot account that runs the line, does not start it.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
+<p>Gate 1 is the one decision that the line can never make for itself. The line can check that the code matches the spec. It cannot check that the spec describes what the company wants.</p>
+<h2 id="automate-every-manual-step-between-the-gates">Automate every manual step between the gates</h2>
+<p>After Gate 1, agents build and check, and no person approves the work. If a person has to step in, the line has a defect, and the fix is to automate that step. This rule is about building. An agent that runs in production is a different case. A person approves each of its risky actions, such as a payment or a change of access, as Chapter 18 explains.</p>
+<p>Chapter 8 described how my team logged every manual step in a pilot of the line. The rule of the pilot was that each such step is a bug in the line. The pilot logged twelve of them. The count turns a vague feeling (that people still step in) into a list of defects that the team can work through. One more step stayed manual on purpose: the platform team reviews each piece of new infrastructure. Whether that review should count as a third gate is still an open question.</p>
+<p>The demo shop had one of these defects too. Gate 1 should be one decision. But when the line opened a spec pull request, GitHub asked for two approvals. One approval let the workflow run, and the other approved the spec. I clicked both. The first click was not a decision about the product at all. It came from how the line was set up: a pull request opened by the line’s own token starts no workflows until a person allows them. The line needs a separate identity, such as a GitHub App (a bot account with its own permissions).<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a></p>
+<p>In the book’s design for a product with production, code that passes every check may merge on its own, once the checks have proven themselves. The demo shop has no production, so there a person’s merge of each pull request stands in for Gate 2.</p>
+<h2 id="some-changes-can-earn-release-without-gate-2">Some changes can earn release without Gate 2</h2>
+<p>The second decision is what goes live. At Gate 2, a person approves the release to production. This decision carries the accountability for what customers see.</p>
+<p>A path can also earn the right to release without a person at Gate 2, but not all at once. A path earns an automatic release only after an audit period with no <em>compliance escapes</em>. A compliance escape is a compliance problem that got past every check and reached production. The risk and compliance owners decide, for each path, what counts as an escape, how long the audit period lasts, and who counts the escapes. This book gives no numbers for them, because each company and each path differs.</p>
+<p>Three rules keep this promotion safe:</p>
+<ul>
+<li><strong>The automation never approves its own promotion.</strong> The owner of the product and the owner of the risk approve it, for one path only.</li>
+<li><strong>Changes to protected paths need more evidence, not less.</strong> Changes to payments, login, balances, and data migrations need more automated tests and checks, and a higher bar that someone approves separately.</li>
+<li><strong>The promotion is not permanent.</strong> A problem that gets through again returns the path to a person’s approval.</li>
+</ul>
+<p>In my own work, no path has yet earned an automatic release. One line has released a feature to production, as Chapter 9 described. But the code owner of each repo approved that release at Gate 2. The demo shop has no production at all.</p>
+<h2 id="one-switch-must-stop-the-whole-line">One switch must stop the whole line</h2>
+<p>A line that runs with no person must also be easy to stop. The demo shop’s switch is a credential (a secret key that lets its agents call a model). With the credential, the line runs on its own, end to end. Without it, each step that calls a model explains itself and stops. The checks with no AI model in them still run.<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a></p>
+<p>So a person has to turn the line on, on purpose. A repo that can open pull requests on its own should not start doing so by accident.</p>
+<p>A larger line needs a <em>kill switch</em> as well. It blocks every new automatic run and pauses each running one before its next step. It keeps the evidence and the work that has already finished, so that people can see what happened. Once each agent has its own identity (Chapter 18), the switch should also be able to revoke that identity, so that a stopped agent cannot act again.</p>
+<h2 id="for-leaders">For leaders</h2>
+<p>A manual step between the gates is a defect in the line, so ask each team to log every one. Some reviews stay manual on purpose, such as a platform team’s review of new infrastructure. Decide for each such review whether it is a third gate, with a named person, or a step to automate.</p>
+<p>Release without a person at Gate 2 is earned one path at a time. Before a team asks for it on any path, name the risk and compliance owners for that path, and let them set the bar. Never let the line decide by itself that a path may release without a person.</p>
+<p>Make sure that you can switch the line off, and that someone knows how. On a larger line, that means a kill switch that is built and tested.</p>
+<p>Chapter 18 asks why security and compliance are non-negotiable when agents build, and how to enforce them.</p>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn1"><p>Charles Babbage, <a href="https://archive.org/details/oneconomyofmac00babb"><em>On the Economy of Machinery and Manufactures</em></a>, 1832, chapter 8, “Registering Operations”.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>The demo shop’s two gates are described at <a href="https://github.com/raunakkathuria/adlc/blob/2fba9c063f97813d754cf4f2103cd35a57da5b5a/AGENTS.md#L80-L85">lines 80 to 85 of its <code>AGENTS.md</code></a>. The check of who approved is at <a href="https://github.com/raunakkathuria/adlc/blob/2fba9c063f97813d754cf4f2103cd35a57da5b5a/.github/workflows/build.yml#L135-L150">lines 135 to 150 of <code>build.yml</code></a>.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>The design notes explain why a pull request opened by the line starts no workflows, at <a href="https://github.com/raunakkathuria/adlc/blob/2fba9c063f97813d754cf4f2103cd35a57da5b5a/docs/design.md#L142">line 142 of <code>docs/design.md</code></a>.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p><a href="https://github.com/raunakkathuria/adlc/blob/2fba9c063f97813d754cf4f2103cd35a57da5b5a/docs/design.md#L31">Line 31 of the demo shop’s <code>docs/design.md</code></a>.<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+<nav class="pages"><a href="../chapter-16/">← Previous</a> · <a href="../">Contents</a> · <a href="../chapter-18/">Next →</a></nav>
+</main>
+<footer>© 2026 Raunak Kathuria. Free to read and share with credit, under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>. <a href="../llms.txt">llms.txt</a></footer>
+</body>
+</html>

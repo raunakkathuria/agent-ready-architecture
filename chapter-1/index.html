@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1. Why architecture matters more than ever · Agent-Ready Architecture</title>
+<meta name="description" content="Fast agents need an architecture that says what to build, keeps changes small, and checks the work">
+<meta name="author" content="Raunak Kathuria">
+<link rel="canonical" href="https://raunakkathuria.github.io/agent-ready-architecture/chapter-1/">
+<link rel="alternate" type="text/markdown" href="https://raunakkathuria.github.io/agent-ready-architecture/chapter-1/index.md">
+<meta property="og:type" content="article">
+<meta property="og:title" content="1. Why architecture matters more than ever · Agent-Ready Architecture">
+<meta property="og:description" content="Fast agents need an architecture that says what to build, keeps changes small, and checks the work">
+<meta property="og:url" content="https://raunakkathuria.github.io/agent-ready-architecture/chapter-1/">
+<meta property="og:image" content="https://raunakkathuria.github.io/agent-ready-architecture/cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Chapter", "name": "1. Why architecture matters more than ever", "description": "Fast agents need an architecture that says what to build, keeps changes small, and checks the work", "url": "https://raunakkathuria.github.io/agent-ready-architecture/chapter-1/", "author": {"@type": "Person", "name": "Raunak Kathuria"}, "isPartOf": {"@type": "Book", "name": "Agent-Ready Architecture", "url": "https://raunakkathuria.github.io/agent-ready-architecture/"}, "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/"}</script>
+</head>
+<body>
+<header><a href="../">Agent-Ready Architecture</a><a class="buy" href="https://leanpub.com/agent-ready-architecture">Get the PDF and EPUB</a></header>
+<main>
+<h1 id="1-why-architecture-matters-more-than-ever">1. Why architecture matters more than ever</h1>
+<p><strong>Fast agents need an architecture that says what to build, keeps changes small, and checks the work</strong></p>
+<p><em>Why cheap code makes the architecture around it matter more. What a fast agent builds with no architecture. Why a stronger model still needs written rules. How layers keep each change small enough for an agent. Why the checks must come before the agents.</em></p>
+<p align="center">* * *</p>
+
+<blockquote>
+<p>“The value of 90% of my skills just dropped to $0. The leverage for the remaining 10% went up 1000x.”<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+<p>Kent Beck</p>
+</blockquote>
+<p>AI agents make code fast and cheap to write. Three jobs are still hard: deciding what to build, splitting the system into parts that can change one at a time, and checking the result. Skip these jobs, and an agent builds the wrong thing fast.</p>
+<p>Agents are non-deterministic, and a stronger model does not change that. So build your system to check their work. A person decides what to build. The system is split into parts, so that each change stays small. A check that the agent did not write decides whether the work is done. This book calls these choices the <em>architecture</em>: how a system is split into parts, how the parts connect, and how each change is described, built, and checked. Whether you can trust what an agent builds depends more on the architecture than on the agent.</p>
+<h2 id="architecture-decides-how-fast-you-can-change">Architecture decides how fast you can change</h2>
+<p>Architecture mattered long before agents wrote code. The Introduction described how Deriv replaced its old system with a new one.</p>
+<p>Like any system that grows for years, the old system had become slow to change. The new system was built in <em>layers</em> (levels stacked from the data at the bottom to the user applications on top). The layers talk to each other only through APIs, as Chapter 3 explains. It shipped in sixteen months.</p>
+<p>Both systems ran the same business at Deriv. What changed between them was the architecture. So the way a system is split into parts can decide how fast a company can change it. A tangled system stays hard to change, even when agents write the code. Each change that an agent writes still lands in a system, and the architecture of that system decides how hard the change is.</p>
+<h2 id="architecture-does-four-jobs-around-the-agent">Architecture does four jobs around the agent</h2>
+<p>When an agent writes the code, the architecture around it does four jobs. Three of them are the hard jobs from the start of this chapter. The fourth job lets the agent do what it does fast, which is to build from the spec:</p>
+<ul>
+<li><strong>Say what to build.</strong> A person decides what to build and approves the <em>spec</em> (the written description of what the product must do). Written rules sit next to the spec. They say how every change must be built, for example how to test it.</li>
+<li><strong>Let the agent build from the spec.</strong> The agent writes the code from the spec and the rules. Where the spec and the rules are clear, the agent does not have to guess.</li>
+<li><strong>Keep each change in one layer.</strong> Each layer offers an API to the layer above it, and the layers meet only through those APIs. So the agent changes one layer, and it reads only that layer and the APIs at its edges.</li>
+<li><strong>Check the result.</strong> A <em>check</em> is an automatic test or review of the work. The check that matters here is one that the agent did not write, so it does not share the agent’s mistakes. The check passes the work, or it sends the work back to the agent with the reason.</li>
+</ul>
+<p>Figure 1.1 puts the same agent in two places, to show what the four jobs change. On the left, nothing surrounds the agent, so its wrong code reaches customers. On the right, the four jobs surround it, and a check stops the wrong code before customers see it.</p>
+<p><img src="figure-1-1.svg" alt="Figure 1.1. Same agent, with and without a well-defined architecture." /></p>
+<p>Figure 1.1. Same agent, with and without a well-defined architecture.</p>
+<h2 id="this-book-helps-you-build-that-architecture">This book helps you build that architecture</h2>
+<p>The right side of Figure 1.1 is what this book helps you build. The book is for engineers and tech leads who build software with AI agents every day. It is also for the leaders who decide how those teams work. A leader can read just the opening paragraphs of each chapter and the “For leaders” section at its end.</p>
+<p>The Introduction lists the three parts of the book and where its stories come from. Chapter 8 compares product development to an assembly line in a factory, where agents build each change and checks test it. This book calls that assembly line <em>the line</em>.</p>
+<h2 id="without-architecture-fast-agents-break-things-faster">Without architecture, fast agents break things faster</h2>
+<p>The left side of Figure 1.1 is the easy way to start. You ask an agent for code, it writes the code in seconds, and you keep what seems to work. This way of working is often called <em>vibe coding</em>: building with AI, with no spec, no plan, and no checks.</p>
+<p>I built a side project this way, and at first it was exciting. Within a week, the project had 137 commits, “each one a desperate attempt to fix what the previous commit had broken”.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> With each commit, the project became harder to change, to debug, and to trace.</p>
+<p>The next projects still had an agent write the code, but inside a fixed way of working:</p>
+<ul>
+<li>Each feature started as documents: the requirements, the plan for the code, and what “done” means.</li>
+<li>The work went in phases, and each phase had clear criteria to start and to finish.</li>
+<li>Tests checked the code that the agent wrote.</li>
+</ul>
+<p>The post that tells this story says that this way of working “has worked well for three projects”.</p>
+<p>An agent writes faster than any person, so with no architecture around it, it also breaks things faster. In the side project, that speed went into fixes of fixes, 137 of them in one week.</p>
+<h2 id="better-models-still-need-your-written-rules">Better models still need your written rules</h2>
+<p>The projects that worked began with documents that said what to build and how. Every agent runs on an AI <em>model</em> (the part that a provider trains), and providers release stronger models often. Some engineers expect a strong model to know the “how” by itself.</p>
+<p>When one team discussed written rules for how its agents should lay out code, one engineer asked whether such rules were still needed. In the engineer’s view, modern models already knew how to structure files, so more rules might make the results worse.</p>
+<p>The next day, an engineer reported what one of the newest and strongest models did when no written rule said otherwise. It pasted the same code into several files. It also wrote weak tests, which checked only that an endpoint returned the status code 200. Such a test shows that the API answered with a success code, not that the answer was right.</p>
+<p>A strong model knows a lot about good code in general. But it does not know the choices your team has made, such as one copy of each piece of logic, or tests that check the answer. The model in that report copied code and wrote weak tests where no written rule asked for anything else. So write the rules down next to the spec, where every agent reads them, and keep them when you move to a newer model.</p>
+<h2 id="agents-miss-things-in-a-tangled-system">Agents miss things in a tangled system</h2>
+<p>Written rules tell the agent how to build. The architecture decides how much the agent must read before it can build anything.</p>
+<p>Deriv’s old system shows the problem. One customer’s details were stored in several tables, as the Introduction describes, so one change had to update each copy. An engineer who has worked on a system like this for years can cross its boundaries from memory. An agent knows only what it is given. So for one change in such a system, an agent either misses one of the copies or must first read most of the system.</p>
+<p>The layers of the new system were designed for people and low-code tools. In my view, they suit agents even better, because each change needs only one layer and the APIs at its edges. Nobody has measured how much reading that saves.</p>
+<p>An agent needs the layers more than a person does, because it has no memory of the system to fall back on.</p>
+<h2 id="set-up-the-checks-before-agents-write-code">Set up the checks before agents write code</h2>
+<p>Rules and layers make the agent’s work better, but they do not make it right. An agent can still skip a rule or misread a spec, and its work can still look right. The weak tests in the story above show the risk. When the agent writes the only tests, those tests check the agent’s own reading of the spec.</p>
+<p>Once, a colleague proposed moving one more service to code that agents write. The answer was: not yet, because the checks had to be in place first. Agents change code faster than people can read the changes. So a person who reads each change cannot be the check, and the automatic checks must be in place before agents start to change a service.</p>
+<p>The demo shop states the same limit in its design notes: “none of this makes an agent reliable. It makes an unreliable agent’s output checkable”.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> A check lets you trust work that no person has read line by line. For that, the agent must not have written the check, and the check must run on every change.</p>
+<p>A check that sends work back also starts a loop. The agent gets the failure and the reason, and it tries again. In this book’s design, when the same failure keeps coming back, the team fixes the rule that let it through, or adds a check. Then the next change does not fail in the same way. Loops like this one let a system find its own faults and fix them. Part 2 builds these loops in Chapter 16. First, Part 1 covers the system they fix.</p>
+<h2 id="for-leaders">For leaders</h2>
+<p>Before you ask whether to use AI agents, ask what architecture they will work in.<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a></p>
+<p>Treat the specs, the APIs, and the checks as the assets that your company keeps. Agents can write the code again. If no spec describes a piece of code, that code should not run in production, because nobody can check it against what the business wants.</p>
+<p>Budget for adding checks to each old system. Count on speed from agents there only after those checks run.</p>
+<p>Chapter 2 asks why a system built from standard parts, like LEGO® bricks, can change one part at a time.</p>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn1"><p>Kent Beck, <a href="https://newsletter.kentbeck.com/p/90-of-my-skills-are-now-worth-0">“90% of My Skills Are Now Worth $0”</a>, April 19, 2023. Beck first wrote these words in a tweet, on the day that he got over his reluctance to try ChatGPT. The post repeats them in its last section. In the post he writes that he does not have the answer for which skills are in the 90% and which are in the 10%.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p><a href="https://raunakkathuria.substack.com/p/vibe-to-craft-coding-mastering-ai">“From Vibe to Craft Coding: Mastering AI Development”</a>, my post about this project and the way of working that replaced vibe coding.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p><a href="https://github.com/raunakkathuria/adlc/blob/2fba9c063f97813d754cf4f2103cd35a57da5b5a/CONCEPT.md#L126">Line 126 of the demo shop’s <code>CONCEPT.md</code></a>. The line goes on: the two decisions that matter “land on a person who can be held to them”.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p><a href="https://raunakkathuria.substack.com/p/the-agentic-stack">“The Agentic Stack”</a>, my post on what AI agents change in a system. It says: “Most leaders ask: “Should we use AI?” That’s the wrong level.” Then: “Ask instead: What’s the architecture?”<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+<nav class="pages"><a href="../part-1/">← Previous</a> · <a href="../">Contents</a> · <a href="../chapter-2/">Next →</a></nav>
+</main>
+<footer>© 2026 Raunak Kathuria. Free to read and share with credit, under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>. <a href="../llms.txt">llms.txt</a></footer>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 556" width="560" height="556" role="img" aria-labelledby="fig-title fig-desc" font-family="Helvetica, Arial, sans-serif">
+  <title id="fig-title">Figure 1.1. Same agent, with and without a well-defined architecture</title>
+  <desc id="fig-desc">Two panels show the same AI agent. On the left, with no defined architecture, only a prompt goes into the agent. The agent writes a lot of code fast, and some pieces of the code are marked wrong. There is no check, so all of the code, the wrong pieces too, reaches customers. On the right, with a well-defined architecture, a spec and written rules, approved by a person, go into the agent. The agent's code lands in one of three layers: user application, API logic and data. Here it lands in the API logic layer. A check that the agent did not write tests the code. Code that passes goes on to customers. Code that fails is sent back to the agent.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#B91C1C"/>
+    </marker>
+  </defs>
+
+  <!-- A thin line splits the two panels -->
+  <line x1="280" y1="14" x2="280" y2="546" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <!-- Panel titles -->
+  <text x="140" y="30" text-anchor="middle" font-size="16" font-weight="bold" fill="#0F172A">No defined architecture</text>
+  <text x="420" y="30" text-anchor="middle" font-size="16" font-weight="bold" fill="#0F172A">Well-defined architecture</text>
+
+  <!-- Inputs: white boxes -->
+  <rect x="60" y="46" width="160" height="48" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+  <text x="140" y="75" text-anchor="middle" font-size="15" font-weight="bold" fill="#0F172A">A prompt</text>
+
+  <rect x="330" y="46" width="180" height="48" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+  <text x="420" y="66" text-anchor="middle" font-size="15" font-weight="bold" fill="#0F172A">Spec and rules</text>
+  <text x="420" y="85" text-anchor="middle" font-size="13" fill="#334155">approved by a person</text>
+
+  <line x1="140" y1="94" x2="140" y2="116" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="420" y1="94" x2="420" y2="116" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- The same AI agent: blue rounded boxes -->
+  <rect x="60" y="118" width="160" height="48" rx="16" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="140" y="148" text-anchor="middle" font-size="16" font-weight="bold" fill="#1E3A8A">AI agent</text>
+
+  <rect x="330" y="118" width="180" height="48" rx="16" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="420" y="148" text-anchor="middle" font-size="16" font-weight="bold" fill="#1E3A8A">AI agent</text>
+
+  <line x1="140" y1="166" x2="140" y2="188" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="420" y1="166" x2="420" y2="188" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Left: a lot of code, written fast; some pieces are wrong -->
+  <rect x="20" y="190" width="240" height="150" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+  <text x="140" y="210" text-anchor="middle" font-size="14" font-weight="bold" fill="#0F172A">Code, written fast</text>
+
+  <rect x="34" y="220" width="64" height="26" fill="#FFFFFF" stroke="#334155" stroke-width="1.5"/>
+  <text x="66" y="238" text-anchor="middle" font-size="13" fill="#0F172A">code</text>
+  <rect x="108" y="220" width="64" height="26" fill="#FFFFFF" stroke="#334155" stroke-width="1.5"/>
+  <text x="140" y="238" text-anchor="middle" font-size="13" fill="#0F172A">code</text>
+  <rect x="182" y="220" width="64" height="26" fill="#FFFFFF" stroke="#334155" stroke-width="1.5"/>
+  <text x="214" y="238" text-anchor="middle" font-size="13" fill="#0F172A">code</text>
+
+  <rect x="34" y="280" width="64" height="26" fill="#FFFFFF" stroke="#334155" stroke-width="1.5"/>
+  <text x="66" y="298" text-anchor="middle" font-size="13" fill="#0F172A">code</text>
+  <rect x="108" y="280" width="64" height="26" fill="#FFFFFF" stroke="#334155" stroke-width="1.5"/>
+  <text x="140" y="298" text-anchor="middle" font-size="13" fill="#0F172A">code</text>
+  <rect x="182" y="280" width="64" height="26" fill="#FFFFFF" stroke="#334155" stroke-width="1.5"/>
+  <text x="214" y="298" text-anchor="middle" font-size="13" fill="#0F172A">code</text>
+
+  <!-- Wrong: red, dashed rounded labels -->
+  <rect x="36" y="251" width="60" height="21" rx="10" fill="#FEE2E2" stroke="#B91C1C" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <text x="66" y="266" text-anchor="middle" font-size="12" font-weight="bold" fill="#7F1D1D">wrong</text>
+  <rect x="184" y="251" width="60" height="21" rx="10" fill="#FEE2E2" stroke="#B91C1C" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <text x="214" y="266" text-anchor="middle" font-size="12" font-weight="bold" fill="#7F1D1D">wrong</text>
+  <rect x="110" y="311" width="60" height="21" rx="10" fill="#FEE2E2" stroke="#B91C1C" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <text x="140" y="326" text-anchor="middle" font-size="12" font-weight="bold" fill="#7F1D1D">wrong</text>
+
+  <!-- Left: nothing stops the code -->
+  <line x1="140" y1="340" x2="140" y2="480" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="152" y="410" font-size="14" fill="#334155">No check</text>
+
+  <!-- Right: the layers, white boxes; the changed layer has a thicker line -->
+  <rect x="296" y="190" width="228" height="150" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+  <text x="410" y="210" text-anchor="middle" font-size="14" font-weight="bold" fill="#0F172A">Layers</text>
+
+  <rect x="308" y="220" width="204" height="30" fill="#FFFFFF" stroke="#334155" stroke-width="1.5"/>
+  <text x="318" y="240" font-size="13" fill="#0F172A">User application</text>
+  <rect x="308" y="258" width="204" height="30" fill="#FFFFFF" stroke="#334155" stroke-width="3"/>
+  <text x="318" y="278" font-size="13" font-weight="bold" fill="#0F172A">API logic</text>
+  <rect x="446" y="263" width="56" height="20" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+  <text x="474" y="277" text-anchor="middle" font-size="12" fill="#0F172A">code</text>
+  <rect x="308" y="296" width="204" height="30" fill="#FFFFFF" stroke="#334155" stroke-width="1.5"/>
+  <text x="318" y="316" font-size="13" fill="#0F172A">Data</text>
+
+  <line x1="420" y1="340" x2="420" y2="360" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Right: a check with no AI model, a gray square-cornered box -->
+  <rect x="330" y="362" width="180" height="50" fill="#F1F5F9" stroke="#334155" stroke-width="2"/>
+  <text x="420" y="382" text-anchor="middle" font-size="15" font-weight="bold" fill="#0F172A">Check</text>
+  <text x="420" y="401" text-anchor="middle" font-size="12" fill="#334155">not written by the agent</text>
+
+  <line x1="370" y1="412" x2="370" y2="430" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="478" y1="412" x2="478" y2="430" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Results: passed is green and solid; sent back is red and dashed -->
+  <rect x="330" y="432" width="80" height="26" rx="13" fill="#DCFCE7" stroke="#15803D" stroke-width="2"/>
+  <text x="370" y="450" text-anchor="middle" font-size="13" font-weight="bold" fill="#14532D">Passed</text>
+  <rect x="430" y="432" width="96" height="26" rx="13" fill="#FEE2E2" stroke="#B91C1C" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="478" y="450" text-anchor="middle" font-size="13" font-weight="bold" fill="#7F1D1D">Sent back</text>
+
+  <!-- Work sent back to the agent: red dashed arrow -->
+  <path d="M 526 445 L 546 445 L 546 142 L 512 142" fill="none" stroke="#B91C1C" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow-red)"/>
+
+  <line x1="370" y1="458" x2="370" y2="480" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Customers: simple person icons -->
+  <circle cx="140" cy="494" r="9" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+  <path d="M 124 524 Q 124 508 140 508 Q 156 508 156 524 Z" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+  <text x="140" y="542" text-anchor="middle" font-size="13" fill="#0F172A">Customers</text>
+
+  <circle cx="370" cy="494" r="9" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+  <path d="M 354 524 Q 354 508 370 508 Q 386 508 386 524 Z" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+  <text x="370" y="542" text-anchor="middle" font-size="13" fill="#0F172A">Customers</text>
+</svg>

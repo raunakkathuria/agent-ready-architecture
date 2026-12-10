@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800" role="img" aria-labelledby="fig-title fig-desc" font-family="Helvetica, Arial, sans-serif">
+  <title id="fig-title">Figure 18.1. Security at every point of the line, and after release</title>
+  <desc id="fig-desc">The assembly line from Chapter 17, from top to bottom, with a numbered mark at each point where security acts. 1: the issue that enters the line is data, not orders. 2: the Planner writes a spec delta that says who may call each new endpoint. 3: the Builder works with its own identity and only the access that its job needs. 4: the checks guard the merge: the build check, the Verifier, the reviewer, which reviews code and security, and the quality station. A security check stops the merge when it is unsure. 5: at Gate 1 a person approves what to build, and at Gate 2 a person approves the release, and both approvals must be hard to fake. After the release, in production: 6: an agent that acts for a customer passes each action through a checking service, which holds its limits outside the model, and a person approves the risky actions. 7: every decision goes into a record that shows any later change.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#334155"/>
+    </marker>
+  </defs>
+
+  <!-- Leader lines from each element to its numbered mark -->
+  <g stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="3 3">
+    <line x1="279" y1="36" x2="358" y2="36"/>
+    <line x1="279" y1="104" x2="358" y2="104"/>
+    <line x1="246" y1="194" x2="358" y2="194"/>
+    <line x1="279" y1="286" x2="358" y2="286"/>
+    <line x1="334" y1="390" x2="358" y2="390"/>
+    <line x1="246" y1="516" x2="358" y2="516"/>
+    <line x1="338" y1="646" x2="358" y2="646"/>
+    <line x1="338" y1="722" x2="358" y2="722"/>
+  </g>
+
+  <!-- 1. The issue: data, drawn as a white box -->
+  <rect x="125" y="16" width="150" height="40" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+  <text x="200" y="41" text-anchor="middle" font-size="14" fill="#0F172A">Issue</text>
+  <line x1="200" y1="56" x2="200" y2="78" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- 2. Planner: an AI agent, drawn as a blue rounded box -->
+  <rect x="125" y="80" width="150" height="48" rx="12" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="200" y="100" text-anchor="middle" font-size="14" font-weight="bold" fill="#1E3A8A">Planner</text>
+  <text x="200" y="118" text-anchor="middle" font-size="12" fill="#1E3A8A">writes the spec delta</text>
+  <line x1="200" y1="128" x2="200" y2="146" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Gate 1: a human gate, drawn as an amber diamond -->
+  <polygon points="200,148 246,194 200,240 154,194" fill="#FDE68A" opacity="0.6"/>
+  <polygon points="200,154 240,194 200,234 160,194" fill="#FEF3C7" stroke="#B45309" stroke-width="3.5"/>
+  <text x="200" y="199" text-anchor="middle" font-size="14" font-weight="bold" fill="#78350F">Gate 1</text>
+  <text x="146" y="190" text-anchor="end" font-size="13" font-weight="bold" fill="#78350F">A person approves</text>
+  <text x="146" y="206" text-anchor="end" font-size="13" font-weight="bold" fill="#78350F">what to build</text>
+  <line x1="200" y1="240" x2="200" y2="260" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- 3. Builder: an AI agent -->
+  <rect x="125" y="262" width="150" height="48" rx="12" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="200" y="282" text-anchor="middle" font-size="14" font-weight="bold" fill="#1E3A8A">Builder</text>
+  <text x="200" y="300" text-anchor="middle" font-size="12" fill="#1E3A8A">writes the code</text>
+  <line x1="200" y1="310" x2="200" y2="330" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- 4. The checks: one check with no AI model (gray square box) and three AI agents (blue rounded boxes) -->
+  <rect x="70" y="332" width="260" height="116" rx="6" fill="none" stroke="#94A3B8" stroke-width="1.5"/>
+  <text x="200" y="352" text-anchor="middle" font-size="13" font-weight="bold" fill="#334155">Checks guard the merge</text>
+  <rect x="82" y="362" width="114" height="34" fill="#F1F5F9" stroke="#334155" stroke-width="2"/>
+  <text x="139" y="384" text-anchor="middle" font-size="13" fill="#0F172A">Build check</text>
+  <rect x="204" y="362" width="114" height="34" rx="10" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="261" y="384" text-anchor="middle" font-size="13" fill="#1E3A8A">Verifier</text>
+  <rect x="82" y="404" width="114" height="38" rx="10" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="139" y="420" text-anchor="middle" font-size="13" fill="#1E3A8A">Reviewer</text>
+  <text x="139" y="435" text-anchor="middle" font-size="12" fill="#1E3A8A">code and security</text>
+  <rect x="204" y="404" width="114" height="38" rx="10" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="261" y="428" text-anchor="middle" font-size="13" fill="#1E3A8A">Quality station</text>
+  <line x1="200" y1="448" x2="200" y2="468" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Gate 2: a human gate -->
+  <polygon points="200,470 246,516 200,562 154,516" fill="#FDE68A" opacity="0.6"/>
+  <polygon points="200,476 240,516 200,556 160,516" fill="#FEF3C7" stroke="#B45309" stroke-width="3.5"/>
+  <text x="200" y="521" text-anchor="middle" font-size="14" font-weight="bold" fill="#78350F">Gate 2</text>
+  <text x="146" y="512" text-anchor="end" font-size="13" font-weight="bold" fill="#78350F">A person approves</text>
+  <text x="146" y="528" text-anchor="end" font-size="13" font-weight="bold" fill="#78350F">the release</text>
+  <line x1="200" y1="562" x2="200" y2="582" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Production: a white box that holds what runs after the release -->
+  <rect x="30" y="584" width="308" height="200" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+  <text x="184" y="606" text-anchor="middle" font-size="14" font-weight="bold" fill="#0F172A">Production</text>
+
+  <!-- 6. A running agent passes each action through a checking service (no AI model) -->
+  <rect x="46" y="622" width="130" height="48" rx="12" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="111" y="642" text-anchor="middle" font-size="14" font-weight="bold" fill="#1E3A8A">Agent</text>
+  <text x="111" y="660" text-anchor="middle" font-size="12" fill="#1E3A8A">acts for a customer</text>
+  <line x1="176" y1="646" x2="200" y2="646" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="202" y="622" width="132" height="48" fill="#F1F5F9" stroke="#334155" stroke-width="2"/>
+  <text x="268" y="642" text-anchor="middle" font-size="13" fill="#0F172A">Checking service</text>
+  <text x="268" y="660" text-anchor="middle" font-size="12" fill="#0F172A">checks each action</text>
+
+  <!-- A person approves the risky actions of a running agent -->
+  <line x1="111" y1="670" x2="111" y2="694" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <polygon points="111,696 133,718 111,740 89,718" fill="#FEF3C7" stroke="#B45309" stroke-width="2.5"/>
+  <text x="111" y="758" text-anchor="middle" font-size="12" font-weight="bold" fill="#78350F">A person approves</text>
+  <text x="111" y="773" text-anchor="middle" font-size="12" font-weight="bold" fill="#78350F">risky actions</text>
+
+  <!-- 7. The record of every decision: data, drawn as a white box -->
+  <line x1="268" y1="670" x2="268" y2="700" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="202" y="702" width="132" height="40" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+  <text x="268" y="719" text-anchor="middle" font-size="13" fill="#0F172A">Record</text>
+  <text x="268" y="735" text-anchor="middle" font-size="12" fill="#0F172A">of every decision</text>
+
+  <!-- The numbered marks and their labels -->
+  <g font-size="13" fill="#0F172A">
+    <circle cx="372" cy="36" r="11" fill="#334155"/>
+    <text x="372" y="41" text-anchor="middle" font-weight="bold" fill="#FFFFFF">1</text>
+    <text x="392" y="41">Data, not orders</text>
+
+    <circle cx="372" cy="104" r="11" fill="#334155"/>
+    <text x="372" y="109" text-anchor="middle" font-weight="bold" fill="#FFFFFF">2</text>
+    <text x="392" y="100">Says who may call</text>
+    <text x="392" y="116">each endpoint</text>
+
+    <circle cx="372" cy="194" r="11" fill="#334155"/>
+    <text x="372" y="199" text-anchor="middle" font-weight="bold" fill="#FFFFFF">5</text>
+    <text x="392" y="190">An approval that is</text>
+    <text x="392" y="206">hard to fake</text>
+
+    <circle cx="372" cy="286" r="11" fill="#334155"/>
+    <text x="372" y="291" text-anchor="middle" font-weight="bold" fill="#FFFFFF">3</text>
+    <text x="392" y="282">Its own identity,</text>
+    <text x="392" y="298">only the access it needs</text>
+
+    <circle cx="372" cy="390" r="11" fill="#334155"/>
+    <text x="372" y="395" text-anchor="middle" font-weight="bold" fill="#FFFFFF">4</text>
+    <text x="392" y="386">Security checks</text>
+    <text x="392" y="402">stop when unsure</text>
+
+    <circle cx="372" cy="516" r="11" fill="#334155"/>
+    <text x="372" y="521" text-anchor="middle" font-weight="bold" fill="#FFFFFF">5</text>
+    <text x="392" y="512">An approval that is</text>
+    <text x="392" y="528">hard to fake</text>
+
+    <circle cx="372" cy="646" r="11" fill="#334155"/>
+    <text x="372" y="651" text-anchor="middle" font-weight="bold" fill="#FFFFFF">6</text>
+    <text x="392" y="642">Limits outside</text>
+    <text x="392" y="658">the model</text>
+
+    <circle cx="372" cy="722" r="11" fill="#334155"/>
+    <text x="372" y="727" text-anchor="middle" font-weight="bold" fill="#FFFFFF">7</text>
+    <text x="392" y="718">A record that shows</text>
+    <text x="392" y="734">every change</text>
+  </g>
+</svg>

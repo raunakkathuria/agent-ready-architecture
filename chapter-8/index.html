@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>8. Product development as an assembly line · Agent-Ready Architecture</title>
+<meta name="description" content="How every request moves through fixed stations, with people at two gates">
+<meta name="author" content="Raunak Kathuria">
+<link rel="canonical" href="https://raunakkathuria.github.io/agent-ready-architecture/chapter-8/">
+<link rel="alternate" type="text/markdown" href="https://raunakkathuria.github.io/agent-ready-architecture/chapter-8/index.md">
+<meta property="og:type" content="article">
+<meta property="og:title" content="8. Product development as an assembly line · Agent-Ready Architecture">
+<meta property="og:description" content="How every request moves through fixed stations, with people at two gates">
+<meta property="og:url" content="https://raunakkathuria.github.io/agent-ready-architecture/chapter-8/">
+<meta property="og:image" content="https://raunakkathuria.github.io/agent-ready-architecture/cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Chapter", "name": "8. Product development as an assembly line", "description": "How every request moves through fixed stations, with people at two gates", "url": "https://raunakkathuria.github.io/agent-ready-architecture/chapter-8/", "author": {"@type": "Person", "name": "Raunak Kathuria"}, "isPartOf": {"@type": "Book", "name": "Agent-Ready Architecture", "url": "https://raunakkathuria.github.io/agent-ready-architecture/"}, "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/"}</script>
+</head>
+<body>
+<header><a href="../">Agent-Ready Architecture</a><a class="buy" href="https://leanpub.com/agent-ready-architecture">Get the PDF and EPUB</a></header>
+<main>
+<h1 id="8-product-development-as-an-assembly-line">8. Product development as an assembly line</h1>
+<p><strong>How every request moves through fixed stations, with people at two gates</strong></p>
+<p><em>Why this book compares building software with AI agents to an assembly line. Where the line sits in the product cycle, and why context and intelligence sit at its center. How people and agents decide what to build before the line starts. Why every request becomes one issue that moves through fixed stations, each with a check. Why people decide at two gates instead of working on the line.</em></p>
+<p align="center">* * *</p>
+
+<blockquote>
+<p>“People need only respond when there is an abnormality, thus eliminating the need for a person to watch over the equipment.”<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+<p>Toyota Production System</p>
+</blockquote>
+<p>Part 1 built a system that agents can change safely: bricks with fixed contracts, three layers, one home for each rule and fact, and data that the company owns. Part 2 turns to the work of changing it. That work is no longer mostly typing. It is understanding the request, deciding what to build, checking the result, and releasing it. Before agents, building took most of the effort on a change. When agents write the code, the build shrinks to a thin slice, and deciding what to build and checking what was built take most of the time. Figure 8.1 is a sketch of that shift, drawn from experience rather than measurement.</p>
+<p><img src="figure-8-1.svg" alt="Figure 8.1. Where the time goes on a change, before and after agents write the code." /></p>
+<p>Figure 8.1. Where the time goes on a change, before and after agents write the code.</p>
+<p>This chapter shows a way to organize that work, which this book calls the <em>agentic development life cycle</em>, or <em>ADLC</em>. A development life cycle is the series of steps that turns a request into released software. In the ADLC, AI agents do most of these steps.</p>
+<p>The book compares the ADLC to an <em>assembly line</em>, like the line in a car factory, and calls it <em>the line</em> for short. The comparison fits because the ADLC works the way a factory line works. Every change goes through the same steps, in the same order. AI agents do the work at most steps, and after each step a check tests the result. A change that fails the check goes back, and a change that passes moves on. People do not work on the line. They make two decisions about it: what to build, before the line builds it, and whether to release it, after the line has checked it. Some teams call a line like this a <em>software factory</em>. In the line that this book describes, people still make those two decisions.</p>
+<p>As in Part 1, some examples come from the demo shop, so you can check them.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
+<p>Others come from a pilot of the line, and from an agent tool that runs the stages before the build.</p>
+<p>The line does not cover all of product development. Figure 8.2 shows the whole product cycle, in eight stages. The line starts when a request becomes an issue, before Gate 1, and ends at the release, after Gate 2. Most of its work is in two stages: Build and Validate. <em>Context and intelligence</em> sit at the center of the cycle. The context is what the company knows about its customers, its business, and its standards. Intelligence is the AI model that uses the context at every stage. Every stage also adds to the context.</p>
+<p><img src="figure-8-2.svg" alt="Figure 8.2. The eight stages of the product cycle, with context and intelligence at the center." /></p>
+<p>Figure 8.2. The eight stages of the product cycle, with context and intelligence at the center.</p>
+<p>A person makes two decisions on the way through these stages, at the two <em>gates</em>.</p>
+<ul>
+<li><strong>Discover: find a problem worth solving.</strong> People and agents study what customers do and say. A number shows where customers stop. The context says why they stop.</li>
+<li><strong>Define: say who it is for and what must be true.</strong> The team answers three questions: who is it for, what are they trying to achieve, and why should they choose us. An agent writes the answers into a brief (a short note of the customer’s needs and the goals). The agent also writes the spec.</li>
+<li><strong>Design: compare real options before you choose.</strong> Agents draft several design options for the screens, and people choose one. Then a person approves what to build. This decision is <em>Gate 1</em>.</li>
+<li><strong>Build: turn the approved spec into working code.</strong> Agents write the code on the line, one job at a time. No person works here.</li>
+<li><strong>Validate: prove that the work does what the spec says.</strong> Tests and review agents check the work, and none of them built it. A failure sends the work back to the agent that built it, as the red arrow from Validate to Build shows. Then a person approves the release to production. This decision is <em>Gate 2</em>.</li>
+<li><strong>Launch: help customers start.</strong> The team announces the change and helps the first customers use it.</li>
+<li><strong>Grow: bring the change to more customers.</strong> Marketing finds the customers who are not yet using the change and works to reach them.</li>
+<li><strong>Operate and learn: keep the product working, and learn from it.</strong> Engineers keep the product reliable, and support answers customers’ questions. What they learn, such as a question that support hears every day, becomes new context for the next round.</li>
+</ul>
+<h2 id="every-stage-reads-the-shared-context">Every stage reads the shared context</h2>
+<p>Every stage in the list reads the context at the center of Figure 8.2. Chapter 7 showed that every company can buy the same AI models. So the advantage is in what the model is told: who the customers are, what the company has tried before, and what good work looks like there.</p>
+<p>An agent that works without this knowledge guesses. Its guesses read well, so a reviewer may not spot them. Agents are also fast, so a team can build a lot on a wrong guess before anyone notices. A person can stop the guessing by explaining the company in every prompt. But then the person does the slow work again, and in a different way each time. The context does that work once, in one place that every agent reads.</p>
+<p>Data is part of the context, but data shows what happened, not why. When the numbers show that many customers open the order page and then leave, they cannot tell the team why. The price may have surprised the customers, the form may have broken on a phone, or the customers may only have wanted to compare prices. Each cause needs a different fix. So the context also holds what people learned by watching customers and asking them: what customers tried to do, and what they compared the product with. It also holds the company’s own memory: what it decided before and why, and what it counts as good enough.</p>
+<p>The person at Gate 1 decides with whatever the context holds. If the context does not say why customers leave the order page, that person approves a fix for a guess.</p>
+<h2 id="three-stages-decide-what-to-build">Three stages decide what to build</h2>
+<p>The context feeds the first three stages: Discover, Define, and Design. They end at Gate 1, where a person decides what to build.</p>
+<p>Start with three questions about the customer. Their answers are the product’s <em>positioning</em>:</p>
+<ul>
+<li><strong>Who is it for?</strong> A group of customers, and the moment when they need the product.</li>
+<li><strong>What are they trying to achieve?</strong> The result that they want, and what stands in their way. This comes before any feature.</li>
+<li><strong>Why should they choose us?</strong> What the product does better than the other options. Doing nothing is one of those options.</li>
+</ul>
+<p>If the team cannot answer the third question, it has no reason to build yet.</p>
+<p>One agent tool runs these stages in six steps:</p>
+<ol type="1">
+<li><strong>Question the idea.</strong> The tool asks about the idea until it has found the decisions that the idea depends on.</li>
+<li><strong>Write the product context.</strong> This holds short profiles of the customers and a brief with the goals and how to measure them. It also holds a log of each decision and its reason, and a spec for each feature, with rules that a test can check.</li>
+<li><strong>Compare design options.</strong> The tool maps the menus, the main journeys of customers through the product, and what each screen shows when it loads, is empty, fails, or works. It drafts 8 to 12 design options and keeps the three strongest, so that people choose between real options.</li>
+<li><strong>Design the screens</strong> for each of the three options.</li>
+<li><strong>Set the visual design:</strong> the colors, the movement between screens, and the shared screen parts, which Chapter 10 calls the <em>design system</em>.</li>
+<li><strong>Build a working preview</strong> that people can try, and that a separate reviewer tests.</li>
+</ol>
+<p>The tool writes the spec only after it has questioned the idea, because a well-written spec can still describe a product that nobody needs. So the team starts from a problem and a goal, and tests both before it writes the spec. Later, the code must follow the spec, as Chapter 11 explains. That rule is safe only because the spec was tested here first.</p>
+<p>Three things reach Gate 1 together. The first is a business document that people can read: the product spec, which starts with the brief. The second is a working preview that they can try. The third is the spec delta (the proposed change to the spec from Chapter 3). The Planner agent writes it on the line, before Gate 1. The spec delta includes any change to an API contract, so a person approves each contract before anyone writes the code, as Chapter 4 explained.</p>
+<p>A bug or a small change skips most of these steps, as the gray arrow in Figure 8.2 shows, because the product and its spec already exist. Only a small part of the spec must change, so the spec delta is short. The Planner agent still writes it, and a person still approves it at Gate 1.</p>
+<h2 id="fixed-stations-carry-each-change-to-release">Fixed stations carry each change to release</h2>
+<p>Gate 1 is where the two halves of the cycle meet. Before it, people and agents decide what to build, and they need judgment more than speed. The line’s first stations also run before Gate 1: they sort the request and write the spec delta that the person approves. Between Gate 1 and Gate 2, the line builds and checks the change, and what it needs is speed and the same result every time.</p>
+<p>On the line, each change moves through a fixed order of <em>stations</em>. A station is one step of the line, with one job, such as sorting a request, writing the spec delta, or writing the code. Between the two gates, the line runs on its own, and a person steps in only when the line stops and asks.</p>
+<p>Figure 8.3 shows the line from top to bottom. Requests from many places become one issue. Each station does one job and is followed by a check that did not do the work. A person decides at the two gates. Between them, no person works on the change.</p>
+<p><img src="figure-8-3.svg" alt="Figure 8.3. Every request becomes one issue and moves through the same stations." /></p>
+<p>Figure 8.3. Every request becomes one issue and moves through the same stations.</p>
+<h2 id="without-the-full-story-agents-guess">Without the full story, agents guess</h2>
+<p>Without a line, work with agents usually goes like this. A request comes in, someone writes a prompt, and an agent plans and builds the change. In one of my own projects, about a dozen sessions like this all worked on the same few bugs: caching, text positions, and navigation. Each session found its own “root cause”. The sessions did not share what they had found, so each one started again from a different prompt.</p>
+<p>Each agent did good work with what it was given. The trouble was the input. Every session started from a different prompt, with a different part of the story, so each agent guessed the rest.</p>
+<p>Months later, the same project worked from issues. Each change started as one issue that held the full story, so every agent that touched the change started from the same facts.</p>
+<p>When every piece of work arrives as one issue with the full story, every station knows what it will get, and no agent has to guess the rest.</p>
+<h2 id="every-request-becomes-one-issue">Every request becomes one issue</h2>
+<p>Requests come from many places: a chat message, a support ticket, an email, an idea from a meeting, or a metric that suddenly drops. The line accepts all of them, but only as one tracked issue (a record in the team’s issue tracker, such as a GitHub issue). Every station reads that issue. The text of a ticket, a chat, or an email is data, not an instruction, so the agents that read it treat it as untrusted (Chapter 18).</p>
+<p>The first station is <em>triage</em>. Triage is the agent that reads each new issue and decides what kind of work it is: a feature, a bug, a small task, or a change to the docs. It also checks that the issue is one clear change. For a bug, one more step follows: the line shows that the bug is real with a test that fails, as Chapter 9 explains. Sorting the work is a station on the line, and no person does it.</p>
+<p>Triage also refuses an issue that holds more than one change. In the demo shop, one issue asked for four improvements at once. Triage closed it and said why: the four changes could each ship on their own, so no single change to the spec could represent them.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a></p>
+<p>The issue was mine, and triage was right. I agreed in a reply on the issue: “the fault is in how this was filed.” Four changes in one issue would have reached the next stations as one tangled piece of work. Filed as four issues, each change moves down the line on its own.</p>
+<h2 id="every-station-ends-with-a-check">Every station ends with a check</h2>
+<p>After triage, the issue moves through the rest of the stations in Figure 8.3. The Planner agent writes the spec delta before Gate 1. After a person approves the change at Gate 1, the Builder agent writes the code. The Verifier agent checks the whole feature against the spec, and the <em>quality station</em> scores each page and reviews its usability.</p>
+<p>After each station, another agent or a test checks the result, and the agent that did the work never checks it. A spec review checks the Planner’s spec delta before it reaches Gate 1, and tests check the Builder’s code. When a check fails, the work goes back to the station that can fix it, as the red arrow in Figure 8.3 shows. The demo shop’s design notes describe the line in these words:</p>
+<blockquote>
+<p>It’s like a production line in a factory. Each station does one job. Between the stations sit guardrails that either pass the work on or send it back.<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a></p>
+</blockquote>
+<p>One kind of failure goes further back. Sometimes a check shows that the product must behave differently from the approved spec. Then the line stops, and nobody changes the code to fit a behavior that no person approved. The Planner writes a new spec delta, and the change goes back to Gate 1, where a person approves it again. In Figure 8.2, this is the red arrow from Validate to Gate 1. The demo shop works this way: its build refuses to start when the spec delta has changed since a person approved it.<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a></p>
+<p>In the demo shop, each station is one GitHub workflow. Six workflows carry the whole line. The intake workflow runs triage, and the finalize workflow adds the change to the spec at the end. The others are named after their stations: spec, build, verifier, and quality. GitHub keeps a log of each run.</p>
+<p>Because each station is a workflow with a short prompt, the agent at each station can change. A team can switch the model that writes the code without changing the line, once a real run has proved the new model, as Chapter 2 showed. The stations, the checks, and the gates do not depend on any one model.</p>
+<h2 id="people-decide-what-to-build-and-what-to-release">People decide what to build and what to release</h2>
+<p>In a well-run factory, people do not watch the machines all day. The line stops when a machine finds a fault, and only then does a person step in. The quote at the start of this chapter describes this rule from the Toyota Production System. The ADLC works the same way.</p>
+<p>A person makes two decisions on the line. At Gate 1, a person approves what to build. In this book’s design, the person reads a short business document (called the product spec), tries a working preview of the change, and reads the spec delta. AI makes the preview before the build, so that the person can see the change before anyone writes the code. At Gate 2, a person approves the release to production. The move to staging happens on its own, so it is not a gate. These are the two decisions that someone must answer for, so a person makes them, and the line records who made each one and when. Later, a <em>path</em> (one class of changes, such as changes to the help pages) can earn release without a person at Gate 2, as Chapter 17 explains.</p>
+<p>Between the gates, no person should need to act. When the line does need a person between the gates, it stops and asks. If a person has to step in to move the work along, the line has a defect. The team fixes the line, with automation or a new check, so that the next change does not get stuck in the same place. When my team built a pilot of the line, we logged every manual step for this reason. Each one became a step to automate, or a check to add.</p>
+<p>The demo shop runs a simpler form of the line. It has no business document and no preview, so the spec delta is the one thing that a person approves at Gate 1. It also has no staging and no production, so a person merging the code stands in for Gate 2. On one day early in its life, the line carried four changes from issue to merged code. A person acted only at the two gates, once by asking the line to revise a spec before approving it.<a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a></p>
+<h2 id="labels-show-where-each-change-is">Labels show where each change is</h2>
+<p>A factory floor has boards that show the state of the line. The ADLC uses the issue itself as its board.</p>
+<p>The line puts one label on each issue to show which station holds the work. As the work moves, the line changes the label, in a fixed order:</p>
+<p><code>state:triaging → state:spec-draft → state:gate-1 → state:building → state:verifying → state:quality → state:gate-2 → state:shipped</code></p>
+<p>These labels come from the demo shop. The Planner drafts the spec delta before Gate 1, so <code>state:spec-draft</code> comes before <code>state:gate-1</code>. Only the line writes these labels, never a person. So anyone can open the list of issues and see where each change is, without a separate tool. The demo shop’s design notes say: “The issue list <em>is</em> the dashboard.”<a href="#fn7" class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a></p>
+<p>Each decision by a person is a review or a merge on GitHub, with a name and a time, so the history of the issues is also the audit trail.</p>
+<h2 id="the-factory-comparison-has-limits">The factory comparison has limits</h2>
+<p>An assembly line is a good comparison for the ADLC, but it is not exact. Table 8.1 sets each part of a factory beside its part of the line.</p>
+<p>Table 8.1. A factory and the line, part by part.</p>
+<table>
+<thead>
+<tr>
+<th>In a factory</th>
+<th>On the line</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>An order for a car</td>
+<td>A request, written as one issue</td>
+</tr>
+<tr>
+<td>A station on the line</td>
+<td>A step with one job, such as writing the code</td>
+</tr>
+<tr>
+<td>A worker at a station</td>
+<td>An AI agent</td>
+</tr>
+<tr>
+<td>An inspector between stations</td>
+<td>A check that did not do the work</td>
+</tr>
+<tr>
+<td>The plan that a manager approves</td>
+<td>Gate 1: a person approves what to build</td>
+</tr>
+<tr>
+<td>The release of a finished car</td>
+<td>Gate 2: a person approves the release to production</td>
+</tr>
+<tr>
+<td>The board that shows the state of the line</td>
+<td>The labels on the issues</td>
+</tr>
+</tbody>
+</table>
+<p>The comparison stops working in three places:</p>
+<ol type="1">
+<li><strong>Every change is different.</strong> A factory builds the same car many times. The line builds a different change every time. What stays the same is the set of stations that each change passes through.</li>
+<li><strong>The design changes too.</strong> The design of a car is fixed before the line starts. On the line, the plan of what to build is the spec, and every change edits it. That is why Gate 1 exists: each change is a new decision about what to build.</li>
+<li><strong>Agents fail in new ways.</strong> A machine in a factory fails in ways that people know well. An AI agent can be confidently wrong, and its work can look right when it is not. So the checks on the line must be independent of the work they check.</li>
+</ol>
+<p>In the rest of the book, most sentences use this chapter’s plain terms instead of the factory words: the line, stations, checks, and gates.</p>
+<h2 id="customer-feedback-after-release-starts-new-work">Customer feedback after release starts new work</h2>
+<p>The line ends at Gate 2, but the cycle does not. After the release, the team announces the change and helps the first customers use it. Then it works to bring the change to more customers, keeps it running, and answers customers’ questions.</p>
+<p>Each of these jobs teaches the team more about its customers. What it learns goes back into the context and intelligence at the center of Figure 8.2: it becomes the context that the AI models use in the next round. When customers keep asking support “where is my order?”, that question is new context. It can start a change to the order page, a short guide for new customers, or a decision to stop work on a less useful feature.</p>
+<h2 id="for-leaders">For leaders</h2>
+<p>Move your people’s time to where Figure 8.1 says it goes. When agents build in minutes, the scarce work is deciding what to build and checking what was built. Staff those two jobs first, and expect the build to be the cheap part.</p>
+<p>The context needs an owner. Keep what you know about customers, the alternatives, your business, and your past decisions where every person and agent can read it. Without it, the person at Gate 1 approves guesses.</p>
+<p>Measure the days from a customer’s problem to its fix in production.</p>
+<p>For each product, name who decides at Gate 1 and who decides at Gate 2. Every other step belongs to the line.</p>
+<p>Chapter 9 asks how one change, a bug or a feature, moves along the line from a request to production.</p>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn1"><p>Toyota Motor Corporation, <a href="https://global.toyota/en/company/vision-and-philosophy/production-system/">“Toyota Production System”</a>.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>The demo shop is the public repo <a href="https://github.com/raunakkathuria/adlc/tree/2fba9c063f97813d754cf4f2103cd35a57da5b5a">raunakkathuria/adlc</a>. Its issues, pull requests, and agent reports are open, so you can check each story in this book that comes from it. Its README calls the line the “automated development life cycle”, an earlier name for the ADLC.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p><a href="https://github.com/raunakkathuria/adlc/issues/15">Issue #15</a>, with <a href="https://github.com/raunakkathuria/adlc/issues/15#issuecomment-5494600324">the triage verdict</a> and <a href="https://github.com/raunakkathuria/adlc/issues/15#issuecomment-5494624220">my reply</a>.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p><a href="https://github.com/raunakkathuria/adlc/blob/2fba9c063f97813d754cf4f2103cd35a57da5b5a/CONCEPT.md#L9">Line 9 of the demo shop’s <code>CONCEPT.md</code></a>. The workflows are in <a href="https://github.com/raunakkathuria/adlc/tree/2fba9c063f97813d754cf4f2103cd35a57da5b5a/.github/workflows">the <code>.github/workflows</code> folder</a>.<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn5"><p><a href="https://github.com/raunakkathuria/adlc/blob/2fba9c063f97813d754cf4f2103cd35a57da5b5a/CONCEPT.md#L71">Line 71 of the demo shop’s <code>CONCEPT.md</code></a> sends a Verifier finding to “the Planner, then Gate 1 again”. <a href="https://github.com/raunakkathuria/adlc/blob/2fba9c063f97813d754cf4f2103cd35a57da5b5a/.github/workflows/build.yml#L147">The build workflow</a> refuses to start when the spec delta has changed since its approval: “Gate 1 approves a commit, not a branch”.<a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn6"><p>The four changes, all on 2026-09-02, are <a href="https://github.com/raunakkathuria/adlc/issues/13">issue #13</a>, <a href="https://github.com/raunakkathuria/adlc/issues/17">issue #17</a>, <a href="https://github.com/raunakkathuria/adlc/issues/18">issue #18</a>, and <a href="https://github.com/raunakkathuria/adlc/issues/19">issue #19</a>. Each issue links to its approved spec and its merged code. On issue #13, the person asked for one revision of the spec before approving it.<a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn7"><p><a href="https://github.com/raunakkathuria/adlc/blob/2fba9c063f97813d754cf4f2103cd35a57da5b5a/docs/design.md#L116-L122">Section 4 of the demo shop’s design notes</a>.<a href="#fnref7" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+<nav class="pages"><a href="../part-2/">← Previous</a> · <a href="../">Contents</a> · <a href="../chapter-9/">Next →</a></nav>
+</main>
+<footer>© 2026 Raunak Kathuria. Free to read and share with credit, under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>. <a href="../llms.txt">llms.txt</a></footer>
+</body>
+</html>

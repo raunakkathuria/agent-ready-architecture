@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 556" width="560" height="556" role="img" aria-labelledby="fig-title fig-desc" font-family="Helvetica, Arial, sans-serif">
+  <title id="fig-title">Figure 11.1. The two parts that no team may change</title>
+  <desc id="fig-desc">The four parts of product development from Chapter 10, from the top down. The Business Layer is marked non-negotiable. Its rules: the code follows the spec, people can read every document, and each business rule and fact lives in one place. In the middle, two build systems and the line are marked as each team's choice, which a team may change or swap. The Verification Layer is marked non-negotiable. Its rules: every test fails first, a test that fails at random is a bug, and code review, security review, the Verifier and the quality station run on every change. Under all four parts, a band holds the hard limits: legal, regulatory and ethical duties. A change that breaks one is rejected. At the bottom: a rule counts only when a check blocks a change that breaks it.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#334155"/>
+    </marker>
+  </defs>
+
+  <!-- The Business Layer: the company's truth, drawn as a white box with a thick border. Marked non-negotiable. -->
+  <rect x="24" y="16" width="512" height="128" fill="#FFFFFF" stroke="#0F172A" stroke-width="3.5"/>
+  <text x="44" y="44" font-size="16" font-weight="bold" fill="#0F172A">Business Layer</text>
+  <rect x="368" y="26" width="152" height="26" rx="13" fill="#0F172A"/>
+  <text x="444" y="44" text-anchor="middle" font-size="12" font-weight="bold" fill="#FFFFFF">NON-NEGOTIABLE</text>
+  <text x="44" y="76" font-size="13" fill="#0F172A">• The code follows the spec.</text>
+  <text x="44" y="100" font-size="13" fill="#0F172A">• People can read and act on every document.</text>
+  <text x="44" y="124" font-size="13" fill="#0F172A">• Each business rule and fact lives in one place.</text>
+
+  <line x1="280" y1="144" x2="280" y2="168" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- The team's choice: build systems and the line, drawn lighter inside a dashed frame -->
+  <rect x="24" y="170" width="512" height="146" rx="8" fill="none" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text x="280" y="190" text-anchor="middle" font-size="12" fill="#475569">Each team's choice: a team may change or swap these</text>
+  <rect x="48" y="202" width="214" height="40" rx="12" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.5"/>
+  <text x="155" y="227" text-anchor="middle" font-size="13" fill="#1E3A8A">Build system A</text>
+  <rect x="298" y="202" width="214" height="40" rx="12" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.5"/>
+  <text x="405" y="227" text-anchor="middle" font-size="13" fill="#1E3A8A">Build system B</text>
+  <line x1="155" y1="242" x2="232" y2="264" stroke="#94A3B8" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="405" y1="242" x2="328" y2="264" stroke="#94A3B8" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="150" y="266" width="260" height="40" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5"/>
+  <text x="280" y="291" text-anchor="middle" font-size="13" fill="#334155">The line: stations, checks, two gates</text>
+
+  <line x1="280" y1="316" x2="280" y2="340" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- The Verification Layer: checks that did not build the work, drawn as a blue rounded box with a thick border. Marked non-negotiable. -->
+  <rect x="24" y="342" width="512" height="112" rx="14" fill="#DBEAFE" stroke="#1E3A8A" stroke-width="3.5"/>
+  <text x="44" y="370" font-size="16" font-weight="bold" fill="#1E3A8A">Verification Layer</text>
+  <rect x="368" y="352" width="152" height="26" rx="13" fill="#0F172A"/>
+  <text x="444" y="370" text-anchor="middle" font-size="12" font-weight="bold" fill="#FFFFFF">NON-NEGOTIABLE</text>
+  <text x="44" y="400" font-size="13" fill="#1E3A8A">• Every test fails first, and a test that fails at random is a bug.</text>
+  <text x="44" y="424" font-size="13" fill="#1E3A8A">• Code review, security review, the Verifier, and</text>
+  <text x="53" y="442" font-size="13" fill="#1E3A8A">the quality station run on every change.</text>
+
+  <!-- The hard limits: one band under all four parts -->
+  <rect x="24" y="476" width="512" height="62" fill="#0F172A"/>
+  <text x="280" y="500" text-anchor="middle" font-size="14" font-weight="bold" fill="#FFFFFF">Hard limits, under every part</text>
+  <text x="280" y="522" text-anchor="middle" font-size="13" fill="#FFFFFF">Legal, regulatory, and ethical duties. A change that breaks one is rejected.</text>
+
+</svg>

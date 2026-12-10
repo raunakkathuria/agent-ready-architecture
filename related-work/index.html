@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>This book builds on others&#x27; work · Agent-Ready Architecture</title>
+<meta name="description" content="Most ideas in this book have older names. If you know those names, you can place the book quickly.">
+<meta name="author" content="Raunak Kathuria">
+<link rel="canonical" href="https://raunakkathuria.github.io/agent-ready-architecture/related-work/">
+<link rel="alternate" type="text/markdown" href="https://raunakkathuria.github.io/agent-ready-architecture/related-work/index.md">
+<meta property="og:type" content="article">
+<meta property="og:title" content="This book builds on others&#x27; work · Agent-Ready Architecture">
+<meta property="og:description" content="Most ideas in this book have older names. If you know those names, you can place the book quickly.">
+<meta property="og:url" content="https://raunakkathuria.github.io/agent-ready-architecture/related-work/">
+<meta property="og:image" content="https://raunakkathuria.github.io/agent-ready-architecture/cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "This book builds on others' work", "description": "Most ideas in this book have older names. If you know those names, you can place the book quickly.", "url": "https://raunakkathuria.github.io/agent-ready-architecture/related-work/", "author": {"@type": "Person", "name": "Raunak Kathuria"}, "isPartOf": {"@type": "Book", "name": "Agent-Ready Architecture", "url": "https://raunakkathuria.github.io/agent-ready-architecture/"}, "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/"}</script>
+</head>
+<body>
+<header><a href="../">Agent-Ready Architecture</a><a class="buy" href="https://leanpub.com/agent-ready-architecture">Get the PDF and EPUB</a></header>
+<main>
+<h1 id="this-book-builds-on-others-work">This book builds on others’ work</h1>
+<p>Most ideas in this book have older names. If you know those names, you can place the book quickly.</p>
+<h2 id="writing-specs-first-is-not-new">Writing specs first is not new</h2>
+<p>Writing the spec before the code, and letting agents build from it, is called <em>spec-driven development</em>. GitHub’s Spec Kit is one tool for it: it turns a spec into a plan, tasks, and working code.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> OpenSpec is another. OpenSpec keeps the current specs in one folder and each proposed change in another. When the work is done, OpenSpec updates the specs with the change.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
+<p>This book’s <em>living spec</em> and <em>spec delta</em> follow the same pattern as OpenSpec. The demo shop keeps its specs with OpenSpec.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> The book teaches the pattern, not one tool.</p>
+<h2 id="software-factory-has-a-stricter-meaning-elsewhere">“Software factory” has a stricter meaning elsewhere</h2>
+<p>StrongDM uses the name <em>software factory</em> for a way of working with two rules: “Code must not be written by humans” and “Code must not be reviewed by humans”.<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a> This book shares part of that picture. On the line, agents write the code, and a check that the agents did not write decides whether the work is done (Chapter 1).</p>
+<p>The book differs on who decides. A person approves what to build at Gate 1, and a person approves each release at Gate 2. One class of changes, such as changes to the help pages, can earn release without a person, but only after evidence (Chapter 17).</p>
+<p>The book also uses three checks that are independent of the agent that built the work:</p>
+<ul>
+<li>The Verifier is a separate agent. It starts in a new session, reads the spec before the code, and uses the running product the way a customer does (Chapter 14).</li>
+<li>The code reviewer should use a model from a different provider than the Builder, the agent that writes the code (Chapter 14).</li>
+<li>For a product that moves money, a model checker tries every order of the steps that move money, up to a size limit (Chapter 19).</li>
+</ul>
+<h2 id="objection-one-approvals-become-theater">Objection one: approvals become theater</h2>
+<p>The Thoughtworks Technology Radar warns against <em>human-in-the-loop theater</em>: “The human approves actions, prompts or diffs they can’t realistically evaluate.”<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a> The warning is right, and the line is built to avoid that kind of approval.</p>
+<p>At Gate 1, the person approves the spec delta: a text about what the product should do, written before any code is built. For a bug, the delta is short. A person can judge such a text.</p>
+<p>Before Gate 2, tests and review agents check the work, and none of them built it (Chapter 8). So the person at Gate 2 does not decide alone. That person also enforces one rule by hand: the proof of red, which is the list of each test that failed before the fix. Chapter 11 asks leaders to give that person the time to open it for every change.</p>
+<p>The same Radar advises a review depth that matches what a change could break.<a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a> The book’s protected paths, such as payments and login, follow that advice. They get more checks, and a higher bar of evidence.</p>
+<h2 id="objection-two-specs-bring-back-waterfall">Objection two: specs bring back waterfall</h2>
+<p>François Zaninotto writes that spec-driven development “reminds me of the Waterfall model, which required massive documentation before coding”.<a href="#fn7" class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a> That risk is real when the spec is one large document that is written before any code.</p>
+<p>On the line of Part 2, the spec grows by one spec delta at a time. Every change, bugs included, starts as a spec delta, and the delta for a bug is short. In the demo shop, one bug took 21 minutes from the issue to the merged code. That time includes the spec delta and the person’s approval (Chapter 9). In the book’s design, a gap that a check finds in the spec goes back to the Planner, and then to a person at Gate 1 (Chapter 16).</p>
+<p>The book has two cases where a whole spec comes first. A product with no spec gets its first spec from its code, as a way into the line (Chapter 10). A one-shot build writes the specs of a whole new product before the build (Chapter 19).</p>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn1"><p><a href="https://github.com/github/spec-kit">Spec Kit</a>, GitHub’s toolkit for spec-driven development. Its page says: “Define what to build and why, then turn the specification into a plan, tasks, and working code.”<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p><a href="https://github.com/Fission-AI/OpenSpec">OpenSpec</a>, “Spec-driven development (SDD) for AI coding assistants”. The current specs are in <code>openspec/specs</code>, and each proposed change is in <code>openspec/changes/&lt;name&gt;/</code>.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p><a href="https://github.com/raunakkathuria/adlc/blob/2fba9c063f97813d754cf4f2103cd35a57da5b5a/openspec/config.yaml">The demo shop’s <code>openspec/config.yaml</code></a>. The endnotes of Chapters 4 and 9 link to specs and spec deltas in the same folder.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p>Justin McCarthy, <a href="https://factory.strongdm.ai/">“Software Factories And The Agentic Moment”</a>, StrongDM Software Factory, February 6, 2026.<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn5"><p>Thoughtworks Technology Radar, <a href="https://www.thoughtworks.com/radar/techniques/human-in-the-loop-theater">“Human-in-the-loop theater”</a>, November 2026, in the ring “Caution”.<a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn6"><p>Thoughtworks Technology Radar, <a href="https://www.thoughtworks.com/radar/techniques/risk-tiered-human-oversight">“Risk-tiered human oversight”</a>, November 2026, in the ring “Trial”. It says: “Risk-tiered human oversight aligns review depth with what a change could break.”<a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn7"><p>François Zaninotto, <a href="https://marmelab.com/blog/2025/11/12/spec-driven-development-waterfall-strikes-back.html">“Spec-Driven Development: The Waterfall Strikes Back”</a>, marmelab, November 12, 2025.<a href="#fnref7" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+<nav class="pages"><a href="../ten-questions/">← Previous</a> · <a href="../">Contents</a> · <a href="../glossary/">Next →</a></nav>
+</main>
+<footer>© 2026 Raunak Kathuria. Free to read and share with credit, under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>. <a href="../llms.txt">llms.txt</a></footer>
+</body>
+</html>

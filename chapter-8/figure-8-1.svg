@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 220" width="560" height="220" role="img" aria-labelledby="fig-title fig-desc" font-family="Helvetica, Arial, sans-serif">
+  <title id="fig-title">Figure 8.1. Where the time goes on a change, before and after agents write the code</title>
+  <desc id="fig-desc">Two bars compare where the effort on a change goes. Earlier, planning took a small part, building took the largest part, and checking took a small part. Now, agents build quickly, so the build is a thin slice. Planning and checking take most of the time. Planning is the stages Discover, Define and Design. Building is the Build stage, and checking is the Validate stage. The figure is a sketch, not a measurement.</desc>
+
+  <!-- Earlier -->
+  <text x="24" y="73" font-size="14" font-weight="bold" fill="#0F172A">Earlier</text>
+  <rect x="100" y="44" width="112" height="48" rx="8" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+  <text x="156" y="73" text-anchor="middle" font-size="14" font-weight="bold" fill="#0F172A">Plan</text>
+  <rect x="218" y="44" width="206" height="48" rx="8" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="321" y="73" text-anchor="middle" font-size="14" font-weight="bold" fill="#1E3A8A">Build</text>
+  <rect x="430" y="44" width="106" height="48" rx="8" fill="#F1F5F9" stroke="#64748B" stroke-width="2"/>
+  <text x="483" y="73" text-anchor="middle" font-size="14" font-weight="bold" fill="#334155">Check</text>
+
+  <!-- Now -->
+  <text x="24" y="149" font-size="14" font-weight="bold" fill="#0F172A">Now</text>
+  <rect x="100" y="120" width="200" height="48" rx="8" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+  <text x="200" y="149" text-anchor="middle" font-size="14" font-weight="bold" fill="#0F172A">Plan</text>
+  <rect x="306" y="120" width="44" height="48" rx="8" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="328" y="148" text-anchor="middle" font-size="12" font-weight="bold" fill="#1E3A8A">Build</text>
+  <rect x="356" y="120" width="180" height="48" rx="8" fill="#F1F5F9" stroke="#64748B" stroke-width="2"/>
+  <text x="446" y="149" text-anchor="middle" font-size="14" font-weight="bold" fill="#334155">Check</text>
+
+  <!-- How the bars map to the stages of the product cycle -->
+  <line x1="100" y1="180" x2="300" y2="180" stroke="#94A3B8" stroke-width="1.5"/>
+  <text x="200" y="198" text-anchor="middle" font-size="12" fill="#334155">Discover, Define, Design</text>
+  <line x1="306" y1="180" x2="350" y2="180" stroke="#94A3B8" stroke-width="1.5"/>
+  <text x="328" y="198" text-anchor="middle" font-size="12" fill="#334155">Build</text>
+  <line x1="356" y1="180" x2="536" y2="180" stroke="#94A3B8" stroke-width="1.5"/>
+  <text x="446" y="198" text-anchor="middle" font-size="12" fill="#334155">Validate</text>
+
+</svg>

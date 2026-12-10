@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part 2: The assembly line · Agent-Ready Architecture</title>
+<meta name="description" content="Part 1 described a system that agents can change without breaking the rest. Part 2 is about the work of changing it: how a request becomes a released change…">
+<meta name="author" content="Raunak Kathuria">
+<link rel="canonical" href="https://raunakkathuria.github.io/agent-ready-architecture/part-2/">
+<link rel="alternate" type="text/markdown" href="https://raunakkathuria.github.io/agent-ready-architecture/part-2/index.md">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Part 2: The assembly line · Agent-Ready Architecture">
+<meta property="og:description" content="Part 1 described a system that agents can change without breaking the rest. Part 2 is about the work of changing it: how a request becomes a released change…">
+<meta property="og:url" content="https://raunakkathuria.github.io/agent-ready-architecture/part-2/">
+<meta property="og:image" content="https://raunakkathuria.github.io/agent-ready-architecture/cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "Part 2: The assembly line", "description": "Part 1 described a system that agents can change without breaking the rest. Part 2 is about the work of changing it: how a request becomes a released change…", "url": "https://raunakkathuria.github.io/agent-ready-architecture/part-2/", "author": {"@type": "Person", "name": "Raunak Kathuria"}, "isPartOf": {"@type": "Book", "name": "Agent-Ready Architecture", "url": "https://raunakkathuria.github.io/agent-ready-architecture/"}, "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/"}</script>
+</head>
+<body>
+<header><a href="../">Agent-Ready Architecture</a><a class="buy" href="https://leanpub.com/agent-ready-architecture">Get the PDF and EPUB</a></header>
+<main>
+<h1 id="part-2-the-assembly-line">Part 2: The assembly line</h1>
+<h2 id="introduction-to-part-2">Introduction to Part 2</h2>
+<p>Part 1 described a system that agents can change without breaking the rest. Part 2 is about the work of changing it: how a request becomes a released change when agents do most of the steps. The book compares that work to an assembly line in a factory, and calls it <em>the line</em>. Agents build each change, and a check tests the result after each step. People make two decisions: what to build, and whether to release it.</p>
+<p>The chapters start with the line as a whole, and with one change that goes along it. Then they cover what every team shares, the agents that work on the line, and the checks that test their work. Security runs through every step of the line, and the last chapter shows how to enforce it at each step.</p>
+<ul>
+<li><strong>Chapter 8, Product development as an assembly line.</strong> In my experience, when agents write the code, the build takes little time. Deciding what to build and checking the result takes most of it. Every request becomes one issue, and the issue moves through fixed stations, each with a check. People decide at two gates.</li>
+<li><strong>Chapter 9, The agentic development life cycle.</strong> Every change, bugs included, starts as a change to one living spec. The spec joins the main branch only after the change is released. Stop rules tell the line when to ask a person.</li>
+<li><strong>Chapter 10, The four parts of product development.</strong> Code can be rewritten, so the code is no longer the thing you keep. What you keep is the Business Layer, which holds the truth about the product. You also keep the checks that prove the product does what it should. A team may swap its build system, but the new one must pass the same checks.</li>
+<li><strong>Chapter 11, The non-negotiables of product development.</strong> A rule counts only when a check blocks the changes that break it. Two parts hold the rules that no team may change, and their checks must go in before the line grows.</li>
+<li><strong>Chapter 12, Skills: standards that every agent reads.</strong> An agent follows only the standards that it reads. So a team writes its standards once, as plain files in one shared repo. Each repo pins one exact version of them instead of keeping a copy, because copies drift.</li>
+<li><strong>Chapter 13, Three agents: one plans, one builds, one verifies.</strong> Who does which job on the line? The Planner turns a request into a change to the spec, the Builder writes the code, and the Verifier checks the result. Each one has a clear limit on what it may do.</li>
+<li><strong>Chapter 14, The Independent Verifier.</strong> All the tests can pass while the product still does the wrong thing. A separate agent (the Verifier) starts in a new session, reads the spec before the code, and uses the running product the way a customer does.</li>
+<li><strong>Chapter 15, Finding bugs that nobody thought of.</strong> Some problems appear only when a real customer uses the whole product. A discovery agent uses the live product like a new customer, and a bug that it reports counts only with proof.</li>
+<li><strong>Chapter 16, Self-healing loops.</strong> A problem that is fixed only where it shows up can come back. In the book’s design, the line sends each finding to the place that can fix its cause: the change, the spec, the product, or the line itself.</li>
+<li><strong>Chapter 17, No human in the loop for building.</strong> Everything between the two gates should run with no person, and a manual step there counts as a defect. A path of changes can earn release without a person at Gate 2, but only after evidence. That part is still a design.</li>
+<li><strong>Chapter 18, Security and compliance.</strong> Attackers use AI too, and every agent that builds is also a target. So a security check runs on every change, and every agent gets its own identity and only the access that its job needs.</li>
+</ul>
+<p>Together, these chapters build a line that changes an existing product, with people at two decision points and security at every step. Part 3 asks what agents can do when there is no product yet.</p>
+<p>Chapter 8 starts where every change starts: how does a request become a released change when agents do the work?</p>
+<nav class="pages"><a href="../chapter-7/">← Previous</a> · <a href="../">Contents</a> · <a href="../chapter-8/">Next →</a></nav>
+</main>
+<footer>© 2026 Raunak Kathuria. Free to read and share with credit, under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>. <a href="../llms.txt">llms.txt</a></footer>
+</body>
+</html>

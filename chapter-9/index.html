@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>9. The agentic development life cycle · Agent-Ready Architecture</title>
+<meta name="description" content="How one change moves from a request to production">
+<meta name="author" content="Raunak Kathuria">
+<link rel="canonical" href="https://raunakkathuria.github.io/agent-ready-architecture/chapter-9/">
+<link rel="alternate" type="text/markdown" href="https://raunakkathuria.github.io/agent-ready-architecture/chapter-9/index.md">
+<meta property="og:type" content="article">
+<meta property="og:title" content="9. The agentic development life cycle · Agent-Ready Architecture">
+<meta property="og:description" content="How one change moves from a request to production">
+<meta property="og:url" content="https://raunakkathuria.github.io/agent-ready-architecture/chapter-9/">
+<meta property="og:image" content="https://raunakkathuria.github.io/agent-ready-architecture/cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Chapter", "name": "9. The agentic development life cycle", "description": "How one change moves from a request to production", "url": "https://raunakkathuria.github.io/agent-ready-architecture/chapter-9/", "author": {"@type": "Person", "name": "Raunak Kathuria"}, "isPartOf": {"@type": "Book", "name": "Agent-Ready Architecture", "url": "https://raunakkathuria.github.io/agent-ready-architecture/"}, "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/"}</script>
+</head>
+<body>
+<header><a href="../">Agent-Ready Architecture</a><a class="buy" href="https://leanpub.com/agent-ready-architecture">Get the PDF and EPUB</a></header>
+<main>
+<h1 id="9-the-agentic-development-life-cycle">9. The agentic development life cycle</h1>
+<p><strong>How one change moves from a request to production</strong></p>
+<p><em>Why every change, bugs included, starts as a change to one living spec. How agents carry a change from a request to production, while a person decides at two gates. How one feature splits into one pull request for each repo. Why the spec joins the main branch last. Which stop rules let the line run without a person watching.</em></p>
+<p align="center">* * *</p>
+
+<blockquote>
+<p>“The hardest single part of building a software system is deciding precisely what to build.”<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+<p>Fred Brooks</p>
+</blockquote>
+<p>Every change to a product should go through the same steps, from the first request to production. Those steps are the ADLC (the agentic development life cycle that Chapter 8 compared to an assembly line). Agents do the work along the line. A person approves what to build at Gate 1, and approves the release at Gate 2.</p>
+<p>The ADLC starts and ends with the spec. Each product has one <em>living spec</em>. A living spec is a description of what the product must do, kept in Git next to the code. Every change, bugs included, starts as a spec delta (the proposed change to the spec from Chapter 3). The delta joins the living spec only after the change is released, so the spec on the main branch always describes what the product does. A feature that touches several repos becomes one pull request for each repo. Stop rules tell the line when to ask a person, so that it can run without a person watching.</p>
+<p>Figure 9.1 shows the ADLC from the top down. A change enters as a bug or as a request for a feature. Both pass <em>triage</em> (the agent that sorts each new issue), and the Builder also reproduces a bug with a failing test. Then the Planner writes the spec delta, and a person approves it at Gate 1. The Planner, the Builder, and the Verifier are the three agents from Chapter 8.</p>
+<p><img src="figure-9-1.svg" alt="Figure 9.1. From request to production, with the spec updated last." /></p>
+<p>Figure 9.1. From request to production, with the spec updated last.</p>
+<h2 id="a-bug-goes-through-the-spec-too">A bug goes through the spec too</h2>
+<p>This bug comes from the demo shop of Chapter 8 (the small online shop that runs the line in public). The endnote links to each step.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
+<p>The shop has a rule: one order can have at most 20 units of an item. If a customer orders more, the shop must say that the order is over the limit. Another rule says that the shop must refuse an order when it has too few items in stock. When a customer ordered 21 pens and the shop had only 8, both rules applied. The shop said “not enough stock”.</p>
+<p>This looks like a small bug, but it is a question about the product: when both rules apply, which reason should the customer see? The spec did not say clearly, and each answer needs different code. So a quick fix by an agent would have been the wrong approach. When the spec is unclear or silent, a person decides what the product should do. The job of the line is to bring that question to the person quickly, with the evidence ready.</p>
+<p>When I first built the line, bugs skipped the spec. The line reproduced the bug, fixed the code, and opened a pull request. The pens bug shows why that was wrong: a fix in the code alone would have chosen an answer that nobody approved. Now every bug gets a spec delta too. For a bug, the delta is short: the correct behavior as one example, with the failing test as the evidence.</p>
+<p>The demo shop runs the line in a simpler form than Figure 9.1. Its Planner writes the spec delta before Gate 1, as Figure 9.1 shows. But the demo shop has no business document, so a person approves the delta itself at Gate 1. It also has no production, so a person merging the code stands in for Gate 2. Here is the bug’s path through the demo shop, in order:</p>
+<p><strong>Triage and reproduce</strong></p>
+<ol type="1">
+<li>Triage accepted it as a bug. Then the Builder reproduced the bug with a failing test.</li>
+</ol>
+<p><strong>Gate 1</strong></p>
+<ol start="2" type="1">
+<li>The Planner wrote a spec delta that chose one answer: an order over 20 always gets “over the limit”, whatever the stock.</li>
+<li>A spec reviewer (an agent that checks each spec delta) pointed out a harder case. For an item with no stock at all, the customer would now be told that the order is too big.</li>
+<li>A person approved the delta, with that case in view.</li>
+</ol>
+<p><strong>Between the gates</strong></p>
+<ol start="5" type="1">
+<li>The Builder changed the code, so that the limit is checked first.</li>
+<li>The Verifier checked the change against the running shop.</li>
+</ol>
+<p><strong>Gate 2</strong></p>
+<ol start="7" type="1">
+<li>A person merged the code.</li>
+</ol>
+<p>It took 21 minutes from the issue to the merged code. A person made the two gate decisions, and agents did all the other work.</p>
+<h2 id="each-repo-gets-its-own-pull-request">Each repo gets its own pull request</h2>
+<p>A bug usually touches one repo. A feature often touches several. This feature ran on a real product. It follows the design of Figure 9.1, except for when the Planner wrote the spec delta.</p>
+<p>The feature added one new setting to a payments product, with a screen for it in the web app and in the mobile app. At Gate 1, a person approved two things together: the business document for the feature, and a working preview of the new screens. AI made the preview before anyone wrote the code. The Planner then wrote the spec delta, a new section of the spec for the feature. The book’s design moves the spec delta before Gate 1, so that the person approves it too.</p>
+<p>The feature touched three repos, so the line worked in two steps. In <em>decomposition</em>, the Planner split the spec delta into tasks, one for each repo. In <em>fan-out</em>, each task went to its repo as its own pull request:</p>
+<ul>
+<li>The web app: a new screen and a confirm dialog;</li>
+<li>The mobile app: a native screen;</li>
+<li>The API: the contract for the setting and its validation.</li>
+</ul>
+<p>The split follows the repos, not the layers of the system, because each repo has its own owner and its own checks. One parent issue holds the whole feature, with one child issue for each repo. The parent issue closes only when every pull request has merged.</p>
+<p>Then the Verifier checked the whole feature against the spec delta and the team’s standards. A failure would have gone back to the Planner for a new spec delta, and then to Gate 1. At Gate 2, the code owner of each repo approved the release to production.</p>
+<p>Fan-out across many repos has run in full once, on this feature, which was released. That run and a few early runs before it taught three lessons:</p>
+<ul>
+<li>Each child issue must hold everything its agent needs. An agent cannot use a link to a document that it cannot open.</li>
+<li>The agent needs enough to work with. One early run was limited in three ways. The agent could open only three of the repos that the change needed. It saw only the first part of a long issue, and it used a smaller model. The web part worked, and the mobile part failed. Any of the three limits could explain the failure, so remove all three.</li>
+<li>The order of the tasks matters. In the full run, two tasks could start at once, and the other tasks had to wait until those were done.</li>
+</ul>
+<h2 id="update-the-spec-last-after-the-code">Update the spec last, after the code</h2>
+<p>Whether a change is a bug or a feature, its spec delta joins the main branch only at the end. Issue #93 in the demo shop shows the order. A person approved the spec delta at Gate 1, and the spec pull request stayed open. The Builder opened a second pull request for the code, and a person merged it. Twenty seconds later, the line added the delta to the living spec, with the message “the living spec now describes what shipped”.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a></p>
+<p>I first did this the other way round. A person merged the spec at Gate 1, and that merge started the build. But then the main branch described a feature that did not exist yet, and the spec was wrong whenever the build failed. The demo shop’s design notes say:</p>
+<blockquote>
+<p>A spec that merges before its implementation is a promise; a spec that merges after is a record.</p>
+</blockquote>
+<p>Merging last has a cost: the last step can fail after both gates. One change made the quantity box on the page stop at the stock on hand, instead of always at 20. The Planner also renamed the requirement’s heading (the title that each requirement has in the spec). The last step, which adds the delta to the living spec, matched requirements by their exact heading, so it failed. For a while, the main branch had the new code, while the spec still said 20. The step failed with an error, so a person saw it and finished the step by hand. The Planner’s instructions now say to keep the exact heading. That fix is only an instruction, and a model can still get it wrong. So the step that records the result needs the same tests and care as the steps that build the code.</p>
+<h2 id="three-rules-tell-the-line-when-to-stop">Three rules tell the line when to stop</h2>
+<p>Except at the two gates, the line runs without a person watching. So the line must know when to stop and ask a person. The demo shop’s line has three stop rules.<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a></p>
+<p><strong>It stops instead of guessing.</strong> If a step cannot read a result, the line stops and asks a person. In one run, the code reviewer (the agent that reads each code change) approved a change but wrote its verdict in bold. The line’s parser could not read it, so the line opened no pull request and asked a person. The stop cost a person a few minutes, and it kept the line from acting on a verdict that it could not read.</p>
+<p><strong>It retries failed work at most twice.</strong> If the work still fails, the line stops and asks a person to read the attempts.</p>
+<p><strong>It limits how far issues can spread.</strong> Agents find problems while they work, and the line files them as new issues. The line may work on an issue that it filed itself. But if that work files yet another issue, the new one waits for a person. In the demo shop, a person asked for a price filter. While working on that, the line found that the search box had no label, and filed an issue. While working on that issue, the line found that every Order button sounded the same to a screen reader, and filed a second issue. The line stopped at the second issue and asked a person to confirm it before more work was spent.</p>
+<h2 id="for-leaders">For leaders</h2>
+<p>Make one rule: <strong>every change goes through the spec, bugs included</strong>. Going through the spec adds little time: the pens bug took 21 minutes from the issue to the merged code. That time includes the spec delta and the person’s approval.</p>
+<p>Beyond the names that Chapter 8 asks for at each gate, fan-out needs one more: an owner for each repo. That owner merges the repo’s pull requests and approves its release at Gate 2. Fan-out follows ownership, so if the owner of a repo is unclear, the split of each feature is unclear too. Once the automated checks have proven that they work, pull requests can merge on their own, and the owner keeps only the release decision.</p>
+<p>Do not let the line run alone until it has its three stop rules.</p>
+<p>Chapter 10 asks what goes into the line, and which parts of product development are your moat (the things that competitors cannot copy).</p>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn1"><p>Frederick P. Brooks, Jr., <a href="https://www.cs.unc.edu/techreports/86-020.pdf">“No Silver Bullet: Essence and Accidents of Software Engineering”</a>, University of North Carolina, 1986.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>The pens bug is <a href="https://github.com/raunakkathuria/adlc/issues/85">issue #85</a> in the public demo shop. See <a href="https://github.com/raunakkathuria/adlc/blob/c256268a57c2773e5d71524c1ccb646b9f0347d8/openspec/specs/orders/spec.md#L35-L48">the rule in the spec</a> and <a href="https://github.com/raunakkathuria/adlc/blob/c256268a57c2773e5d71524c1ccb646b9f0347d8/app/server.mjs#L64-L66">the code before the fix</a>. The spec delta is in <a href="https://github.com/raunakkathuria/adlc/commit/c256268a57c2773e5d71524c1ccb646b9f0347d8">pull request #86</a>, with <a href="https://github.com/raunakkathuria/adlc/pull/86#issuecomment-5550465226">the review that named the harder case</a>. The code is in <a href="https://github.com/raunakkathuria/adlc/commit/77f285b3f1ab380bcb60062a768f9caf56508374">pull request #87</a>, with <a href="https://github.com/raunakkathuria/adlc/pull/87#issuecomment-5550493293">the Verifier’s report</a>. The rule that bugs go through the spec is <a href="https://github.com/raunakkathuria/adlc/blob/2fba9c063f97813d754cf4f2103cd35a57da5b5a/CONCEPT.md#L62">line 62 of <code>CONCEPT.md</code></a>. Each step of the line runs from one short prompt, such as triage, spec, build, and verify. All of them are in <a href="https://github.com/raunakkathuria/adlc/tree/2fba9c063f97813d754cf4f2103cd35a57da5b5a/prompts">the demo shop’s prompts folder</a>. The repo calls the ADLC the “automated development life cycle”. This book says “agentic”.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p><a href="https://github.com/raunakkathuria/adlc/issues/93">Issue #93</a>, <a href="https://github.com/raunakkathuria/adlc/commit/9ccc33d202a14257bd1d392bd387316f7d4dfc32">the spec pull request #94</a>, <a href="https://github.com/raunakkathuria/adlc/commit/7b6a362e3d6647b7981de7c85d8c8689407f1247">the code pull request #97</a>, and <a href="https://github.com/raunakkathuria/adlc/commit/91a9530b77d0e347671befee6d1c5347d8c40f50">the commit that added the delta to the spec</a>. The quote is <a href="https://github.com/raunakkathuria/adlc/blob/2fba9c063f97813d754cf4f2103cd35a57da5b5a/CONCEPT.md#L52">line 52 of <code>CONCEPT.md</code></a>. The step that failed is described in <a href="https://github.com/raunakkathuria/adlc/commit/99608a71794075ba5e72bd4f199fdaf82e10dfde">the commit that finished it by hand</a>, and the new instruction is in <a href="https://github.com/raunakkathuria/adlc/commit/7eb157b64b958dbffe6d3ba60bdd4904fbdb4b1b">this commit</a>.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p><a href="https://github.com/raunakkathuria/adlc/issues/108#issuecomment-5862264922">The verdict in bold on issue #108</a> and <a href="https://github.com/raunakkathuria/adlc/issues/85#issuecomment-5550472645">the count of build attempts on issue #85</a>. The chain of issues is <a href="https://github.com/raunakkathuria/adlc/issues/4">issue #4</a>, <a href="https://github.com/raunakkathuria/adlc/issues/19">issue #19</a>, and <a href="https://github.com/raunakkathuria/adlc/issues/29">issue #29</a>, where <a href="https://github.com/raunakkathuria/adlc/issues/29#issuecomment-5503774016">the line stopped</a>.<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+<nav class="pages"><a href="../chapter-8/">← Previous</a> · <a href="../">Contents</a> · <a href="../chapter-10/">Next →</a></nav>
+</main>
+<footer>© 2026 Raunak Kathuria. Free to read and share with credit, under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>. <a href="../llms.txt">llms.txt</a></footer>
+</body>
+</html>

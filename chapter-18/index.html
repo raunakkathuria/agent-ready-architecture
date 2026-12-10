@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>18. Security and compliance · Agent-Ready Architecture</title>
+<meta name="description" content="Why security and compliance are non-negotiable, and how to enforce them when agents build">
+<meta name="author" content="Raunak Kathuria">
+<link rel="canonical" href="https://raunakkathuria.github.io/agent-ready-architecture/chapter-18/">
+<link rel="alternate" type="text/markdown" href="https://raunakkathuria.github.io/agent-ready-architecture/chapter-18/index.md">
+<meta property="og:type" content="article">
+<meta property="og:title" content="18. Security and compliance · Agent-Ready Architecture">
+<meta property="og:description" content="Why security and compliance are non-negotiable, and how to enforce them when agents build">
+<meta property="og:url" content="https://raunakkathuria.github.io/agent-ready-architecture/chapter-18/">
+<meta property="og:image" content="https://raunakkathuria.github.io/agent-ready-architecture/cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Chapter", "name": "18. Security and compliance", "description": "Why security and compliance are non-negotiable, and how to enforce them when agents build", "url": "https://raunakkathuria.github.io/agent-ready-architecture/chapter-18/", "author": {"@type": "Person", "name": "Raunak Kathuria"}, "isPartOf": {"@type": "Book", "name": "Agent-Ready Architecture", "url": "https://raunakkathuria.github.io/agent-ready-architecture/"}, "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/"}</script>
+</head>
+<body>
+<header><a href="../">Agent-Ready Architecture</a><a class="buy" href="https://leanpub.com/agent-ready-architecture">Get the PDF and EPUB</a></header>
+<main>
+<h1 id="18-security-and-compliance">18. Security and compliance</h1>
+<p><strong>Why security and compliance are non-negotiable, and how to enforce them when agents build</strong></p>
+<p><em>Why attackers with AI make every old flaw urgent. Why everything an agent reads is data, and why each agent needs its own identity. How a security check stops a change when it is unsure, and why a fix must ship in days. Why people stay at the two gates, and how to make those gates hard to fake. Why each agent’s actions need a record that shows any later change.</em></p>
+<p align="center">* * *</p>
+
+<blockquote>
+<p>“Every program and every user of the system should operate using the least set of privileges necessary to complete the job.”<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+<p>Jerome Saltzer and Michael Schroeder</p>
+</blockquote>
+<p>Chapter 17 let agents build everything between the two gates, with no person in between. Chapter 11 listed security as a non-negotiable (a rule that no team may change on its own). This chapter shows how to enforce it at every point of the line. Two changes make security more urgent when agents build. First, attackers use AI too. An AI model can read code and find old flaws as well as new ones, and it can do so quickly, for anyone who asks. In 2026, an AI model found a flaw that had been in the code of FFmpeg, a widely used video library, for 16 years. Every <em>fuzzer</em> (a tool that feeds a program random input) and every reviewer had missed it.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> An attacker can ask a model to find such flaws too. So old code is no longer safe only because many people have read it. Second, every agent on the line is a new target. It reads text from outside, it holds credentials, and it can act.</p>
+<p>Saltzer and Schroeder wrote their rule of <em>least privilege</em> for programs and for people. An agent is both: a program that does a person’s job. So the rule applies to every agent on the line.</p>
+<p>Security is therefore a check on every change, from the spec on, and not a review at the end. Each agent gets its own identity and only the access that its job needs, and its limits sit outside the model. People keep the two gates, where they approve what to build and what to release, and those gates must be hard to fake. Compliance adds a record of every agent’s actions that shows any later change.</p>
+<p>Here is the whole idea in seven steps:</p>
+<ol type="1">
+<li><strong>Treat every input as data, not instructions.</strong> Issue text, web pages, tool results, and other agents’ replies are data. The line never lets them reach a place that runs commands. An agent takes orders only from its own instructions and from the person it works for.</li>
+<li><strong>Write security into the spec.</strong> The Planner agent writes the spec delta. It states who may call each new endpoint, and with which permission. The person at Gate 1 approves that exposure as part of what to build.</li>
+<li><strong>Give each agent its own identity.</strong> A person registers each agent, and a second person approves it. The agent gets named owners, a role, and only the access that its job needs.</li>
+<li><strong>Check every change, and stop when unsure.</strong> A security check runs on every pull request. A security finding blocks the merge, and so does a check that cannot reach a clear verdict. Only a person can override it, with a written reason. A security fix takes the same line, within days.</li>
+<li><strong>Protect the people at the two gates.</strong> People do no routine work between the gates. The person at each gate logs in with a method that a fake page cannot steal, and the line accepts approvals only from allowed identities.</li>
+<li><strong>Enforce limits outside the AI model.</strong> A running agent passes each action through a service that checks its permission. A person approves the risky actions, such as a payment or a change of access.</li>
+<li><strong>Keep a record that shows every change.</strong> Every action and every refusal becomes a row in a record. The record must show when a row was changed or removed.</li>
+</ol>
+<p>Figure 18.1 shows the line from Chapter 17 again, with the number of each step at the point where it acts. Step 5 appears twice, once at each gate. Steps 6 and 7 act after the release, when an agent runs in production.</p>
+<p><img src="figure-18-1.svg" alt="Figure 18.1. Security at every point of the line, and after release." /></p>
+<p>Figure 18.1. Security at every point of the line, and after release.</p>
+<h2 id="agents-treat-outside-text-as-data-not-orders">Agents treat outside text as data, not orders</h2>
+<p>The line starts where work enters it: an issue that anyone can write. In the demo shop from Chapter 8, a customer or an attacker can open an issue, and the line reads its title and text.</p>
+<p>GitHub Actions (the tool that runs the shop’s line) has a short form for values: <code>${{ }}</code>. It pastes a value into a script before the shell runs the script. If an issue title is pasted into a script in this way, the title becomes part of the script. A title that contains a shell command then runs that command, with the line’s permissions.</p>
+<p>The demo shop’s intake workflow, which runs triage, the first station of its line, has a rule against this at the top of its file:<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a></p>
+<pre class="text"><code>SECURITY: issue text is attacker-controlled and model output is attacker-influenced, so
+neither ever reaches a shell via ${{ }}</code></pre>
+<p>The values travel as files or environment variables instead, which the shell does not run. A parse step also checks every field against a strict format before any later step uses it.</p>
+<p>The rule names two kinds of text, not one. The issue text may come from an attacker. The model’s answer is also suspect, because the model read the attacker’s text before it wrote its answer. An attacker can hide orders in an issue and wait for the model to repeat them.</p>
+<p>This has happened in a real project. The team of Cline, an open-source coding agent, let an AI agent sort the new issues of its repo, and that agent could run shell commands. The team’s report says: “An attacker could craft an issue title containing instructions that trick Claude into running arbitrary code.” From that agent, an attack could reach the key that publishes the project’s package. The team’s fix was to take the shell away: “Any future automation will be scoped to read-only operations with no shell access.”<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a></p>
+<p>Write the same rule into the security rules that every agent reads. List what counts as data: tool results, files, web pages, pull request text, chat messages, and other agents’ replies. Instructions come only from the agent’s own instructions and from the person it works for. On the line, that is the person who works with the agent directly, not the writer of an issue. An issue is a request that the line sorts, never an order to an agent. Where the design allows, the agent that reads text from outside is not the agent that can act.</p>
+<p>So do not try to detect every hidden order. Attackers can always word an order in a new way. The UK’s National Cyber Security Centre warns that <em>prompt injection</em> (orders hidden in text that a model reads) “may never be totally mitigated”.<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a></p>
+<p>Decide instead where outside text may go, and make sure that it can never reach a place that runs commands.</p>
+<h2 id="security-starts-at-the-spec-not-at-release">Security starts at the spec, not at release</h2>
+<p>Outside text is one way in. The change itself is another: a new endpoint, a wider response, or a new permission.</p>
+<p>A common way to secure a product is a final review by a security team, before the product goes live. That review comes late, after the work is built. When agents change a product every day, a review at the end cannot keep up. So the security rules must reach every agent before it starts.</p>
+<p>Let the security team write its rules as skills (the files that carry a team’s standards to every agent), as Chapter 12 showed. Put the rules in a starter kit (the set of skills that a new project and its agents start from). Then two of the rules act before any code exists:</p>
+<ul>
+<li>Every permission is the smallest that the task needs, and its reason is written down.</li>
+<li>An agent raises missing decisions, conflicting guidance, and gaps in its access before it goes on. It does not build on a guess.</li>
+</ul>
+<p>The spec delta also carries security. For each new endpoint, the Planner states who may call it and with which permission. The security check then compares the change with the spec. It fails an endpoint whose spec does not say who may call it.</p>
+<p>Without a stated caller, a check cannot tell a new endpoint that someone wanted from one that an agent added by mistake. With a stated caller, the person at Gate 1 approves the exposure as part of what to build, and the check holds the code to it.</p>
+<h2 id="every-agent-gets-its-own-identity">Every agent gets its own identity</h2>
+<p>A rule in a skill tells an agent what to do, but only its identity and access limit what the agent can do.</p>
+<p>Run a registry for your internal agents, and treat each agent like a new member of staff:</p>
+<ul>
+<li><strong>A second person approves each agent.</strong> One person registers the agent, and a second admin approves it.</li>
+<li><strong>Access follows roles.</strong> Each role gets only the permissions that its job needs. This is called <em>role-based access control</em>. The agent gets only the access groups (the groups in your login system that grant permissions) that it is approved for, not every group of the person who uses it. The registry refuses callers that are not registered.</li>
+<li><strong>Owners watch their agents.</strong> The owners of an agent can see its calls.</li>
+<li><strong>Every call is logged.</strong> The log records the agent, the person, the access groups that the call returned, and why a call was refused.</li>
+</ul>
+<p>Two more rules complete the identity. Each agent logs in with its own cloud identity, not with a static key. And each agent has named owners, who answer for what it does.</p>
+<p>An agent that works under a person’s account, or under a shared key, breaks all of this. Nobody can tell what the agent did from what the person did. And one stolen key opens everything that the key can reach. With its own identity, each agent can be limited, watched, and switched off on its own.</p>
+<p>A static key stays dangerous even after you find the leak. Attackers stole a key of Trivy, a widely used open-source security scanner. The team replaced its keys, but its advisory says that “credential rotation was performed but was not atomic”: the keys were not all replaced at the same moment. Later, the attackers pushed harmful code under 76 of the 77 version tags (the names under which people install each release) of one of Trivy’s tools.<a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a></p>
+<p>When a key leaks, replace at the same time every key that the attacker could reach, and check that the old keys no longer work. Better still, let each run of the line get a short-lived token from the platform when it publishes or deploys. Then no long-lived key exists to steal.</p>
+<h2 id="a-security-check-must-stop-when-unsure">A security check must stop when unsure</h2>
+<p>With the rules in the spec and an identity for each agent, the change itself still needs a check. That check must be able to say no.</p>
+<p>My build tool once merged code that no person read, as Chapter 17 described. Its workflow ran a security audit of the packages on every pull request, with this line:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> audit <span class="at">--audit-level</span><span class="op">=</span>high <span class="kw">||</span> <span class="fu">true</span></span></code></pre></div>
+<p>The <code>|| true</code> at the end turns any failure into a success, even a real finding. The next job then merged the pull request on its own, once the quality job passed. So the audit ran on every change, but it could never stop one.</p>
+<p>The tool later got a review whose verdict is either “PASS” or “BLOCKED”, and a person merges.</p>
+<p>Build a security review agent the other way round from that first audit. Let it post a verdict on each pull request, drawing on an AI security review and open-source scanners. Its verdict is clean only when every signal agrees that the change is clean. Anything else goes to a person, with the reason, and that includes a run that crashed.</p>
+<p>A check that cannot fail gives false comfort, because every run looks green. So a security check must <em>fail closed</em>: when it finds a security problem, when it is unsure, or when it breaks, the change stops. This matches Chapter 11, where a model’s security finding blocks the change, and Chapter 14, where a person can override it only with a written reason.</p>
+<h2 id="protect-the-people-who-approve-changes">Protect the people who approve changes</h2>
+<p>A check that stops sends the change to a person. But people are often the easiest way in for an attacker. So a secure line keeps a person only where that person adds more safety than risk.</p>
+<p>That depends on what the person does:</p>
+<ul>
+<li><strong>A person who does routine work,</strong> such as patching a server, copying a value, or running a command. Each such step gives an attacker a chance to trick the person. A fake login page or a fake job test can get a person to give away a password or run a command. Chapter 17 already counts a manual step between the gates as a defect. Automate it.</li>
+<li><strong>A person who decides at a gate:</strong> what to build at Gate 1, and what to release at Gate 2. Chapter 17 keeps these decisions with people: Gate 1 always, and Gate 2 until a path earns release without a person. Keep this person, and make the gate hard to fake.</li>
+</ul>
+<p>Three rules make a gate hard to fake:</p>
+<ul>
+<li><strong>A login that a fake page cannot steal.</strong> The person at each gate uses a method such as a hardware security key, which works only with the real site.</li>
+<li><strong>Only allowed identities count.</strong> In the demo shop, only an approval from someone with write access starts the build, as Chapter 17 showed.</li>
+<li><strong>Every override leaves a trace.</strong> Each override of a security finding is logged with its reason and the person who made it. Then any pattern of overrides shows up.</li>
+</ul>
+<p>A face or a voice no longer proves who is asking. In 2024, a finance employee of the engineering firm Arup made 15 transfers, about US$26 million in total, after a video call. Every other person on that call was a fake, made with AI.<a href="#fn7" class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a></p>
+<p>No approval and no reset of a login may rest on a call, a voice message, or a video. The person who asks for it proves who they are with the same login as the gate. If that is not possible, call them back on a number that you found yourself.</p>
+<p>A running agent is a different case. Between the gates, during the build, no person approves anything. But an agent that runs in production acts in the real world. So keep a person there for sensitive actions. A person approves before an agent sends, publishes, pays, transfers, or deletes, and before it changes access or settings. The agent never approves for the person. The log records what the agent did, who approved, and why.</p>
+<p>Outside the two gates and those risky actions, a person steps in only when a check stops the work.</p>
+<h2 id="patch-faster-than-attackers-can-exploit">Patch faster than attackers can exploit</h2>
+<p>The gates decide what to release, and some releases cannot wait. Much of a product’s code comes from others, in packages and libraries, and people find flaws in that code every week. The line must ship those fixes too, and quickly.</p>
+<p>The time to do so keeps getting shorter. Mandiant, a company that investigates attacks, measures the time from the release of a flaw’s fix to its first known use in an attack. That time was 63 days in 2018 and 2019, 32 days in 2021 and 2022, and 5 days in 2023. In its 2026 report, Mandiant estimated it at minus 7 days. On average, attackers used a flaw a week before its fix came out.<a href="#fn8" class="footnote-ref" id="fnref8" role="doc-noteref"><sup>8</sup></a></p>
+<p>AI may shorten this time further. CISA, the US agency for cyber security, gives federal systems three days to fix the worst flaws. It names AI as one reason: attackers’ “use of AI may further narrow the time defenders have to react between patch release and possible exploitation.”<a href="#fn9" class="footnote-ref" id="fnref9" role="doc-noteref"><sup>9</sup></a></p>
+<p>A fix for a flaw that attackers can reach must ship within days. A line of agents can do this. An agent updates the package, the checks of Chapter 14 run, and the release follows the rules of Chapter 17, as for any change.</p>
+<p>A fix can also arrive after the attack. So do not let your safety rest on patches alone. The limits outside the model and the record of every action, which the next sections describe, still hold while a fix is on its way.</p>
+<h2 id="enforce-agent-limits-outside-the-ai-model">Enforce agent limits outside the AI model</h2>
+<p>For the actions that no person approves, the agent’s limits decide. Those limits must hold even when the model is fooled.</p>
+<p>A limit that is written only in the agent’s prompt depends on the model. Another model, or the same model asked in another way, may not keep it.</p>
+<p>So write an agent’s limits as rules in a <em>checking service</em> (a service with no AI model in it) that every action of the agent passes through. The checking service compares each action with the agent’s permission, and refuses an action that goes beyond it. Its answer does not depend on which model runs the agent, or on how the request is worded.</p>
+<p>The checking service protects only the actions that pass through it. So test whether the agent can go around the checking service, as in Chapter 5. If it can, and you cannot close that path, write the path down as an assumption.</p>
+<h2 id="keep-a-record-that-shows-every-change">Keep a record that shows every change</h2>
+<p>Compliance asks the same questions after the fact. What did each agent do, for whom, and who allowed it?</p>
+<p>Earlier chapters gave the rules that a check enforces. Legal text is copied word for word (Chapter 11). Each business fact has one home (Chapter 7). A path (one class of changes) may release without a person at Gate 2 only after an audit period (Chapter 17). In that period, no compliance problem may get past the checks. Agents add one more need: a record of each action that an outside reader can trust.</p>
+<p>An agent that acts for a customer shows why. The customer may one day dispute what the agent did. If the service that runs the agent also keeps the only record, then the party under suspicion writes its own account. So the record must show any later change, and someone outside that service must be able to check it.</p>
+<p>Three common methods make a change show:</p>
+<ul>
+<li><strong>Write each row once.</strong> No row is ever edited or deleted. A correction is a new row.</li>
+<li><strong>Chain the rows.</strong> Each row holds a <em>hash</em> (a short fingerprint) of the row before it, so a change to an old row breaks every later fingerprint. This is called a <em>hash chain</em>.</li>
+<li><strong>Keep a copy outside.</strong> Give the customer, or another outside party, a receipt of each action that your service cannot change.</li>
+</ul>
+<p>Design the record before the agent takes its first action. Record the refusals as well as the actions. And give someone outside your company, such as the customer, a way to check the record.</p>
+<h2 id="for-leaders">For leaders</h2>
+<p>Plan for the attack that gets through, because checks reduce the risk but do not end it. Ask two questions about each way into your systems. First, what could an attacker delete, encrypt, lock, or redirect from there? This reach is the <em>blast radius</em>. Second, is there a copy of the data that the attacker could not change? Prove the answer to the second question with a timed restore test for each critical system, with written evidence.</p>
+<p>Give every agent a named owner before it goes live, and review its access as you review a person’s. When an agent is no longer needed, remove its identity, as you remove a person’s access on their last day. Make sure that the kill switch of Chapter 17 can do the same.</p>
+<p>Attackers’ models read old code, as the FFmpeg case shows, so have AI check your existing systems too, not only new changes. Ask each system owner to have an AI model review the system’s settings, on a read-only account. Tell the model to change nothing, and to report only what it saw.</p>
+<p>Set a target for the time from the notice of a flaw to its fix in production, measured in days, and track it.</p>
+<p>Models also invent the names of packages. In one study, at least 5.2% of the packages that commercial models suggested did not exist. An attacker can publish a harmful package under such a name and wait for an agent to install it. So keep a list of the packages, skills, and MCP servers that agents may install, and fix each one to an exact version.<a href="#fn10" class="footnote-ref" id="fnref10" role="doc-noteref"><sup>10</sup></a></p>
+<p>Find where your systems use RSA and elliptic-curve keys. NIST will treat them as outdated after 2030 and disallow them after 2035, at every key size.<a href="#fn11" class="footnote-ref" id="fnref11" role="doc-noteref"><sup>11</sup></a></p>
+<p>AI speeds up the research that breaks encryption, too. In 2026, an AI model found a new attack on the maths under the new standards. The attack is far too large to run. Still, the experts who reviewed it advised one thing: build each system so that you can swap an algorithm without rewriting it.<a href="#fn12" class="footnote-ref" id="fnref12" role="doc-noteref"><sup>12</sup></a></p>
+<p>Watch the overrides of security findings. A few are normal. A rising count means that the check is wrong, or that people have learned to click past it.</p>
+<p>Start with your own line, and find each agent that can do more than its job needs.</p>
+<p>Chapter 19 asks how agents can design and build a product that does not exist yet.</p>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn1"><p>Jerome H. Saltzer and Michael D. Schroeder, <a href="https://www.cs.virginia.edu/~evans/cs551/saltzer/">“The Protection of Information in Computer Systems”</a>, 1975, section “Design Principles”, the principle of least privilege.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>Anthropic Frontier Red Team, <a href="https://www.anthropic.com/research/mythos-preview">“Assessing Claude Mythos Preview’s cybersecurity capabilities”</a>, 7 April 2026, part of <a href="https://www.anthropic.com/glasswing">Project Glasswing</a>.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>The rule is at <a href="https://github.com/raunakkathuria/adlc/blob/2fba9c063f97813d754cf4f2103cd35a57da5b5a/.github/workflows/intake.yml#L13-L15">lines 13 to 15 of the demo shop’s <code>intake.yml</code></a>.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p>Cline, <a href="https://cline.bot/blog/post-mortem-unauthorized-cline-cli-npm">“Post-mortem: Unauthorized Cline CLI npm publish on February 17, 2026”</a>, 24 February 2026.<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn5"><p>National Cyber Security Centre, <a href="https://www.ncsc.gov.uk/blog-post/prompt-injection-is-not-sql-injection">“Prompt injection is not SQL injection (it may be worse)”</a>, 8 December 2025.<a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn6"><p>Aqua Security, <a href="https://github.com/aquasecurity/trivy/security/advisories/GHSA-69fq-xp46-6x23">“Trivy ecosystem supply chain temporarily compromised”</a>, GHSA-69fq-xp46-6x23, 21 March 2026.<a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn7"><p>Hong Kong Free Press, <a href="https://hongkongfp.com/2024/02/05/multinational-loses-hk200-million-to-deepfake-video-conference-scam-hong-kong-police-say/">“Multinational loses HK$200 million to deepfake video conference scam, Hong Kong police say”</a>, 5 February 2024. Arup confirmed that “fake voices and images were used”: Dezeen, <a href="https://www.dezeen.com/2024/05/17/arup-victim-deepfake-video-scam/">“Arup victim of multimillion-dollar deepfake video scam in Hong Kong”</a>, 17 May 2024.<a href="#fnref7" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn8"><p>Mandiant, <a href="https://cloud.google.com/blog/topics/threat-intelligence/time-to-exploit-trends-2023">“How Low Can You Go? An Analysis of 2023 Time-to-Exploit Trends”</a>, 16 October 2024. The estimate of minus 7 days is in <a href="https://cloud.google.com/blog/topics/threat-intelligence/m-trends-2026">“M-Trends 2026: Data, Insights, and Strategies From the Frontlines”</a>, 24 March 2026.<a href="#fnref8" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn9"><p>CISA, <a href="https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk">“BOD 26-04: Prioritizing Security Updates Based on Risk”</a>, 10 June 2026.<a href="#fnref9" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn10"><p>Joseph Spracklen and others, <a href="https://www.usenix.org/conference/usenixsecurity25/presentation/spracklen">“We Have a Package for You! A Comprehensive Analysis of Package Hallucinations by Code Generating LLMs”</a>, USENIX Security 2025.<a href="#fnref10" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn11"><p>NIST, <a href="https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf">IR 8547, “Transition to Post-Quantum Cryptography Standards”</a>, October 2026.<a href="#fnref11" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn12"><p>Cryptography Incident Review Group, <a href="https://cirg.org/statements/1/">“Initial Assessment of Anthropic’s Findings on Lattice Cryptography”</a>, 30 November 2026. It recommends “designing agile systems so that individual schemes can be replaced quickly if the need arises.” The attack is in <a href="https://github.com/anthropics/formal-math/tree/main/lattices">Anthropic’s papers on lattices</a>, 30 November 2026.<a href="#fnref12" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+<nav class="pages"><a href="../chapter-17/">← Previous</a> · <a href="../">Contents</a> · <a href="../part-3/">Next →</a></nav>
+</main>
+<footer>© 2026 Raunak Kathuria. Free to read and share with credit, under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>. <a href="../llms.txt">llms.txt</a></footer>
+</body>
+</html>

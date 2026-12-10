@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 584" width="560" height="584" role="img" aria-labelledby="fig-title fig-desc" font-family="Helvetica, Arial, sans-serif">
+  <title id="fig-title">Figure 5.1. One shared check, required in every repo</title>
+  <desc id="fig-desc">The figure shows this book's design for one shared API check. The check, with no AI model in it, lives once in one org repo. Under it, the org ruleset, a GitHub setting for the whole organization, makes the check required in every repo, and no team can remove it. Arrows go from the setting to three example repos: a web app, an orders API and a mobile app. In each repo, a pull request must pass the check before it can merge. In the web app and the mobile app, the pull request passes and merges. In the orders API, the pull request adds an API with no contract, so it fails and goes back to its author on a dashed red arrow. A strip at the bottom shows the order in which the check starts to block: first it blocks in one pilot repo, then the other repos join and the check only reports there, then it blocks in every repo.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#B91C1C"/>
+    </marker>
+  </defs>
+
+  <!-- One shared check with no AI model: gray square-cornered box -->
+  <rect x="110" y="20" width="340" height="66" fill="#F1F5F9" stroke="#334155" stroke-width="2"/>
+  <text x="280" y="48" text-anchor="middle" font-size="16" font-weight="bold" fill="#0F172A">One shared API check</text>
+  <text x="280" y="70" text-anchor="middle" font-size="12" fill="#334155">lives once, in one org repo</text>
+
+  <line x1="280" y1="86" x2="280" y2="116" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- The org ruleset: a white box, because it is configuration -->
+  <rect x="110" y="118" width="340" height="72" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+  <text x="280" y="144" text-anchor="middle" font-size="16" font-weight="bold" fill="#0F172A">Org ruleset</text>
+  <text x="280" y="163" text-anchor="middle" font-size="12" fill="#334155">makes the check required in every repo</text>
+  <text x="280" y="180" text-anchor="middle" font-size="12" fill="#334155">no team can remove it</text>
+
+  <!-- The org ruleset reaches every repo -->
+  <line x1="200" y1="190" x2="105" y2="244" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="280" y1="190" x2="280" y2="244" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="360" y1="190" x2="455" y2="244" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Three example repos, each with a pull request that must pass the check -->
+  <rect x="20" y="246" width="150" height="108" fill="#FFFFFF" stroke="#334155" stroke-width="3"/>
+  <text x="95" y="270" text-anchor="middle" font-size="14" font-weight="bold" fill="#0F172A">Web app</text>
+  <rect x="35" y="282" width="120" height="36" fill="#FFFFFF" stroke="#334155" stroke-width="1.5"/>
+  <text x="95" y="305" text-anchor="middle" font-size="13" fill="#0F172A">Pull request</text>
+  <text x="95" y="340" text-anchor="middle" font-size="12" fill="#334155">must pass the check</text>
+
+  <rect x="205" y="246" width="150" height="108" fill="#FFFFFF" stroke="#334155" stroke-width="3"/>
+  <text x="280" y="270" text-anchor="middle" font-size="14" font-weight="bold" fill="#0F172A">Orders API</text>
+  <rect x="220" y="282" width="120" height="36" fill="#FFFFFF" stroke="#334155" stroke-width="1.5"/>
+  <text x="280" y="305" text-anchor="middle" font-size="13" fill="#0F172A">Pull request</text>
+  <text x="280" y="340" text-anchor="middle" font-size="12" fill="#334155">must pass the check</text>
+
+  <rect x="390" y="246" width="150" height="108" fill="#FFFFFF" stroke="#334155" stroke-width="3"/>
+  <text x="465" y="270" text-anchor="middle" font-size="14" font-weight="bold" fill="#0F172A">Mobile app</text>
+  <rect x="405" y="282" width="120" height="36" fill="#FFFFFF" stroke="#334155" stroke-width="1.5"/>
+  <text x="465" y="305" text-anchor="middle" font-size="13" fill="#0F172A">Pull request</text>
+  <text x="465" y="340" text-anchor="middle" font-size="12" fill="#334155">must pass the check</text>
+
+  <line x1="95" y1="354" x2="95" y2="384" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="280" y1="354" x2="280" y2="384" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="465" y1="354" x2="465" y2="384" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Results: passed is green and solid; failed is red and dashed -->
+  <rect x="35" y="386" width="120" height="38" rx="19" fill="#DCFCE7" stroke="#15803D" stroke-width="2"/>
+  <text x="95" y="410" text-anchor="middle" font-size="13" font-weight="bold" fill="#14532D">Passes, merges</text>
+
+  <rect x="212" y="386" width="136" height="54" rx="20" fill="#FEE2E2" stroke="#B91C1C" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="280" y="408" text-anchor="middle" font-size="13" font-weight="bold" fill="#7F1D1D">Fails, sent back</text>
+  <text x="280" y="427" text-anchor="middle" font-size="12" fill="#7F1D1D">API with no contract</text>
+
+  <rect x="405" y="386" width="120" height="38" rx="19" fill="#DCFCE7" stroke="#15803D" stroke-width="2"/>
+  <text x="465" y="410" text-anchor="middle" font-size="13" font-weight="bold" fill="#14532D">Passes, merges</text>
+
+  <!-- Work sent back: red dashed arrow from the failed result to the pull request -->
+  <polyline points="348,413 372,413 372,300 342,300" fill="none" stroke="#B91C1C" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrow-red)"/>
+
+  <!-- The rollout order -->
+  <line x1="20" y1="466" x2="540" y2="466" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="280" y="492" text-anchor="middle" font-size="14" font-weight="bold" fill="#0F172A">The check starts to block in steps</text>
+
+  <rect x="20" y="508" width="145" height="56" fill="#FFFFFF" stroke="#334155" stroke-width="1.5"/>
+  <text x="92" y="532" text-anchor="middle" font-size="13" font-weight="bold" fill="#0F172A">1. Pilot repo</text>
+  <text x="92" y="551" text-anchor="middle" font-size="12" fill="#334155">blocks</text>
+
+  <line x1="165" y1="536" x2="203" y2="536" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="207" y="508" width="146" height="56" fill="#FFFFFF" stroke="#334155" stroke-width="1.5"/>
+  <text x="280" y="532" text-anchor="middle" font-size="13" font-weight="bold" fill="#0F172A">2. Other repos</text>
+  <text x="280" y="551" text-anchor="middle" font-size="12" fill="#334155">only report</text>
+
+  <line x1="353" y1="536" x2="391" y2="536" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="395" y="508" width="145" height="56" fill="#FFFFFF" stroke="#334155" stroke-width="1.5"/>
+  <text x="467" y="532" text-anchor="middle" font-size="13" font-weight="bold" fill="#0F172A">3. Every repo</text>
+  <text x="467" y="551" text-anchor="middle" font-size="12" fill="#334155">blocks</text>
+</svg>

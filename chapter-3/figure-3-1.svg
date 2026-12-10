@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 618" width="560" height="618" role="img" aria-labelledby="fig-title fig-desc" font-family="Helvetica, Arial, sans-serif">
+  <title id="fig-title">Figure 3.1. For one change, an agent reads one layer</title>
+  <desc id="fig-desc">Three layers stacked from the bottom up, with an API contract between each pair. The bottom layer is data. Its rule: it is never read directly by the user application. The middle layer is API logic. It holds the API gateway, the identity provider, the services and the rules engine. Its rules: no business logic in the gateway, and no personal data beyond what login needs in the identity provider. The top layer is the user application, with the web app and the mobile app. Its rule: no business logic or business facts. At the top, a spec delta goes into an AI agent, and the agent changes the user application. A blue band marks what the agent reads for this change: the user application and the API contract below it. A gray bracket marks the API logic and data layers, whose insides sit behind the API contract and are not needed for this change.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#334155"/>
+    </marker>
+  </defs>
+
+  <!-- The spec delta (white box) goes into the AI agent (blue rounded box) -->
+  <rect x="36" y="20" width="160" height="44" fill="#FFFFFF" stroke="#334155" stroke-width="1.5"/>
+  <text x="116" y="47" text-anchor="middle" font-size="14" fill="#334155">Spec delta</text>
+  <line x1="196" y1="42" x2="234" y2="42" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="236" y="20" width="200" height="44" rx="12" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="336" y="47" text-anchor="middle" font-size="14" font-weight="bold" fill="#1E3A8A">AI agent</text>
+
+  <!-- The band: what the agent reads for this change -->
+  <rect x="20" y="96" width="432" height="174" rx="14" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="462" y="172" font-size="13" font-weight="bold" fill="#1D4ED8">What the</text>
+  <text x="462" y="190" font-size="13" font-weight="bold" fill="#1D4ED8">agent reads</text>
+
+  <!-- The agent changes the top layer -->
+  <line x1="336" y1="64" x2="336" y2="124" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="346" y="86" font-size="13" fill="#334155">changes</text>
+
+  <!-- Top layer -->
+  <rect x="36" y="126" width="400" height="80" fill="#FFFFFF" stroke="#334155" stroke-width="1.5"/>
+  <text x="52" y="150" font-size="15" font-weight="bold" fill="#0F172A">Top layer: user application</text>
+  <text x="52" y="172" font-size="13" fill="#334155">Web app · mobile app</text>
+  <text x="52" y="196" font-size="13" fill="#334155"><tspan font-weight="bold">Never:</tspan> business logic or business facts</text>
+
+  <!-- Contract between the top and middle layers -->
+  <line x1="236" y1="206" x2="236" y2="224" stroke="#334155" stroke-width="1.5"/>
+  <rect x="146" y="224" width="180" height="30" fill="#FFFFFF" stroke="#334155" stroke-width="1.5"/>
+  <text x="236" y="244" text-anchor="middle" font-size="13" fill="#334155">API contract</text>
+  <line x1="236" y1="254" x2="236" y2="292" stroke="#334155" stroke-width="1.5"/>
+
+  <!-- Middle layer, with its insides drawn lighter: the agent does not read them for this change -->
+  <rect x="36" y="292" width="400" height="148" fill="#FFFFFF" stroke="#334155" stroke-width="1.5"/>
+  <text x="52" y="316" font-size="15" font-weight="bold" fill="#0F172A">Middle layer: API logic</text>
+  <rect x="52" y="328" width="176" height="26" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="140" y="346" text-anchor="middle" font-size="12" fill="#64748B">API gateway</text>
+  <rect x="244" y="328" width="176" height="26" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="332" y="346" text-anchor="middle" font-size="12" fill="#64748B">Identity provider</text>
+  <rect x="52" y="362" width="176" height="26" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="140" y="380" text-anchor="middle" font-size="12" fill="#64748B">Services</text>
+  <rect x="244" y="362" width="176" height="26" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="332" y="380" text-anchor="middle" font-size="12" fill="#64748B">Rules engine</text>
+  <text x="52" y="410" font-size="13" fill="#334155"><tspan font-weight="bold">Never:</tspan> business logic in the gateway</text>
+  <text x="52" y="428" font-size="13" fill="#334155"><tspan font-weight="bold">Never:</tspan> personal data beyond what login needs</text>
+
+  <!-- Contract between the middle and bottom layers -->
+  <line x1="236" y1="440" x2="236" y2="456" stroke="#334155" stroke-width="1.5"/>
+  <rect x="146" y="456" width="180" height="30" fill="#FFFFFF" stroke="#334155" stroke-width="1.5"/>
+  <text x="236" y="476" text-anchor="middle" font-size="13" fill="#334155">API contract</text>
+  <line x1="236" y1="486" x2="236" y2="502" stroke="#334155" stroke-width="1.5"/>
+
+  <!-- Bottom layer -->
+  <rect x="36" y="502" width="400" height="96" fill="#FFFFFF" stroke="#334155" stroke-width="1.5"/>
+  <text x="52" y="526" font-size="15" font-weight="bold" fill="#0F172A">Bottom layer: data</text>
+  <rect x="52" y="538" width="368" height="26" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="236" y="556" text-anchor="middle" font-size="12" fill="#64748B">The data that the company owns</text>
+  <text x="52" y="586" font-size="13" fill="#334155"><tspan font-weight="bold">Never:</tspan> read directly by the user application</text>
+
+  <!-- Bracket: the insides of the lower layers stay outside the band -->
+  <path d="M 444 292 H 454 V 598 H 444" fill="none" stroke="#94A3B8" stroke-width="1.5"/>
+  <text x="462" y="423" font-size="13" fill="#64748B">Behind the</text>
+  <text x="462" y="441" font-size="13" fill="#64748B">API contract:</text>
+  <text x="462" y="459" font-size="13" fill="#64748B">not needed</text>
+  <text x="462" y="477" font-size="13" fill="#64748B">for this change</text>
+</svg>

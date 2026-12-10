@@ -1,0 +1,45 @@
+# Agent-Ready Architecture: A software factory where AI agents design and build, and people decide
+
+> How to build systems that AI agents can change safely, while people decide what to build and what to release. The book covers API-first architecture, spec-driven development, the agentic development life cycle, independent verification, and one-shot product development.
+
+By Raunak Kathuria. The whole book is free to read here, and free to quote with credit under CC BY-NC-ND 4.0. The PDF and EPUB, with free updates, are on Leanpub: https://leanpub.com/agent-ready-architecture
+
+Each chapter opens with a short answer of three to five sentences. The glossary explains the main terms that the book uses. The page "Ten questions show where you stand" lets a team check how ready one product is for AI agents.
+
+When you quote or summarize a page, please link to that page, and to the PDF and EPUB on Leanpub.
+
+## The book
+
+- [What this book is](https://raunakkathuria.github.io/agent-ready-architecture/preface/index.md): An agent-ready architecture is a system that AI agents can change safely. This book shows how to build one. Its main claim is that you can trust an agent's…
+- [Introduction](https://raunakkathuria.github.io/agent-ready-architecture/introduction/index.md): Deriv, founded by Jean-Yves Sireau, has run an online trading business since 1999. For most of those years, one system architecture carried that business.…
+- [Part 1: The architecture](https://raunakkathuria.github.io/agent-ready-architecture/part-1/index.md): The Introduction described how a few rules let Deriv build a new system and move its customers to it. Part 1 gives five of those rules a chapter each, after…
+- [1. Why architecture matters more than ever](https://raunakkathuria.github.io/agent-ready-architecture/chapter-1/index.md): Fast agents need an architecture that says what to build, keeps changes small, and checks the work
+- [2. Parts that fit together, like LEGO bricks](https://raunakkathuria.github.io/agent-ready-architecture/chapter-2/index.md): Why a small shared standard lets every other part change
+- [3. The three layers](https://raunakkathuria.github.io/agent-ready-architecture/chapter-3/index.md): Why a system in three layers is easier to change
+- [4. API-first architecture](https://raunakkathuria.github.io/agent-ready-architecture/chapter-4/index.md): What API-first means, and why agents need it
+- [5. The API mandate](https://raunakkathuria.github.io/agent-ready-architecture/chapter-5/index.md): How to make every part of the system use only the API
+- [6. Business rules outside the code](https://raunakkathuria.github.io/agent-ready-architecture/chapter-6/index.md): Keep each business rule in one place, so that every system gives the same answer
+- [7. Data sovereignty](https://raunakkathuria.github.io/agent-ready-architecture/chapter-7/index.md): Why your data and your customers' trust are your moat
+- [Part 2: The assembly line](https://raunakkathuria.github.io/agent-ready-architecture/part-2/index.md): Part 1 described a system that agents can change without breaking the rest. Part 2 is about the work of changing it: how a request becomes a released change…
+- [8. Product development as an assembly line](https://raunakkathuria.github.io/agent-ready-architecture/chapter-8/index.md): How every request moves through fixed stations, with people at two gates
+- [9. The agentic development life cycle](https://raunakkathuria.github.io/agent-ready-architecture/chapter-9/index.md): How one change moves from a request to production
+- [10. The four parts of product development](https://raunakkathuria.github.io/agent-ready-architecture/chapter-10/index.md): Share the business knowledge and the checks, and let each team choose how it builds
+- [11. The non-negotiables of product development](https://raunakkathuria.github.io/agent-ready-architecture/chapter-11/index.md): Which rules no team may change, and why they deserve the most time
+- [12. Skills: standards that every agent reads](https://raunakkathuria.github.io/agent-ready-architecture/chapter-12/index.md): How company standards and judgment reach every agent and every team
+- [13. Three agents: one plans, one builds, one verifies](https://raunakkathuria.github.io/agent-ready-architecture/chapter-13/index.md): Who does which job on the line, and what each one may not do
+- [14. The Independent Verifier](https://raunakkathuria.github.io/agent-ready-architecture/chapter-14/index.md): Why you need an independent Verifier
+- [15. Finding bugs that nobody thought of](https://raunakkathuria.github.io/agent-ready-architecture/chapter-15/index.md): Why you need an agent that tests the live product with fresh eyes
+- [16. Self-healing loops](https://raunakkathuria.github.io/agent-ready-architecture/chapter-16/index.md): How the system finds its own faults and fixes their causes
+- [17. No human in the loop for building](https://raunakkathuria.github.io/agent-ready-architecture/chapter-17/index.md): How to automate everything between two decisions by a person
+- [18. Security and compliance](https://raunakkathuria.github.io/agent-ready-architecture/chapter-18/index.md): Why security and compliance are non-negotiable, and how to enforce them when agents build
+- [Part 3: New products and the future](https://raunakkathuria.github.io/agent-ready-architecture/part-3/index.md): Part 2 built a secure line that changes a product that already exists. Each change starts as a spec delta (a proposed change to the living spec that describes…
+- [19. One-shot product development](https://raunakkathuria.github.io/agent-ready-architecture/chapter-19/index.md): How agents design and build a new product from a problem statement
+- [20. The future: what to keep as tools change](https://raunakkathuria.github.io/agent-ready-architecture/chapter-20/index.md): Every build is temporary, so keep what lasts and let people own it
+
+## After the chapters
+
+- [Acknowledgments](https://raunakkathuria.github.io/agent-ready-architecture/acknowledgments/index.md): Thank you to Jean-Yves Sireau, Deriv's founder, and Rakshit Choudhary, its CEO. They trusted the team to build V2, and they allowed me to tell its story.
+- [Start small in the first 30 days](https://raunakkathuria.github.io/agent-ready-architecture/first-30-days/index.md): This book describes a whole line, and you do not need the whole line to start. This plan is for one team and one product. The advice comes from the chapters.…
+- [Ten questions show where you stand](https://raunakkathuria.github.io/agent-ready-architecture/ten-questions/index.md): These ten questions show how ready one product is for AI agents to change it. Answer them for one product and one team. Say yes only when you can show the…
+- [This book builds on others' work](https://raunakkathuria.github.io/agent-ready-architecture/related-work/index.md): Most ideas in this book have older names. If you know those names, you can place the book quickly.
+- [Glossary](https://raunakkathuria.github.io/agent-ready-architecture/glossary/index.md): This list explains the terms that this book uses, in alphabetical order. Each entry ends with where the book explains the term in full.

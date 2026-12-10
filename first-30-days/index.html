@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Start small in the first 30 days · Agent-Ready Architecture</title>
+<meta name="description" content="This book describes a whole line, and you do not need the whole line to start. This plan is for one team and one product. The advice comes from the chapters.…">
+<meta name="author" content="Raunak Kathuria">
+<link rel="canonical" href="https://raunakkathuria.github.io/agent-ready-architecture/first-30-days/">
+<link rel="alternate" type="text/markdown" href="https://raunakkathuria.github.io/agent-ready-architecture/first-30-days/index.md">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Start small in the first 30 days · Agent-Ready Architecture">
+<meta property="og:description" content="This book describes a whole line, and you do not need the whole line to start. This plan is for one team and one product. The advice comes from the chapters.…">
+<meta property="og:url" content="https://raunakkathuria.github.io/agent-ready-architecture/first-30-days/">
+<meta property="og:image" content="https://raunakkathuria.github.io/agent-ready-architecture/cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "Start small in the first 30 days", "description": "This book describes a whole line, and you do not need the whole line to start. This plan is for one team and one product. The advice comes from the chapters.…", "url": "https://raunakkathuria.github.io/agent-ready-architecture/first-30-days/", "author": {"@type": "Person", "name": "Raunak Kathuria"}, "isPartOf": {"@type": "Book", "name": "Agent-Ready Architecture", "url": "https://raunakkathuria.github.io/agent-ready-architecture/"}, "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/"}</script>
+</head>
+<body>
+<header><a href="../">Agent-Ready Architecture</a><a class="buy" href="https://leanpub.com/agent-ready-architecture">Get the PDF and EPUB</a></header>
+<main>
+<h1 id="start-small-in-the-first-30-days">Start small in the first 30 days</h1>
+<p>This book describes a whole line, and you do not need the whole line to start. This plan is for one team and one product. The advice comes from the chapters. The order and the number of days are my suggestion, and nobody has measured them.</p>
+<p><strong>Days 1 to 7: choose one product and name its owners.</strong> A leader picks one product and one team. Do not start with an agent that routes work across all teams (Chapter 20). The leader names the person who decides at Gate 1 and the person who decides at Gate 2 (Chapter 8). Each repo gets a named owner, who approves its release at Gate 2 (Chapter 9). The team answers the ten questions on the next page, and writes down the one number that this plan keeps.</p>
+<p><strong>Days 8 to 14: put the floor of checks in.</strong> The checks come before the agents (Chapter 1). The team adds a short floor that every repo must pass: tests, lint, a type check or a build, no secrets in the code, and review before merge (Chapter 11). For each rule, the team names the check that blocks a change that breaks it, and starts with security. A new check can fail most of the existing work on its first run, as one check in Chapter 11 did, so plan the time to fix what it reports. The team also names its protected paths, such as payments and login, which need more checks.</p>
+<p><strong>Days 15 to 21: write the spec and the standards down.</strong> A product with no spec cannot enter the line. So agents write its spec from its code, a step that Chapter 10 calls code-to-spec. The product’s owner then reviews that spec. Until the owner has reviewed it, the spec may copy the code’s bugs. Senior engineers write the team’s standards as plain files in one shared repo, where every agent reads them (Chapter 12).</p>
+<p><strong>Days 22 to 30: run one small change through the spec.</strong> Pick one bug. The change starts as a spec delta, and a person approves it at Gate 1 (Chapter 9). An agent builds the fix, and a check that the agent did not write decides whether the work is done. The person at Gate 2 opens the proof of red before the release (Chapter 11). Before the line runs alone, give it its three stop rules (Chapter 9).</p>
+<h2 id="keep-one-number-from-the-first-day">Keep one number from the first day</h2>
+<p>Measure the days from a customer’s problem to its fix in production (Chapter 8). I suggest that you write the number down before the first change, and again after each change that goes through the line. Chapter 14 gives a rule for measures like this one: measure customer journeys, not test counts.</p>
+<h2 id="four-topics-can-wait">Four topics can wait</h2>
+<p>I suggest that four topics wait until after the first 30 days:</p>
+<ul>
+<li>the discovery agent (Chapter 15)</li>
+<li>the self-healing loops (Chapter 16)</li>
+<li>release without a person at Gate 2 (Chapter 17)</li>
+<li>one-shot builds (Chapter 19)</li>
+</ul>
+<p>The first three run on the line, and the line needs the floor of checks and the spec first. A one-shot build is for a new product, so it waits until you plan one.</p>
+<nav class="pages"><a href="../acknowledgments/">← Previous</a> · <a href="../">Contents</a> · <a href="../ten-questions/">Next →</a></nav>
+</main>
+<footer>© 2026 Raunak Kathuria. Free to read and share with credit, under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>. <a href="../llms.txt">llms.txt</a></footer>
+</body>
+</html>

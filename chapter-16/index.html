@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>16. Self-healing loops · Agent-Ready Architecture</title>
+<meta name="description" content="How the system finds its own faults and fixes their causes">
+<meta name="author" content="Raunak Kathuria">
+<link rel="canonical" href="https://raunakkathuria.github.io/agent-ready-architecture/chapter-16/">
+<link rel="alternate" type="text/markdown" href="https://raunakkathuria.github.io/agent-ready-architecture/chapter-16/index.md">
+<meta property="og:type" content="article">
+<meta property="og:title" content="16. Self-healing loops · Agent-Ready Architecture">
+<meta property="og:description" content="How the system finds its own faults and fixes their causes">
+<meta property="og:url" content="https://raunakkathuria.github.io/agent-ready-architecture/chapter-16/">
+<meta property="og:image" content="https://raunakkathuria.github.io/agent-ready-architecture/cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Chapter", "name": "16. Self-healing loops", "description": "How the system finds its own faults and fixes their causes", "url": "https://raunakkathuria.github.io/agent-ready-architecture/chapter-16/", "author": {"@type": "Person", "name": "Raunak Kathuria"}, "isPartOf": {"@type": "Book", "name": "Agent-Ready Architecture", "url": "https://raunakkathuria.github.io/agent-ready-architecture/"}, "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/"}</script>
+</head>
+<body>
+<header><a href="../">Agent-Ready Architecture</a><a class="buy" href="https://leanpub.com/agent-ready-architecture">Get the PDF and EPUB</a></header>
+<main>
+<h1 id="16-self-healing-loops">16. Self-healing loops</h1>
+<p><strong>How the system finds its own faults and fixes their causes</strong></p>
+<p><em>Why each finding must go back to the place that can fix its cause. How the four routes heal the change, the spec, the product, and the line. Why a defect in production also needs a fix to the check that missed it. Why the stop rules need tests of their own. How the product could improve toward a written goal, and why that part is still a design.</em></p>
+<p align="center">* * *</p>
+
+<blockquote>
+<p>“Every system is perfectly designed to get the results it gets.”<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+<p>Paul Batalden</p>
+</blockquote>
+<p>Chapters 14 and 15 showed where the line finds problems: the reviewer and the Verifier check each change, and the discovery agent checks the live product. A problem that is only fixed where it shows up can come back. The cause is often somewhere else, such as in the spec, or in the instructions that an agent follows.</p>
+<p>So the line sends each finding back to the place that can fix its cause. There are four routes:</p>
+<ul>
+<li>A problem in the code goes back to the Builder, and heals the change.</li>
+<li>A gap in the spec goes back to the Planner, and heals the spec. Then the change goes back to Gate 1.</li>
+<li>A defect outside the change becomes a new issue, and heals the product.</li>
+<li>A finding that keeps coming back changes the prompts and the checks, and heals the line.</li>
+</ul>
+<p>On top of the four routes, a defect that reaches production also starts a second job, which fixes the check that let it through.</p>
+<p>The stop rules from Chapter 9 keep this loop from running forever, and they need tests of their own. Getting better on its own, beyond fixing faults, is a design that has not run yet. In that design, the product improves toward a written goal, inside hard limits that it can never trade away.</p>
+<p>Figure 16.1 shows the four routes, from the smallest loop at the top to the widest at the bottom, with the second job and the stop rules under them.</p>
+<p><img src="figure-16-1.svg" alt="Figure 16.1. Each finding goes back to its cause." /></p>
+<p>Figure 16.1. Each finding goes back to its cause.</p>
+<h2 id="builder-fixes-code-planner-fixes-spec-gaps">Builder fixes code, Planner fixes spec gaps</h2>
+<p>The first two routes are short, and Chapter 14 describes them. In the book’s design, a problem that the code reviewer finds in the code goes back to the Builder, because the code is the cause. A gap that the Verifier finds between the product and the spec goes back to the Planner, because the spec is often the cause. The demo shop from Chapter 8 does not run the first route yet: there, only the Verifier’s verdict sends work back by itself.</p>
+<p>The route to the spec does not end with the Planner. The Planner writes a new spec delta, and the change goes back to Gate 1, where a person approves it again, as Chapter 8 explains. No agent changes the code to fit a behavior that no person approved.</p>
+<p>The demo shop’s design notes list all four routes in one table. They say that the second route is the one that teams skip:</p>
+<blockquote>
+<p>When a reviewer says “the spec doesn’t say which of these two rules wins,” that is not a nuisance. It is the most valuable thing the run produced, and it belongs in the spec before the next person guesses.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
+</blockquote>
+<p>Any check can find a gap in the spec, even a code reviewer. The pens question in Chapter 14 was one: it sat in a saved review with no route to the spec, and it came back weeks later as a bug. A finding that goes to the right place only needs fixing once.</p>
+<h2 id="defects-outside-the-change-become-new-issues">Defects outside the change become new issues</h2>
+<p>The third route is for problems that a check finds outside the change that it checks. The quality station checks the whole running product, not only the change. So it often finds defects that the change did not cause.</p>
+<p>Such a defect does not belong in the current change, which has its own approved spec. So the line files it as a new issue, and the new issue enters through triage, like a request from a person. Chapter 9 showed one: while the line worked on a price filter, it found that the search box had no label, and filed an issue. In the demo shop, this route is busy. When I counted, the line itself had filed 42 of the 51 issues in the repo. It found 32 of them while working on another issue, and 10 on scheduled runs of discovery.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a></p>
+<p>The product heals itself one issue at a time, and every fix still passes Gate 1 and Gate 2.</p>
+<h2 id="repeated-findings-mean-the-line-must-change">Repeated findings mean the line must change</h2>
+<p>The fourth route is the widest. When the same kind of finding comes back again and again, the cause is not in one change. The cause is in the line: in an agent’s instructions, or in a check that is missing.</p>
+<p>In the demo shop, two spec deltas in a row had the same problem. The second was the cross-site scripting fix from Chapter 15. The spec reviewers found places that the Planner’s delta had missed, and each time a person had to pass the finding on to the Planner. The agent that helped me at first read the problem as a Planner that kept missing places on the page. A closer look found two other causes.<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a></p>
+<ul>
+<li><strong>A guarantee did not follow its data.</strong> One change put the search text in a new place on the page. An earlier requirement said that the search text must never run as code. No rule asked the Planner to carry that requirement to the new place.</li>
+<li><strong>An old exclusion had expired.</strong> An earlier spec delta had listed some places on the page and left them out of a fix, with a reason that a person accepted at Gate 1. That reason was true then. A later change sent the item’s label code, such as <code>book-1</code>, through one of those places, so the reason no longer held. No rule asked whether an old exclusion still held.</li>
+</ul>
+<p>The fix went into the Planner’s instructions. A person chose the fix, and the agent wrote it. Two of the Planner’s rules got a new sentence each. One now says that when you put existing data in a new place, every guarantee it carries goes with it. The other says that before you leave a place out because an earlier change left it out, read why.<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a> A check on the code was also considered and rejected. The risky text passed through two functions before it became part of the page, so a check could not see it.</p>
+<p>The design notes also give the limit: neither rule finds a place that nobody has mentioned. A fix to the line comes from the evidence that the findings left, and a person decides it.</p>
+<h2 id="each-defect-in-production-needs-two-fixes">Each defect in production needs two fixes</h2>
+<p>A defect that reaches production got past every check on the line. So it needs two fixes: one for the bug, and one for the check that should have caught it. One escape to production is enough to start the second job.</p>
+<p>The demo shop has no production, so it holds no public record of a defect that reached production through the line. The rule has run in one team. After a defect in a repo of business facts was fixed, I asked whether the same defect could come back. The answer was a new check that blocks that kind of defect.</p>
+<p>The check that missed a defect may also be broken. The cleaner skill from Chapter 12 comes from my build tool. When the cleaner ran on that tool’s own repo, it found a check that passed when it should have failed. The check had looked fine, because it was green.</p>
+<h2 id="the-stop-rules-need-tests-too">The stop rules need tests too</h2>
+<p>A line that sends work back to itself could also run forever. Chapter 9 described the three stop rules that prevent this loop:</p>
+<ul>
+<li>Work is retried at most twice.</li>
+<li>An issue filed by the line’s own work waits for a person.</li>
+<li>A result that the line cannot read parks that issue for a person, so that no agent has to guess.</li>
+</ul>
+<p>A stop rule that has never been tested may not work. In one team, a guard was meant to stop a job that kept failing. The guard counted one kind of failure, but the job reported a different one. One job failed six times, and the guard never stopped it.</p>
+<p>The demo shop learned the same lesson later. The script that decides whether to retry or to stop was the only script in its folder with no tests. So eleven tests were added, because the stop rules are what make it safe to leave the line alone.<a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a></p>
+<h2 id="people-decide-what-better-means">People decide what better means</h2>
+<p>The four routes fix what is broken. The same loop could also make a working product better at what it is for. This part is designed but has not run yet.</p>
+<p>In the design, the build system makes several versions of a page and scores them against a goal from the Business Layer (the shared truth from Chapter 10). Two measures matter most. <em>Discoverability</em> is how many people find the product. <em>Conversion</em> is the share of those visitors who sign up and become customers. Live data from the product, such as where visitors stop, comes back as evidence for the next round. Chapter 11 described the hard limits: a version that breaks a legal, regulatory, or ethical duty is removed before any score counts.</p>
+<p>Two rules keep this loop safe. First, the goal cannot approve itself. Only the people who decide at Gate 1 may change the goal or its limits. Second, live results cannot change the goal silently. They are evidence for a person’s next decision, not a new rule.</p>
+<p>The goal also depends on why the product exists. Some products already earn money, and customers depend on them. For these products, the loop works to make them better, and each change must protect the customers who rely on them. Other products are bets that have not yet shown their value. For a bet, the loop’s job is to learn: each round brings evidence that helps a person decide where to invest. So each round on a bet ends in one of three decisions by a person: invest more, change direction, or stop. A bet becomes a product that earns only when the evidence shows that it has earned it.</p>
+<p>The book gives no formula that combines the measures. A team could multiply them, add them, or rank them, and each choice leads to a different product. That choice is a product decision, so a person makes it.</p>
+<h2 id="for-leaders">For leaders</h2>
+<p>Every kind of finding needs a place to go. Ask your teams where each one goes, and who fixes its cause.</p>
+<p>When the same finding keeps coming back, fix the line, not only the change: the agent’s instructions, or the check that is missing. A person decides each fix to the line. After each defect in production, ask which check should have caught it, and fix that check too.</p>
+<p>Test the stop rules on purpose. A stop rule that has never fired may not work when you need it.</p>
+<p>Before any agent tries to improve a product, write down what “better” means for that product, and keep the goal with the people at Gate 1. Then say whether the product already earns money or is still a bet. For each bet, decide in advance what evidence would make you invest more, change direction, or stop.</p>
+<p>Chapter 17 asks why no person needs to approve the work between the two gates.</p>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn1"><p>Paul Batalden, as told in <a href="https://www.ihi.org/insights/magic-every-system-perfectly-designed">“Like Magic? (‘Every system is perfectly designed…’)”</a>, Institute for Healthcare Improvement, 2015.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>The table “What each finding heals” is at <a href="https://github.com/raunakkathuria/adlc/blob/2fba9c063f97813d754cf4f2103cd35a57da5b5a/CONCEPT.md#L64-L76">lines 64 to 76 of the demo shop’s <code>CONCEPT.md</code></a>.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p><a href="https://github.com/raunakkathuria/adlc/issues?q=is%3Aissue">The demo shop’s issues</a>. Each issue that the line filed says “Found by the line” in its text.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p><a href="https://github.com/raunakkathuria/adlc/blob/2fba9c063f97813d754cf4f2103cd35a57da5b5a/docs/design.md#L149">Line 149 of the demo shop’s <code>docs/design.md</code></a>.<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn5"><p>The two rules are <a href="https://github.com/raunakkathuria/adlc/blob/2fba9c063f97813d754cf4f2103cd35a57da5b5a/prompts/spec.md#L56-L57">rules 5 and 6 in the Planner’s instructions</a>.<a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn6"><p><a href="https://github.com/raunakkathuria/adlc/blob/2fba9c063f97813d754cf4f2103cd35a57da5b5a/docs/design.md#L159">Line 159 of the demo shop’s <code>docs/design.md</code></a>.<a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+<nav class="pages"><a href="../chapter-15/">← Previous</a> · <a href="../">Contents</a> · <a href="../chapter-17/">Next →</a></nav>
+</main>
+<footer>© 2026 Raunak Kathuria. Free to read and share with credit, under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>. <a href="../llms.txt">llms.txt</a></footer>
+</body>
+</html>
