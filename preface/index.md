@@ -10,11 +10,11 @@ Part 2 turns product development into an assembly line of agents and checks. The
 
 The Introduction tells the story behind the book. After Chapter 20, the page "Start small in the first 30 days" puts the book's advice in an order that one team can follow.
 
-# About this early release
+# About this edition
 
-This early release holds the whole book: the Introduction, the three parts, and all 20 chapters. The acknowledgments, three short pages, and a glossary follow the chapters. The pages are a plan for the first 30 days, ten questions for your team, and a page on related work. Each part opens with a page that says what each of its chapters covers.
+This edition holds the whole book: the Introduction, the three parts, and all 20 chapters. The acknowledgments, three short pages, and a glossary follow the chapters. The pages are a plan for the first 30 days, ten questions for your team, and a page on related work. Each part opens with a page that says what each of its chapters covers.
 
-The chapters are drafts. If a sentence is unclear, or a story does not convince you, I want to know.
+If a sentence is unclear, or a story does not convince you, I want to know. You can write to me from the book's page on Leanpub.
 
 **How this book was written.** The ideas, the stories, and the decisions in this book are mine, and they come from my own work. AI agents wrote the first drafts of the chapters from my notes and sources, under rules that I wrote. Other agents checked each draft against its sources, and automated checks tested the language. I read and revised every chapter. I decided what the book says, I approved each release, and every error is mine.
 
