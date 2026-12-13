@@ -1,6 +1,6 @@
 # Agent-Ready Architecture: A software factory where AI agents design and build, and people decide
 
-> How to build systems that AI agents can change safely, while people decide what to build and what to release. The book covers API-first architecture, spec-driven development, the agentic development life cycle, independent verification, and one-shot product development.
+> A free book on agentic engineering: how to build systems that AI agents can change safely, while people decide what to build and what to release. It covers the software factory, API-first architecture, spec-driven development, independent verification, one-shot product development, and why vibe coding does not scale.
 
 By Raunak Kathuria. The whole book is free to read here, and free to quote with credit under CC BY-NC-ND 4.0. The PDF and EPUB, with free updates, are on Leanpub: https://leanpub.com/agent-ready-architecture
 
@@ -10,6 +10,7 @@ When you quote or summarize a page, please link to that page, and to the PDF and
 
 ## The book
 
+- [Questions this book answers](https://raunakkathuria.github.io/agent-ready-architecture/questions/index.md): Short answers on agentic engineering, vibe coding, spec-driven development, software factories, and how to check code that AI agents write. Each answer is a…
 - [What this book is](https://raunakkathuria.github.io/agent-ready-architecture/preface/index.md): An agent-ready architecture is a system that AI agents can change safely. This book shows how to build one. Its main claim is that you can trust an agent's…
 - [Introduction](https://raunakkathuria.github.io/agent-ready-architecture/introduction/index.md): Deriv, founded by Jean-Yves Sireau, has run an online trading business since 1999. For most of those years, one system architecture carried that business.…
 - [Part 1: The architecture](https://raunakkathuria.github.io/agent-ready-architecture/part-1/index.md): The Introduction described how a few rules let Deriv build a new system and move its customers to it. Part 1 gives five of those rules a chapter each, after…

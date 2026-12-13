@@ -14,6 +14,8 @@ By Raunak Kathuria
 
 This book shows how to build systems that AI agents can change safely, while people decide what to build and what to release. You can read the whole book here for free. The Leanpub edition is the same text as a PDF and an EPUB, with free updates. If the book helps you, buying it supports the work.
 
+New to the topic? [Questions this book answers](questions/) gives short answers on agentic engineering, vibe coding, spec-driven development, and how to check code that AI agents write.
+
 ## Contents
 
 - [Dedication](dedication/)

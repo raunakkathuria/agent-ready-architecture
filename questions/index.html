@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Questions this book answers · Agent-Ready Architecture</title>
+<meta name="description" content="Short answers on agentic engineering, vibe coding, spec-driven development, software factories, and how to check code that AI agents write. Each answer is a…">
+<meta name="author" content="Raunak Kathuria">
+<link rel="canonical" href="https://raunakkathuria.github.io/agent-ready-architecture/questions/">
+<link rel="alternate" type="text/markdown" href="https://raunakkathuria.github.io/agent-ready-architecture/questions/index.md">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Questions this book answers · Agent-Ready Architecture">
+<meta property="og:description" content="Short answers on agentic engineering, vibe coding, spec-driven development, software factories, and how to check code that AI agents write. Each answer is a…">
+<meta property="og:url" content="https://raunakkathuria.github.io/agent-ready-architecture/questions/">
+<meta property="og:image" content="https://raunakkathuria.github.io/agent-ready-architecture/cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../site.css">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "name": "Questions this book answers", "url": "https://raunakkathuria.github.io/agent-ready-architecture/questions/", "isPartOf": {"@type": "Book", "name": "Agent-Ready Architecture", "url": "https://raunakkathuria.github.io/agent-ready-architecture/"}, "mainEntity": [{"@type": "Question", "name": "What is agent-ready architecture?", "acceptedAnswer": {"@type": "Answer", "text": "A system that AI agents can change safely. A person decides what to build, each change stays small, and a check that the agent did not write decides whether the work is done. Whether you can trust what an agent builds depends more on the architecture than on the agent."}}, {"@type": "Question", "name": "Why does architecture matter more when AI agents write the code?", "acceptedAnswer": {"@type": "Answer", "text": "AI agents make code fast and cheap to write. Three jobs are still hard: deciding what to build, splitting the system into parts that can change one at a time, and checking the result. Skip these jobs, and an agent builds the wrong thing fast. Agents are non-deterministic, and a stronger model does not change that. So build your system to check their work."}}, {"@type": "Question", "name": "What is vibe coding, and why does it not scale?", "acceptedAnswer": {"@type": "Answer", "text": "You ask an agent for code, it writes the code in seconds, and you keep what seems to work. This way of working is often called vibe coding: building with AI, with no spec, no plan, and no checks. Without architecture, fast agents break things faster. Do not build a production system that way."}}, {"@type": "Question", "name": "What is agentic engineering?", "acceptedAnswer": {"@type": "Answer", "text": "Many people call the way of working in this book agentic engineering: AI agents build the software, with a spec, a plan, and checks for every change. The book's own name for it is the agentic development life cycle (ADLC), which the next answer explains."}}, {"@type": "Question", "name": "What is the agentic development life cycle (ADLC)?", "acceptedAnswer": {"@type": "Answer", "text": "Every change to a product should go through the same steps, from the first request to production. Those steps are the ADLC (the agentic development life cycle that Chapter 8 compared to an assembly line). Agents do the work along the line. A person approves what to build at Gate 1, and approves the release at Gate 2."}}, {"@type": "Question", "name": "What is a software factory?", "acceptedAnswer": {"@type": "Answer", "text": "A name that some teams use for a line of agents that builds software. On this book's line, agents design and build, and people decide what to build and whether to release it. Every change goes through the same steps, in the same order. AI agents do the work at most steps, and after each step a check tests the result. A change that fails the check goes back, and a change that passes moves on."}}, {"@type": "Question", "name": "What is spec-driven development?", "acceptedAnswer": {"@type": "Answer", "text": "Writing the spec before the code, and letting agents build from it, is called spec-driven development. The ADLC starts and ends with the spec. Each product has one living spec. A living spec is a description of what the product must do, kept in Git next to the code."}}, {"@type": "Question", "name": "How do you check code that an AI agent wrote?", "acceptedAnswer": {"@type": "Answer", "text": "A developer trusts their own code, and that is why teams have testers. AI agents need the same kind of outside check. All the tests can pass, and every requirement can have a test, while the product still does the wrong thing. For this reason, a separate agent, the Verifier, checks each feature against the spec. It reads the spec first, before the code. Then it uses the running product the way a customer does."}}, {"@type": "Question", "name": "Do people stay in the loop when AI agents build the code?", "acceptedAnswer": {"@type": "Answer", "text": "A person approves what to build at Gate 1, and approves the release at Gate 2. The line uses its machines for the checks that repeat, and keeps people for the decisions. To keep people at the gates, and only there, everything between the gates runs with no person. A product can also release without a person at Gate 2, but only one path at a time, and only after evidence."}}, {"@type": "Question", "name": "What is API-first, and why does it matter for AI agents?", "acceptedAnswer": {"@type": "Answer", "text": "API-first means that the API contract is approved before anyone builds. The API contract is the written description of the calls that an API offers: what each call takes, what it returns, and which errors it can give. The contract matters more when agents build. The agents that build the API, the web app, and the mobile app often work in separate repos. They share no session, so the contract is the one thing that they all read."}}, {"@type": "Question", "name": "What is a self-healing loop?", "acceptedAnswer": {"@type": "Answer", "text": "A problem that is only fixed where it shows up can come back. The cause is often somewhere else, such as in the spec, or in the instructions that an agent follows. So the line sends each finding back to the place that can fix its cause."}}, {"@type": "Question", "name": "Can AI agents build a whole product in one shot?", "acceptedAnswer": {"@type": "Answer", "text": "A one-shot build makes the whole first version from one problem statement: what the product must do, what a good result looks like, and what the agents may read. The name says what comes out: one complete product from one set of specs. It does not mean one try. A person writes none of the design or the code, but approves the plan and each build step."}}, {"@type": "Question", "name": "How ready is my codebase for AI agents?", "acceptedAnswer": {"@type": "Answer", "text": "These ten questions show how ready one product is for AI agents to change it. Answer them for one product and one team. Say yes only when you can show the proof, such as the check, the file, or the name."}}]}</script>
+<script data-goatcounter="https://agent-ready-architecture.goatcounter.com/count" async src="../count.js"></script>
+</head>
+<body>
+<header><a href="../">Agent-Ready Architecture</a><a class="buy" data-goatcounter-click="buy-button/questions" href="https://leanpub.com/agent-ready-architecture">Get the PDF and EPUB</a></header>
+<main>
+<h1 id="questions-this-book-answers">Questions this book answers</h1>
+<p>Short answers on agentic engineering, vibe coding, spec-driven development, software factories, and how to check code that AI agents write. Each answer is a passage from the book, with a link to the chapter that explains it. The one exception is the answer about agentic engineering, because the book does not use that name.</p>
+<h2 id="what-is-agent-ready-architecture">What is agent-ready architecture?</h2>
+<p>A system that AI agents can change safely. A person decides what to build, each change stays small, and a check that the agent did not write decides whether the work is done.</p>
+<p>Whether you can trust what an agent builds depends more on the architecture than on the agent.</p>
+<p>Read more: <a href="../preface/">What this book is</a> and <a href="../chapter-1/">Chapter 1</a>.</p>
+<h2 id="why-does-architecture-matter-more-when-ai-agents-write-the-code">Why does architecture matter more when AI agents write the code?</h2>
+<p>AI agents make code fast and cheap to write. Three jobs are still hard: deciding what to build, splitting the system into parts that can change one at a time, and checking the result. Skip these jobs, and an agent builds the wrong thing fast.</p>
+<p>Agents are non-deterministic, and a stronger model does not change that. So build your system to check their work.</p>
+<p>Read more: <a href="../chapter-1/">Chapter 1</a>.</p>
+<h2 id="what-is-vibe-coding-and-why-does-it-not-scale">What is vibe coding, and why does it not scale?</h2>
+<p>You ask an agent for code, it writes the code in seconds, and you keep what seems to work. This way of working is often called <em>vibe coding</em>: building with AI, with no spec, no plan, and no checks.</p>
+<p>Without architecture, fast agents break things faster. Do not build a production system that way.</p>
+<p>Read more: <a href="../chapter-1/">Chapter 1</a> and <a href="../chapter-20/">Chapter 20</a>.</p>
+<h2 id="what-is-agentic-engineering">What is agentic engineering?</h2>
+<p>Many people call the way of working in this book agentic engineering: AI agents build the software, with a spec, a plan, and checks for every change. The book’s own name for it is the agentic development life cycle (ADLC), which the next answer explains.</p>
+<h2 id="what-is-the-agentic-development-life-cycle-adlc">What is the agentic development life cycle (ADLC)?</h2>
+<p>Every change to a product should go through the same steps, from the first request to production. Those steps are the ADLC (the agentic development life cycle that Chapter 8 compared to an assembly line). Agents do the work along the line. A person approves what to build at Gate 1, and approves the release at Gate 2.</p>
+<p>Read more: <a href="../chapter-8/">Chapter 8</a> and <a href="../chapter-9/">Chapter 9</a>.</p>
+<h2 id="what-is-a-software-factory">What is a software factory?</h2>
+<p>A name that some teams use for a line of agents that builds software. On this book’s line, agents design and build, and people decide what to build and whether to release it.</p>
+<p>Every change goes through the same steps, in the same order. AI agents do the work at most steps, and after each step a check tests the result. A change that fails the check goes back, and a change that passes moves on.</p>
+<p>Read more: <a href="../chapter-8/">Chapter 8</a>.</p>
+<h2 id="what-is-spec-driven-development">What is spec-driven development?</h2>
+<p>Writing the spec before the code, and letting agents build from it, is called <em>spec-driven development</em>.</p>
+<p>The ADLC starts and ends with the spec. Each product has one <em>living spec</em>. A living spec is a description of what the product must do, kept in Git next to the code.</p>
+<p>Read more: <a href="../chapter-9/">Chapter 9</a> and <a href="../related-work/">This book builds on others’ work</a>.</p>
+<h2 id="how-do-you-check-code-that-an-ai-agent-wrote">How do you check code that an AI agent wrote?</h2>
+<p>A developer trusts their own code, and that is why teams have testers. AI agents need the same kind of outside check.</p>
+<p>All the tests can pass, and every requirement can have a test, while the product still does the wrong thing. For this reason, a separate agent, the <strong>Verifier</strong>, checks each feature against the spec. It reads the spec first, before the code. Then it uses the running product the way a customer does.</p>
+<p>Read more: <a href="../chapter-14/">Chapter 14</a>.</p>
+<h2 id="do-people-stay-in-the-loop-when-ai-agents-build-the-code">Do people stay in the loop when AI agents build the code?</h2>
+<p>A person approves what to build at Gate 1, and approves the release at Gate 2. The line uses its machines for the checks that repeat, and keeps people for the decisions.</p>
+<p>To keep people at the gates, and only there, everything between the gates runs with no person. A product can also release without a person at Gate 2, but only one path at a time, and only after evidence.</p>
+<p>Read more: <a href="../chapter-17/">Chapter 17</a>.</p>
+<h2 id="what-is-api-first-and-why-does-it-matter-for-ai-agents">What is API-first, and why does it matter for AI agents?</h2>
+<p>API-first means that the API contract is approved before anyone builds. The API contract is the written description of the calls that an API offers: what each call takes, what it returns, and which errors it can give.</p>
+<p>The contract matters more when agents build. The agents that build the API, the web app, and the mobile app often work in separate repos. They share no session, so the contract is the one thing that they all read.</p>
+<p>Read more: <a href="../chapter-4/">Chapter 4</a>.</p>
+<h2 id="what-is-a-self-healing-loop">What is a self-healing loop?</h2>
+<p>A problem that is only fixed where it shows up can come back. The cause is often somewhere else, such as in the spec, or in the instructions that an agent follows.</p>
+<p>So the line sends each finding back to the place that can fix its cause.</p>
+<p>Read more: <a href="../chapter-16/">Chapter 16</a>.</p>
+<h2 id="can-ai-agents-build-a-whole-product-in-one-shot">Can AI agents build a whole product in one shot?</h2>
+<p>A <em>one-shot build</em> makes the whole first version from one <em>problem statement</em>: what the product must do, what a good result looks like, and what the agents may read. The name says what comes out: one complete product from one set of specs. It does not mean one try.</p>
+<p>A person writes none of the design or the code, but approves the plan and each build step.</p>
+<p>Read more: <a href="../chapter-19/">Chapter 19</a>.</p>
+<h2 id="how-ready-is-my-codebase-for-ai-agents">How ready is my codebase for AI agents?</h2>
+<p>These ten questions show how ready one product is for AI agents to change it. Answer them for one product and one team. Say yes only when you can show the proof, such as the check, the file, or the name.</p>
+<p>Read more: <a href="../ten-questions/">Ten questions show where you stand</a> and <a href="../first-30-days/">Start small in the first 30 days</a>.</p>
+<nav class="pages"><a href="../">Contents</a></nav>
+</main>
+<footer>© 2026 Raunak Kathuria. Free to read and share with credit, under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>. <a href="../llms.txt">llms.txt</a> Visits are counted with <a href="https://www.goatcounter.com/">GoatCounter</a>, which sets no cookies.</footer>
+</body>
+</html>
