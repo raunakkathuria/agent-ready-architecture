@@ -221,7 +221,7 @@ Name one person who owns the problem statement and the principles. In a one-shot
 
 Plan the cost before the first run. The first council round of the cashier was estimated, before it ran, at 4 to 5 million tokens and several hours. Nobody measured the real cost of the whole run, so measure yours from the first round.
 
-Plan for the time of the person who decides, too. In the cashier run, agents often waited at night for an answer. Give the agent that answers while that person is away a written list of the choices that it may not make, and keep those choices with the person.
+Plan for the time of the person who decides, too. Give the agent that answers while that person is away a written list of the choices that it may not make, and keep those choices with the person.
 
 When a team says that a design is proven, ask three questions:
 
