@@ -30,21 +30,23 @@ Teams use three kinds of file to give agents their standards:
 - `AGENTS.md` (the instruction file from Chapter 11) is the one file in each repo that every agent reads first. It holds that repo's own rules, and it points to the shared ones.
 - A *skill* is a folder of instructions that teaches an agent one practice: what to do, the rules, and what good work looks like. A review skill, for example, says how to review a change and what to look for.
 
-A skill is about how to do a job well, such as a review. It does not say how to build a feature. How to build stays the choice of the build system, as Chapter 10 explains: the spec says what to build, never how.
+A shared skill teaches one practice, such as how to review a change. It does not tell a team how to build a feature. Each team's build system decides that, as Chapter 10 explains.
 
 The demo shop from Chapter 8 (the small public shop that runs the line) keeps its standards in one `AGENTS.md`. Each coding tool has its own file name for instructions, such as `CLAUDE.md` for Claude Code and `GEMINI.md` for Gemini CLI. In the demo shop, each of those files is only a short pointer to `AGENTS.md`. The repo explains why: "so every agent reads the same thing and there is nothing to keep in sync."[^2]
 
 A skill works the same way across tools. I wrote a skill for clear writing, with its rules and a script that checks a text against them. The skill is kept once, in one folder. Claude Code, Codex, and Cursor each read it from there, some of them through a link to that folder. Every chapter of this book is checked with that skill. When a rule in the skill changes, every tool uses the new rule in its next session.
 
-I often say that skills are the new programming language. Code still runs the product. But the team's practices, such as how to review a change or how to handle money, now live in skills, and agents apply them.
+I often say that skills are the new programming language. A team writes its practices in them, such as how to review a change or how to handle money, and agents apply them.
 
 ## Keep standards in one shared repo
 
 Once a team writes its standards down, it must decide where to keep them. Copying them into each repo works at first, but the copies drift over time.
 
-A pilot once copied the same rules into three places, and each of the three copies drifted. The design notes say that the case for one source was "made by the pilot rather than by argument".
+One pilot copied the same rules into three places. Each of the three copies drifted, so they no longer said the same thing.
 
-So each repo refers to one shared skills repo and never keeps a copy that a person edits. Each shared rule has one home. An agent can help to keep it that way. The demo shop uses a *cleaner* skill from my build tool. The cleaner sweeps a whole repo for problems that no single change brought in, such as a rule stated twice. Its instruction is to give each thing one home. A duplicate becomes a pointer to that home, never a second copy.
+So each repo refers to one shared skills repo and never keeps a copy that a person edits. Each shared rule has one home.
+
+Rules can also be repeated inside one repo. The demo shop uses a *cleaner* skill from my build tool to find them. The cleaner sweeps a whole repo for problems that no single change brought in. Its instruction for a rule stated twice is to keep one and turn the other into a pointer to it.
 
 There is one exception. Some agents run in a sandbox (a closed space with no network), so they cannot read the shared repo. A machine can make a copy from the source for such an agent. The copy comes with a hash (a short code that changes if even one character of the file changes). With the hash, the machine can check that the copy still matches its source. The rule is that a copy made and checked by a machine is allowed, and a copy kept by hand is not.
 
@@ -66,15 +68,13 @@ Pins do not move by themselves, so a bot can open a pull request when a new vers
 
 A new version must also work for the repo that uses it. So before a repo moves its pin, it should run tests that show the new version still works there.
 
-The demo shop shows why shared files must be tested from the side of the repo that uses them. Other teams can adopt the demo shop's line by copying a few short files that call the shared steps. The demo shop itself called the steps in another way, so those short files had never run anywhere. I tested adoption in a new repo by following the README. Every step waited for a lock that its own caller held, so the line failed on its first issue. The fix added a test that reads the short files and fails if one of them repeats the mistake.[^3]
-
-Those short files still call the shared steps by the tag `v1`, to keep the demo simple. A real repo should pin a full commit ID, as the rule above says.
+Test shared files in a repo that uses them, not only in the repo where they are written. Other teams can adopt the demo shop's line by copying a few short files. The demo shop does not use those files itself, so they had never run anywhere. When I followed the README in a new repo, the line failed on its first issue. The mistake is fixed, and a test now fails if one of the short files repeats it.[^3]
 
 ## Only required standards block a change
 
-Not every file that an agent reads must block a change. The non-negotiables from Chapter 11 must, so each one has a check that fails CI. Most of a skill only guides the agent, and its findings add comments, as Chapter 11 explained for model findings. The rule for the required part is short: a standard counts only when a CI check enforces it and fails on each break.
+Not every file that an agent reads must block a change. The non-negotiables from Chapter 11 must, so each one has a check that fails CI. Most of a skill only guides the agent, and its findings add comments, as Chapter 11 explained for model findings. So call a standard required only when a CI check fails each change that breaks it.
 
-A required check must also reach many repos at once. The readability check from Chapter 11 shows how. It started as two skills in one product repo. One skill held the team's standard for documents. The other found filler (the empty words that make a text long without saying more). Within two days, the skills moved to the shared skills repo with their check scripts. Then an *org ruleset* (a GitHub setting that makes a check required in many repos at once) could require the check on every pull request.
+A required check must also reach many repos at once. The readability check from Chapter 11 shows how. First, one team moved the check from its product repo to the shared skills repo, with its scripts. Then an *org ruleset* (a GitHub setting that makes a check required in many repos at once) could require the check on every pull request.
 
 A new check of this kind blocks changes in one pilot repo from its first run. The other repos join later, in report-only mode, after their teams are told, and block after that. That is the order from Chapter 5 for a new check: block in one pilot repo, report in the others, then block everywhere.
 
@@ -82,11 +82,18 @@ A new check of this kind blocks changes in one pilot repo from its first run. Th
 
 A check makes agents follow a standard closely. That is the goal, but it also means that a bad rule spreads as fast as a good one. So each rule needs a person who owns it.
 
-One engineer found a money rule that had come into the steering documents from generic advice. It said to store money as whole numbers of the smallest unit, like the demo shop's cents from Chapter 11. That rule fits a shop, but the engineer found that it did not fit every product that the agents worked on. The engineer warned that generic advice like this, once it is in a skill, can be worse than having no skill at all.
+A rule can be right for one product and wrong for another. One team's steering documents said to store money as whole numbers of the smallest unit, like the demo shop's cents from Chapter 11. The rule came from generic advice. It fits a shop, but one engineer found that it did not fit every product that the agents worked on. The engineer warned that generic advice like this, once it is in a skill, can be worse than having no skill at all.
 
-So a named owner reviews each steering rule and each outside skill before the team adopts it. The owner also chooses which rule fits which kind of product. A skill that one person wrote for their own work becomes a standard for the whole company when it is added to the shared skills repo. Then each repo moves to it after its own tests pass.
+So the named owner of each rule does four things:
 
-There is no fixed number of rules. But each rule must be worth the cost that it adds to every build, as Chapter 11 explains for the non-negotiables. When a result is wrong, the owner fixes the rule that caused it. The cleaner skill finds the rules that are stated twice, or that no check enforces, so that the owner can remove them.
+- **Review:** the owner reviews each steering rule and each outside skill before the team adopts it.
+- **Choose:** the owner decides which rule fits which kind of product.
+- **Fix:** when a result is wrong, the owner fixes the rule that caused it.
+- **Remove:** the owner can remove rules that are stated twice, or that no check enforces. The cleaner skill finds them.
+
+A skill that one person wrote for their own work becomes a standard for the whole company when it is added to the shared skills repo. Then each repo moves to it after its own tests pass.
+
+There is no fixed number of rules. But each rule must be worth the cost that it adds to every build, as Chapter 11 explains for the non-negotiables.
 
 ## For leaders
 
@@ -103,4 +110,4 @@ Chapter 13 asks which agents work on the line, and what each one may and may not
 
 [^2]: [Line 3 of the demo shop's `AGENTS.md`](https://github.com/raunakkathuria/adlc/blob/2fba9c063f97813d754cf4f2103cd35a57da5b5a/AGENTS.md#L3), and [`CLAUDE.md`](https://github.com/raunakkathuria/adlc/blob/2fba9c063f97813d754cf4f2103cd35a57da5b5a/CLAUDE.md), one of the short pointers.
 
-[^3]: [The commit that fixed the short files for adopting teams](https://github.com/raunakkathuria/adlc/commit/6396a025145993e808e4cb16b3d624a4732894e3). Its message explains why the files had never run.
+[^3]: [The commit that fixed the short files for adopting teams](https://github.com/raunakkathuria/adlc/commit/6396a025145993e808e4cb16b3d624a4732894e3). Its message explains why the files had never run. The short files call the shared steps by the tag `v1`, to keep the demo simple. A real repo should pin a full commit ID.

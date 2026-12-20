@@ -49,7 +49,7 @@ AI models and tools are for sale to every company, so they cannot set one compan
 
 I joined Deriv in 2013 as a senior engineer. Like any system that grows for years, the old system had become slow to change. Two problems showed me why.
 
-The first problem was the business rules. Many of them were written straight into the code, in many places. We pulled them out into one module, so that each rule would live in one place. We got about 60 percent of the way. The rules had become so tangled in the code that each step took a long time, and the rest stayed where it was.
+The first problem was the business rules. Many of them were written straight into the code, in many places. We pulled them out into one module, so that each rule would live in one place. We moved many of them, but the rules had become so tangled in the code that each step took a long time.
 
 The second problem was the data. One customer's details were stored in several tables. Every change had to update each copy, so reading and updating those details slowed down every change.
 

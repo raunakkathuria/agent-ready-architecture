@@ -17,7 +17,7 @@ The contract matters more when agents build. The agents that build the API, the 
 Here is the whole process in five steps:
 
 - **Write the contract.** Before anyone writes code, an agent or an engineer writes the API contract. It names each call, its inputs, its answers, and its errors. For an HTTP API, the standard format is *OpenAPI* (a file format that both people and programs can read).
-- **A person approves the contract.** The contract is part of the spec delta (the proposed change to the spec from Chapter 3). A person approves the spec delta at *Gate 1* (Chapter 8). Gate 1 is the point where a person approves what to build. The book's design and the demo shop both work this way. Every open question about the contract is answered at Gate 1, before any code exists.
+- **A person approves the contract.** A person reads the contract and answers every open question in it, before any code exists. The contract is part of the spec delta (the proposed change to the spec from Chapter 3). The person approves both together at *Gate 1* (Chapter 8), the point where a person approves what to build. The book's design and the demo shop both work this way.
 - **Build the API and the apps from the contract.** The agents that build the API and the apps that call it all start from the same contract, at the same time. No agent waits for another agent's code.
 - **Test each part against the contract.** Tests call the API over HTTP, the way every consumer calls it. If the API does not do what the contract says, the build fails.
 - **Change the contract only through the spec.** If a build shows that the contract must change, no agent changes it on its own in the code. The change goes back to the spec as a new spec delta, and a person approves it again at Gate 1.
@@ -32,7 +32,7 @@ Figure 4.1. Approve the API contract first, then build.
 
 The first two steps happen before any code exists, and the demo shop shows both.[^2] It keeps its API contract inside the spec, as numbered requirements with examples.
 
-A request asked for a price filter, so that customers could see everything up to £10, alongside the search that the shop already had. An agent wrote a spec delta with a new call: `GET /api/items?max_price={cents}`. Two review agents read the draft and listed the questions it left open. What should the API do with an empty value? With `'+10'`, `'1e3'`, or `' 10'`? With the same value given twice?
+A request asked for a price filter, so that customers could see everything up to a chosen price, alongside the search that the shop already had. An agent wrote a spec delta with a new call: `GET /api/items?max_price={cents}`. Two review agents read the draft and listed the questions it left open. What should the API do with an empty value? With `'+10'`, `'1e3'`, or `' 10'`? With the same value given twice?
 
 A person answered each question before any code was written:
 
@@ -41,7 +41,7 @@ A person answered each question before any code was written:
 - An item priced exactly at the limit is included;
 - A value given twice is refused, because the API must not guess which one the customer meant.
 
-Every refusal gets the same answer: the status `400` with `{"reason":"invalid_max_price"}`. The person sent the draft back three times before approving it at Gate 1. One request was for an example of a borderline value, "so two people implementing this independently cannot disagree".[^3]
+Every refusal gets the same answer: the status `400` with `{"reason":"invalid_max_price"}`. The person also asked for an example of a borderline value, "so two people implementing this independently cannot disagree".[^3] Then the person approved the contract at Gate 1.
 
 Only then did the build start. Another agent wrote the code and one test for each example in the contract. Each test calls the API over HTTP, as the page or any other consumer would. The test for an empty value asks for `/api/items?max_price=` and expects the `400`:
 
@@ -57,7 +57,7 @@ Each of those questions needed an answer from someone. If the contract had left 
 
 The demo shop keeps the API and its page in one repo. A larger system often splits them: the API in one repo, the web app in a second, and the mobile app in a third. When the contract is approved first, the agents in all three repos can start at the same time.
 
-The line of Part 2 is designed to work this way. When a feature needs an API change, the approved contract is part of the feature's design. The web and mobile tasks do not wait for the API's code. They build against the contract and depend only on the task that defines it.
+The line of Part 2 is designed to work this way. When a feature needs an API change, the contract is approved as part of the feature's design. The web and mobile tasks then start from the contract. They do not wait for the API's code.
 
 Three rules make this work:
 
@@ -69,19 +69,21 @@ The reason for the rules is the way agents work. An agent in the mobile repo sha
 
 ## Fix a wrong contract in the spec
 
-A contract that is approved before the build can still turn out to be wrong. One engineer worried that this makes API-first a *waterfall* process: every decision is made up front, and nobody can learn during the build.
+A contract that is approved before the build can still turn out to be wrong. You can change it during the build, but you change it in the spec first, not in the code. The change goes back to the spec as a new spec delta, and a person approves it at Gate 1 before anyone builds it.
 
-In practice, the team could still learn. One build that started from an approved contract found a security need that the contract had missed, so the contract had to change. The team did not change the API's code on its own. It wrote the change into the spec first. From there, the change became new tasks for the web app and the mobile app, so every side changed together.
+In one build, the team found a security need that the approved contract had missed. The team did not change the API's code on its own. It wrote the change into the spec first. From there, the change became new tasks for the web app and the mobile app, so every side changed together.
 
-That case shows the rule for changing an approved contract. The change goes back to the spec as a new spec delta, and a person approves it at Gate 1 before anyone builds it. What the rule forbids is a change that only one side makes, such as the API alone. That change would break every consumer that was built for the old contract.
+Never change only one side, such as the API alone. A change like that would break every consumer that was built for the old contract.
+
+So API-first is not a *waterfall* process, where every decision is made up front and nobody can learn during the build.
 
 ## Apps, partners, and agents call one API
 
 The contract binds more consumers than the web app and the mobile app. A partner's app, an internal tool, and an AI agent all make the same calls, through the same contract. No consumer gets a *back door*: a path to the data or the logic that goes around the API (Chapter 5 shows how to close back doors).
 
-AI agents are a newer kind of consumer, and they get no back door either. In one team, a facts register (Chapter 7) lists business facts, such as which payment methods each country allows. People ask the register questions in a chat. AI agents and tools needed the same facts. So the register publishes them as a plain JSON file that any tool can read, because many tools and APIs use them, not only one coding tool. The file is only a published copy; each fact stays in the system that owns it. The register also serves the facts over an HTTP API and over *MCP* (the Model Context Protocol). MCP is a standard way for AI tools to call a service.
+AI agents are a newer kind of consumer, and they get no back door either. One team keeps a facts register (Chapter 7). It lists business facts, such as which payment methods each country allows, and each fact stays in the system that owns it. People ask the register questions in a chat. AI agents needed the same facts. So the register also serves them over an HTTP API and over *MCP* (the Model Context Protocol). MCP is a standard way for AI tools to call a service.
 
-The register's MCP server is a second interface to the same register, not a back door. It reuses the logic that the register already has for facts, and it keeps no copy of that logic. If each kind of consumer had its own copy, the copies would drift apart, and two consumers could get two answers to one question.
+The register's MCP server is not a back door, because it does not go around the register's logic. It uses the same logic for facts that the register already has, and it keeps no copy of that logic. If each kind of consumer had its own copy, the copies would drift apart. Then two consumers could get two answers to one question.
 
 ## Agents need clear contracts more than people do
 
@@ -101,17 +103,15 @@ So the status code must be right. Sometimes an API returns a `400` for a failure
 
 Besides the status code, an error carries an *error code*: a fixed name for the error, such as `invalid_max_price` in the demo shop. Both codes are part of the contract, because consumers decide what to do from them. Consumers act on the codes, never on the message, because a message can change.
 
-A good error standard covers every API, including the APIs that serve business rules. Every error comes in the same format, with an error code that consumers act on. Errors in production never show internal details, such as file paths or stack traces.
+Use one error format for every API, so that consumers can handle errors in the same way everywhere. In production, never show internal details in an error, such as file paths or stack traces.
 
 ## A stable API lets you rebuild behind it
 
-Every consumer sees only the contract, and never the code behind it. So the code behind the contract can be replaced.
+Every consumer sees only the contract, and never the code behind it. So the code behind the contract can be replaced. In the LEGO terms of Chapter 2, the studs stay the same while the brick behind them is replaced.
 
 When a service first built with low-code tools is rebuilt as code that AI agents write, it keeps its contract, so existing consumers need no changes.
 
-A stable contract matters even more when the inside changes often. A sign-up flow, for example, may change often. Then outside developers should not call it directly. One stable *endpoint* (a single call that stays the same) can wrap the flow. Partners' integrations then do not break on every change to sign-up.
-
-AI tools change fast, and so will the code behind your APIs. A stable contract is what lets you rebuild that code with each new tool, while every consumer keeps working. In the LEGO terms of Chapter 2, the studs stay the same while the brick behind them is replaced.
+A stable contract matters even more when the inside changes often. A sign-up flow, for example, may change often. If partners call such a flow directly, a change to it can break their integrations. So do not let them call it directly. Give them one stable *endpoint* (a single call that stays the same), and let that endpoint run the flow behind it. Then the flow can change, and the partners' integrations keep working.
 
 ## For leaders
 

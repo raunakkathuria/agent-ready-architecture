@@ -2,7 +2,7 @@
 
 **How to automate everything between two decisions by a person**
 
-*Why people stand at two points only. What a person decides at Gate 1, and why that decision cannot be handed to an agent. Why a manual step between the gates is a defect in the line. How a path can earn release without a person at Gate 2, after evidence. How to switch the line off.*
+*Why people stand at two points only. What a person decides at Gate 1, and why that decision cannot be handed to an agent. Why a manual step between the gates is a defect in the line. How a kind of change can earn release without a person at Gate 2. How to switch the line off.*
 
 <p align="center">* * *</p>
 
@@ -10,13 +10,14 @@
 >
 > Charles Babbage
 
-Chapter 9 and Chapters 14 to 16 followed a change through the line. Agents wrote the spec delta, built the code, checked it, and sent problems back to their causes. People stand at two points only: Gate 1 and Gate 2, where Chapter 8 placed them.
+In 1832, Charles Babbage wrote about machines in factories. By "human agents" he meant people, not AI agents. His point was that a machine can guard against careless or dishonest work. The line uses machines in the same way, for the checks that repeat, and keeps people for the decisions.
 
-Babbage saw that a machine can check what tired people miss. The line uses its machines for the checks that repeat, and keeps people for the decisions.
+Chapter 9 and Chapters 14 to 16 followed a change through the line. Agents wrote the spec delta, built the code, checked it, and sent problems back to their causes. People decide at two points only: Gate 1 and Gate 2, where Chapter 8 placed them. The line divides the work like this:
 
-To keep people at the gates, and only there, everything between the gates runs with no person. A manual step there counts as a defect in the line. Once the checks have proven that they work, code that passes every check may merge on its own before Gate 2.
-
-A product can also release without a person at Gate 2, but only one path at a time, and only after evidence. A *path* is one class of changes, such as changes to the help pages. Each path must first run through an audit period with no compliance problems that got past the checks. Changes to a protected path (Chapter 11), such as payments and login, need a higher bar. The whole line also has one switch that turns it off.
+- **A person always approves what to build.** This decision is Gate 1.
+- **Agents do everything between the gates.** If a person has to step in there, the line has a defect, and the team automates that step.
+- **Some kinds of change can later go live without a person at Gate 2.** They need evidence first. Changes to a protected path (Chapter 11), such as payments and login, need a higher bar.
+- **One switch turns the whole line off.**
 
 At Deriv, two rules stay in place: code owners and service owners approve what goes to production, and payments, login, balances, and data migrations carry a higher bar.
 
@@ -28,57 +29,59 @@ Figure 17.1. People decide at the two gates, and no person decides in between.
 
 ## People approve the spec, and checks test the code
 
-The first version of my build tool asked a person for one decision: to read a short spec and say yes. After that, CI merged the code by itself. The tool promised that nobody needed to read the code. That first version ran only on internal repos that carried no risk, never on production code. Six weeks later, I removed the automatic merge, because how code merges is each team's own decision. A person merged every change again, and I later dropped that promise.
+A person must approve the spec, but that approval does not show that the code is safe. I learned this from one of my own projects, a build tool for AI agents. In its first version, in a staging environment, a person approved a short spec, and then the tool merged the code with no review by a person. I later removed the automatic merge.
 
-Months later, I wrote about that promise: "Half of that was right and half was wrong." The right half was to decide the intent before any code exists, because a diff cannot show why a change should exist. The wrong half was to think that the automated checks of that time made a later review by a person unnecessary. An approved purpose cannot show that the code is safe.
+Approving the spec first was right, because code cannot show why a change should exist. Skipping the review was wrong, because the automated checks of that time were not enough to show that the code was safe.
 
-The line in this book keeps the right half: a person approves the intent at Gate 1. For the wrong half, the line adds checks that the early tool did not have. The code reviewer from Chapter 14 should use a model from a different provider from the Builder's. The Verifier checks the whole feature against the spec. Once these checks have proven that they work, code may merge on its own, as Chapter 9 explains. The person's review then moves to the release, at Gate 2.
+In this book's line, a person still approves the spec first, at Gate 1. The line then adds checks that the early tool did not have. The code reviewer from Chapter 14 should use a model from a different provider from the Builder's. The Verifier checks the whole feature against the spec. Once these checks have proven that they work, code may merge on its own, as Chapter 9 explains. A person then approves the release, at Gate 2.
 
 ## Only a person approves what to build
 
-The first decision is what the product should do. At Gate 1, a person approves three things together:
+A check can tell you that the code does what the spec says. It cannot tell you that the spec asks for the right thing. Only a person can decide that, so a person always decides at Gate 1, even when other steps are automated.
+
+At Gate 1, a person approves three things together:
 
 - **The product spec:** the business document that says what the product must do and why, for leaders. Stakeholders review it before Gate 1.
 - **A working preview of the change:** an agent makes it before any code is built. So the person sees the change before its code exists.
-- **The spec delta:** the Planner writes it before Gate 1. It changes the feature spec, which says what one feature must do, for engineers. It also holds any change to an API contract.
+- **The spec delta:** the exact change to the feature spec, which tells engineers what one feature must do. The Planner writes it before Gate 1, and includes any change to an API contract.
 
-After that approval, the build and the checks start on their own. An agent can help a person prepare the documents, but only a person approves. An agent never approves its own intent.
+After that approval, the build and the checks start on their own. An agent can help a person prepare the documents, but only a person approves them.
 
 The line also checks who approved. In the demo shop from Chapter 8, the build starts only after an approval from someone with write access to the repo. An approval from anyone else, including the bot account that runs the line, does not start it.[^2]
-
-Gate 1 is the one decision that the line can never make for itself. The line can check that the code matches the spec. It cannot check that the spec describes what the company wants.
 
 ## Automate every manual step between the gates
 
 After Gate 1, agents build and check, and no person approves the work. If a person has to step in, the line has a defect, and the fix is to automate that step. This rule is about building. An agent that runs in production is a different case. A person approves each of its risky actions, such as a payment or a change of access, as Chapter 18 explains.
 
-Chapter 8 described how my team logged every manual step in a pilot of the line. The rule of the pilot was that each such step is a bug in the line. The pilot logged twelve of them. The count turns a vague feeling (that people still step in) into a list of defects that the team can work through. One more step stayed manual on purpose: the platform team reviews each piece of new infrastructure. Whether that review should count as a third gate is still an open question.
+Log every manual step between the gates, and treat each one as a bug in the line. My team did this in the pilot from Chapter 8, and logged twelve. The log gave the team a list of defects to fix, instead of a vague feeling that people still step in.
 
-The demo shop had one of these defects too. Gate 1 should be one decision. But when the line opened a spec pull request, GitHub asked for two approvals. One approval let the workflow run, and the other approved the spec. I clicked both. The first click was not a decision about the product at all. It came from how the line was set up: a pull request opened by the line's own token starts no workflows until a person allows them. The line needs a separate identity, such as a GitHub App (a bot account with its own permissions).[^3]
+One more step stayed manual on purpose: the platform team reviews each piece of new infrastructure. If your team keeps a review like this, decide what it is. Make it a third gate with a named person, or treat it as a step to automate.
 
-In the book's design for a product with production, code that passes every check may merge on its own, once the checks have proven themselves. The demo shop has no production, so there a person's merge of each pull request stands in for Gate 2.
+A manual step can also come from the setup, not from a real decision. In the demo shop, GitHub asked me for two approvals on a spec pull request that the line opened. One approved the spec, which is the Gate 1 decision. The other only let the workflow run. That second click decided nothing about the product, so it is a defect. GitHub asks for it because the line opens the pull request with its own token. To remove the click, the line needs a separate identity, such as a GitHub App (a bot account with its own permissions).[^3]
+
+The demo shop has no production. So a person merges each pull request there, and that merge takes the place of Gate 2.
 
 ## Some changes can earn release without Gate 2
 
-The second decision is what goes live. At Gate 2, a person approves the release to production. This decision carries the accountability for what customers see.
+The second decision is what goes live. At Gate 2, a person approves the release to production, and is accountable for what customers see. Start this way for every kind of change. My own work is still at this stage: no path has yet earned an automatic release.
 
-A path can also earn the right to release without a person at Gate 2, but not all at once. A path earns an automatic release only after an audit period with no *compliance escapes*. A compliance escape is a compliance problem that got past every check and reached production. The risk and compliance owners decide, for each path, what counts as an escape, how long the audit period lasts, and who counts the escapes. This book gives no numbers for them, because each company and each path differs.
+A *path* is one class of changes, such as changes to the help pages. A path can earn release without a person at Gate 2, but each path must earn it separately. It first goes through an audit period with no *compliance escapes*. A compliance escape is a compliance problem that got past every check and reached production.
+
+The risk and compliance owners set the rules for each path. They decide what counts as an escape, how long the audit period lasts, and who counts the escapes. This book gives no numbers, because each company and each path differs.
 
 Three rules keep this promotion safe:
 
 - **The automation never approves its own promotion.** The owner of the product and the owner of the risk approve it, for one path only.
-- **Changes to protected paths need more evidence, not less.** Changes to payments, login, balances, and data migrations need more automated tests and checks, and a higher bar that someone approves separately.
-- **The promotion is not permanent.** A problem that gets through again returns the path to a person's approval.
-
-In my own work, no path has yet earned an automatic release. One line has released a feature to production, as Chapter 9 described. But the code owner of each repo approved that release at Gate 2. The demo shop has no production at all.
+- **Changes to protected paths need more evidence, not less.** Changes to payments, login, balances, and data migrations need more automated tests and checks, and a higher bar. That bar needs its own separate approval.
+- **The promotion is not permanent.** If a problem later gets past the checks, a person must approve releases on that path again.
 
 ## One switch must stop the whole line
 
-A line that runs with no person must also be easy to stop. The demo shop's switch is a credential (a secret key that lets its agents call a model). With the credential, the line runs on its own, end to end. Without it, each step that calls a model explains itself and stops. The checks with no AI model in them still run.[^4]
+A line that runs with no person must also be easy to stop. In a small line, the switch can be a secret key. The demo shop's agents need this key to call a model. With the key, the line runs on its own, end to end. To stop the line, remove the key: each step that calls a model then stops and says why. The checks with no AI model in them still run.[^4]
 
 So a person has to turn the line on, on purpose. A repo that can open pull requests on its own should not start doing so by accident.
 
-A larger line needs a *kill switch* as well. It blocks every new automatic run and pauses each running one before its next step. It keeps the evidence and the work that has already finished, so that people can see what happened. Once each agent has its own identity (Chapter 18), the switch should also be able to revoke that identity, so that a stopped agent cannot act again.
+A larger line also needs a *kill switch*, which stops work that has already started. It blocks every new automatic run and pauses each running one before its next step. It keeps the evidence and the work that has already finished, so that people can see what happened. Once each agent has its own identity (Chapter 18), the switch should also be able to revoke that identity, so that a stopped agent cannot act again.
 
 ## For leaders
 

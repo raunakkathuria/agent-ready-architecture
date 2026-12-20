@@ -62,9 +62,9 @@ Read more: [Chapter 14](../chapter-14/).
 
 ## Do people stay in the loop when AI agents build the code?
 
-A person approves what to build at Gate 1, and approves the release at Gate 2. The line uses its machines for the checks that repeat, and keeps people for the decisions.
+A person approves what to build at Gate 1, and approves the release at Gate 2. Between the gates, agents build and check, and no person approves anything.
 
-To keep people at the gates, and only there, everything between the gates runs with no person. A product can also release without a person at Gate 2, but only one path at a time, and only after evidence.
+Some kinds of change can later go live without a person at Gate 2. They need evidence first.
 
 Read more: [Chapter 17](../chapter-17/).
 
@@ -86,7 +86,7 @@ Read more: [Chapter 16](../chapter-16/).
 
 ## Can AI agents build a whole product in one shot?
 
-A *one-shot build* makes the whole first version from one *problem statement*: what the product must do, what a good result looks like, and what the agents may read. The name says what comes out: one complete product from one set of specs. It does not mean one try.
+A *one-shot build* makes the whole first version of a product from one *problem statement*. The statement says what the product must do, what a good result looks like, and what the agents may read. A *council* (a group of agents with separate jobs) writes and checks the design. Then agents build the product in steps. "One-shot" does not mean one try, because the council works in rounds.
 
 A person writes none of the design or the code, but approves the plan and each build step.
 
