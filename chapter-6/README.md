@@ -33,9 +33,7 @@ Think of a shop that charges a delivery fee. The rules that decide the fee live 
 
 Nothing checks the copy in the app against the rules in the database. So when someone changes the fee in the database, the app goes on showing the old fee. The app then shows one fee, and the shop charges another.
 
-The app has a real need: it has to show the fee. But no test fails when the copy and the database drift apart.
-
-A copy of a rule, or of the facts that it uses, is a second answer that nobody keeps up to date. To stop the drift, remove the copy. Keep the rule in one home, and let every other system ask that home through an API.
+The app does need to show the fee, but it should not keep its own copy. Keep the rule, and the facts that it uses, in one home. Then let the app and every other system ask that home through an API.
 
 ## A rule split across systems breaks too
 
@@ -49,9 +47,9 @@ Picture the same delivery fee, this time with no copy. An order can pass through
 
 Then no one system holds the whole decision of when to charge the fee. Each system does its own part, and the fee can still come out wrong, because no system owns the decision.
 
-The API contract can hide the problem too. When an endpoint takes a decision, such as a fee, as an input, a developer who reads the contract cannot see where that decision is made.
+An API contract can hide this problem. An endpoint may ask the caller to send the fee. A developer who reads the contract then cannot see which system decided that fee. When you see a decision like this among the inputs, ask which system made it.
 
-So one home must hold the whole decision, not a part of it. The caller sends the inputs, such as the items and the delivery address. The rules engine returns the decision, such as the fee. The caller acts on that answer and does not decide the same question again before or after the call. When a service takes a decision as an input, ask which system made that decision.
+So one home must hold the whole decision, not a part of it. The caller sends the inputs, such as the items and the delivery address. The rules engine returns the decision, such as the fee. The caller acts on that answer and does not decide the same question again before or after the call.
 
 ## Every system asks the same rules engine
 
@@ -59,9 +57,9 @@ The rules engine is that one home. In the LEGO® terms of Chapter 2, it is one b
 
 Payment checks show how a service asks. A payment service asks the rules engine before any money moves. When a customer asks to deposit money, the payment service sends the inputs to the rules engine: the customer's status, the currency, and the amount. The rules engine answers with a pass, or with an error that holds a code and a description. The payment service acts on the answer.
 
-The web app and the mobile app (the user application layer of Chapter 3) must not hold a rule either. A rule in an app's code can change only when a new version of the app ships, so the test in Chapter 3 finds it in the wrong layer.
+The web app and the mobile app (the user application layer of Chapter 3) must not hold a rule either. A rule in an app's code can change only when a new version of the app ships. Chapter 3 gave a test for this: if changing a rule needs a new release of the app, the rule is in the wrong layer.
 
-For an AI agent, the risk is a number from memory. An agent that writes a page must not write a fee or a limit from memory, because that number is one more copy, and nothing keeps it up to date. In the design, the agent asks the rules engine's API, as any service does, and uses the answer.
+For an AI agent, the risk is a number from memory. An agent that writes a page must not write a fee or a limit from memory, because that number is one more copy, and nothing keeps it up to date. Instead, the agent should ask the rules engine's API, as any service does, and use the answer.
 
 ## Not every value belongs in the engine
 
@@ -69,17 +67,19 @@ When every system can ask the rules engine, a team may want to put every value i
 
 - **Business rules and business facts go to the rules engine.** These are the rules and the values that a regulator or a product owner can change, such as a fee, a minimum, or which customers may use a product. The facts register of Chapter 7 points each of these facts to its home in the rules engine, and agents ask the rules engine's API for decisions.
 - **Settings that change while the system runs go to the database.** The system reads them there, and they can change without new code.
-- **Checks that need live data stay in the service (the code that handles the request).** These checks hold locks, make a repeated request safe, and check that a price quote has not expired. They need the current state of an account, which the rules engine does not keep.
+- **Checks that need live data stay in the service (the code that handles the request).** These checks need the current state of an account, which the rules engine does not keep.
 
-The payment checks are split the same way. The rules engine checks only the data in the request: the amounts, the currencies, and the rates. It needs no memory of earlier requests. The payment service should do the rest. It takes a lock, so that two requests cannot spend the same money. It makes a repeated request safe, so that a request sent twice has no extra effect. And it checks the time limit on a price quote.
+The payment checks show the split between the rules engine and the service. The rules engine checks only the data in the request: the amounts, the currencies, and the rates. It needs no memory of earlier requests. The payment service should do the rest. It takes a lock, so that two requests cannot spend the same money. It makes sure that a request sent twice has no extra effect. And it checks that a price quote has not expired.
 
-There is one exception to the one-home rule: a *sanity check*, which refuses a value that cannot be right, such as a negative balance. A sanity check may repeat a rule at each layer, to stop *exploits* (attempts to profit from a gap in the checks). It does not count as a second copy of the rule. It only refuses an impossible value, and the rules engine still makes the decision.
+Any layer may also refuse a value that cannot be right, such as a negative balance. This is called a *sanity check*. It helps to stop *exploits* (attempts to profit from a gap in the checks). A sanity check is not a second copy of a rule, because it only refuses an impossible value. The rules engine still makes the decision.
 
 ## Two rules in one engine can conflict
 
 Even with every rule in one rules engine, two rules inside it can give different answers to one question.
 
-A *decision graph* joins several decision tables into one decision. Two decision graphs can answer the same question, such as where a product is offered. Then one graph is, in effect, a copy of the other inside the rules engine. When one graph changes and the other does not, the answer that a system gets depends on which graph it asks.
+For example, two rules can both say where a product is offered. When someone changes one of them and forgets the other, the answer depends on which rule a system asks. One of the two rules is, in effect, a copy of the other, inside the rules engine.
+
+Such a rule can be a decision table, or a *decision graph*, which joins several decision tables into one decision.
 
 A check in CI (the checks that run on every pull request) can guard against such copies. The check finds any two decision tables or graphs that answer the same question, and it fails the build.
 
@@ -87,19 +87,15 @@ The check has no AI model in it, so it gives the same result on every run, whoev
 
 ## Every rule change needs a pull request
 
-The check in CI runs on a pull request, so it protects the rules only if every change arrives as a pull request.
+A change to a rule can break things for customers, as a change to code can. The check in CI and the tests can catch such a change only if it arrives as a pull request. So the rules engine's editor must not release a rule to production. Every production release must go through Git and its checks.
 
-Two kinds of people change rules. A compliance person, who knows what the law and the company require, edits a rule in the rules engine's editor. A developer edits the rule files in Git directly, by hand or with an AI agent. The design gives both of them the same steps:
+Two kinds of people change rules. A compliance person, who knows what the law and the company require, edits a rule in the editor. A developer edits the rule files in Git directly, by hand or with an AI agent. Both of them should follow the same steps:
 
 1. **A pull request holds the change.** A change made in the editor must be copied into Git first, so that it arrives as files too.
 2. **The existing tests run.** A rule that breaks a known case fails here.
 3. **A developer reviews the change.**
 4. **The change goes to staging.**
 5. **The change goes to production** as a numbered release (a snapshot of the rules that does not change). Customers get the answers of the release in production, not of a Git branch.
-
-The editor must not release a rule to production. Every production release must go through Git and its checks.
-
-A change to a rule can break a customer's journey, as a change to code can. If a rule could be published from the editor, a change could reach customers with no test and no review.
 
 ## For leaders
 
@@ -111,7 +107,7 @@ Give each domain, such as payments, its own Git repository for its rule files, s
 
 Pick one rule change from the last month. Ask to see its pull request, its test run, and the name of the person who approved it. If nobody can show you all three, the change skipped those steps, and the next one can too.
 
-Chapter 7 asks why data and trust form the most important moat in the AI world.
+Chapter 7 asks why data and trust form the most important moat (a lasting advantage that competitors cannot easily copy) in the AI world.
 
 ---
 

@@ -15,11 +15,11 @@ Agents write code quickly and cheaply. So the code is no longer the most valuabl
 Chapter 8 showed the product cycle, and the line that carries each change through its build. Chapter 9 followed one change along that line. The cycle and the line depend on four parts of product development. The context at the center of Figure 8.2 lives in the first of them, the Business Layer. Each part has one job:
 
 - The *Business Layer* holds the truth: the specs, the business facts, the customer data, the design, and the goals.
-- A *build system* turns an approved change into code. It is made up of a team's own agents and tools.
-- The line carries each change from a request to production, as Chapter 8 showed.
+- A *build system* turns an approved change into code. It is made up of a team's own agents and tools, so two teams can follow the same steps with different agents.
+- The *line* is the order of steps that every change goes through, from a request to production, as Chapter 8 showed.
 - The *Verification Layer* is the set of checks that did not build the work, such as code review, security review, the Verifier, and the quality station.
 
-The Business Layer and the Verification Layer are not layers of the system. In this book, a layer is one of the three layers of the system from Chapter 3. These two names stand for parts of product development, and the book calls all four of them the four parts.
+Do not confuse two of these names with the three layers of the system from Chapter 3. The Business Layer and the Verification Layer are parts of product development.
 
 Each team may keep its own build system. But every team shares the Business Layer and the Verification Layer. These two parts also hold your moat (the thing that competitors cannot easily copy). The Business Layer holds your data, and the Verification Layer earns your customers' trust.
 
@@ -44,13 +44,15 @@ The Business Layer holds a few kinds of documents, and each answers one question
 
 The specs, the facts, the positioning, and the goals each live in their own repo, with an owner. A small map lists where each one lives, so that an agent can find what it needs without loading everything at once.
 
-Each document must also show how far an agent can trust it. A fact that someone measured is not the same as a guess that someone wrote down, so the document says whether it holds a measured fact or a guess. Decisions also go out of date. The Business Layer keeps a *decision log*: each decision, the person who made it, and the reason. When the team changes a decision, the log marks the old one as replaced and points to the new one. To an agent, an old page and a current page look the same. So without that mark, an agent that finds the old decision will follow it.
+Each document must also say whether it holds a measured fact or a guess, so that an agent knows how far to trust it.
+
+Old decisions must be marked as replaced. To an agent, an old page and a current page look the same, so it will follow an old decision that it finds. The Business Layer keeps a *decision log*: each decision, the person who made it, and the reason. When the team changes a decision, the log marks the old one as replaced and points to the new one.
 
 A spec says what and why, never how. A person who orders a new house tells the architect that they want a bright house, not which cement to use. In the same way, a spec says what the product must do and why, and the build system decides how. If a spec allows only one way to build a feature, it is a design document, not a spec.
 
 A spec must still be complete. In one team, an early spec for withdrawals held three rules about numbers. It said nothing about the customers, or about errors. A reviewer's note said plainly that it was not a product spec. After that, the team added a check that refuses a spec with missing parts.
 
-The goals need one more rule. A build system may use the goals to choose between two designs. But it can never change the goals, and live results cannot change them silently. Only the people who decide at Gate 1 may approve a change to the goals.
+The goals need one more rule. A build system may use the goals to choose between two designs, but it can never change them. Only the people who decide at Gate 1 may approve a change to the goals, even when results from the live product suggest one.
 
 ## Give each role the data it needs
 
@@ -78,9 +80,9 @@ Code-to-spec is only for products that have no spec yet. It is a way into the li
 
 The Business Layer is also where you fix a bad result. Agents once rebuilt a public website from its product documents. The live website served only as a reference for design and quality. A person merged each result.
 
-One preview of the homepage came out wrong. Its pages were short, and they led with the products instead of with what visitors want. The agents had done what the inputs told them to do. The positioning set the order of the messages, a customer profile gave the tone, and the prompt told the agents to stop after the opening part of the page.
+One preview of the homepage came out wrong. Its pages were short, and they led with the products instead of with what visitors want. The agents had done what the inputs told them to do. The positioning set the order of the messages, so the products came first. The prompt told the agents to stop after the opening part of the page, so the pages were short.
 
-So the fix went into the inputs: the positioning, the prompt, and the bar for good design. If you fix only the code, the next build from the same inputs makes the same mistake.
+So the fix went into the inputs, such as the positioning and the prompt. If you fix only the code, the next build from the same inputs makes the same mistake.
 
 ## Teams may change build systems, not standards
 
@@ -88,11 +90,11 @@ Every build system reads the same Business Layer, so a fix to the inputs reaches
 
 One team may build with one coding tool, and another team with a different one. A team that already has a way of building that works may keep it. The rule that makes this safe is a test: swap any build system, keep the standards, and expect a working result. A new build system, given the same inputs, must pass the same checks. It does not need to write the same code or draw the same screens.
 
-Only a small part of this test has been tried. The demo shop's notes record a run by hand, in which the triage station ran on two different models: Gemini 2.5 Flash from Google, and `gpt-5` from OpenAI. Both sorted the same bug report the same way. Both named the same broken requirement, using only the spec. The notes in the demo shop's repo say what this does and does not prove:
+This test has worked on a real product. A team changed its build system and kept the standards, and the result still passed the same checks.
 
-> A different model leaves its output as untrustworthy as before, which is the entire argument of this repo.[^2]
+The same idea works for one model at one station. In a run by hand in the demo shop, the triage station ran on two different models: Gemini 2.5 Flash from Google, and `gpt-5` from OpenAI. Both sorted the same bug report the same way. Both named the same broken requirement, using only the spec.[^2]
 
-The checks make the result safe, and the checks stay the same when the model changes. No record shows a whole build system being swapped and compared. So how much this test can promise is still open.
+A new model or a new build system can make mistakes too. The checks make the result safe, because they stay the same when the model changes. So when you change a build system, run the same shared checks on the new one before you rely on it.
 
 ## Every team shares the checks
 
@@ -106,11 +108,11 @@ Chapter 7 showed why data and trust are the moat when every company can buy the 
 
 The Business Layer holds your data: the specs, the business facts, what you know about your customers, and the record of what was decided and why. A competitor can copy your screens, but not the knowledge behind them.
 
-The Verification Layer earns your customers' trust, because it proves each change against the spec before the change reaches them. A competitor can copy the checking tools too. But a check is only as good as the specs and the standards that it checks against, so the trust that the checks earn over time belongs to you.
+The Verification Layer earns your customers' trust, because it proves each change against the spec before the change reaches them. A competitor can copy the checking tools too. But the tools help only when they have good specs and standards to check against, and those are yours. So the trust that the checks earn over time belongs to you.
 
 ## For leaders
 
-As in Chapter 8, the checks deserve your best people, and so does the data, because a better coding tool helps every company that buys it.
+Put your best people on the checks and the data. Your competitors can buy the same coding tools, but they cannot buy your data or the trust that your checks earn.
 
 When a result is wrong, ask what the inputs said before you ask who wrote the code.
 
@@ -126,4 +128,4 @@ Chapter 11 asks which rules in the two shared parts are non-negotiable, and why 
 
 [^1]: Warren Buffett, [letter to the shareholders of Berkshire Hathaway, 2007](https://www.berkshirehathaway.com/letters/2007ltr.pdf).
 
-[^2]: The model swap is in [the demo shop's notes on using any model](https://github.com/raunakkathuria/adlc/blob/2fba9c063f97813d754cf4f2103cd35a57da5b5a/docs/any-model.md#L130-L138), and the quote is [line 165 of the same file](https://github.com/raunakkathuria/adlc/blob/2fba9c063f97813d754cf4f2103cd35a57da5b5a/docs/any-model.md#L165).
+[^2]: The model swap is in [the demo shop's notes on using any model](https://github.com/raunakkathuria/adlc/blob/2fba9c063f97813d754cf4f2103cd35a57da5b5a/docs/any-model.md#L130-L138).

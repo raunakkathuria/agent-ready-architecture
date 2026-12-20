@@ -18,11 +18,9 @@ Here is each step in a few words:
 
 - **Close every path around the API.** The platform team, which runs the parts that every team shares, takes the database passwords away from apps and agents. It closes the network paths that go around the API. It leaves two doors open, as in Chapter 3: the API gateway for API calls, and the identity provider for login and sign-up.
 - **Test that each closed path is really closed.** A test sends a call around the API and expects it to fail.
-- **Write the API rules as one check.** The platform team writes the rules that the network cannot enforce as a single check, with no AI model in it. One example is the rule that every API has an API contract (Chapter 4). The check lives once, in one *org repo* that the whole organization shares.
+- **Write the API rules as one check.** The platform team writes the rules that the network cannot enforce as a single check, with no AI model in it. One example is the rule that every API has an API contract (Chapter 4). The check lives once, in one *org repo* that the whole organization shares. Putting all the API rules into one check is this book's own design.
 - **Require the check in every repo.** The org ruleset requires the check on every pull request in every repo. A pull request that fails the check cannot merge, and no team can remove the check from its repo.
-- **Roll out a new check in steps.** The check blocks changes in one pilot repo first. The other repos join after their teams are told, and there the check only reports at first. Then it blocks in every repo.
-
-One part of these steps is this book's own design: one shared check for all the API rules.
+- **Roll out a new check in steps.** The check blocks changes in one pilot repo first, so that a new check does not block every team on the same day. The other repos join after their teams are told. There, the check only reports at first. Then it blocks in every repo.
 
 ## Close every path around the API
 
@@ -30,11 +28,11 @@ The quote at the start of this chapter forbids "back-doors whatsoever". A back d
 
 Code review cannot close a back door. Every change would need a reviewer who remembers the rule, and that stops working once there are many changes. A culture of following the rule also fades as teams change, while an architecture that removes the back door keeps holding.
 
-An architecture that holds the mandate lets API calls in only through the API gateway. Sign-in rules, network rules, or both protect every other layer. Login and sign-up go to the identity provider instead, as in Chapter 3.
+An architecture that holds the mandate lets API calls in only through the API gateway. A single setting can enforce this: the service that runs the API logic accepts a call only if the call comes from the gateway. With such a setting, an app cannot call the API logic directly. No reviewer has to catch such a call, because the service refuses it. Sign-in rules, network rules, or both protect every other layer.
 
-A single setting can hold this rule: the service that runs the API logic accepts a call only if the call comes from the gateway. With such a setting, an app cannot call the API logic directly. No reviewer has to catch such a call, because the service refuses every call that does not come through the gateway.
+Login and sign-up do not go through the gateway. They go to the identity provider, as in Chapter 3.
 
-The same rule binds AI agents. An agent reaches data only through the API, like any other service, so it never gets a database password. An agent with a database password could read any table directly. It would then bypass both the access rules that the API applies to every call and the logs that the API keeps.
+The mandate binds AI agents too. An agent reaches data only through the API, like any other service, so it never gets a database password. An agent with a database password could read any table directly. It would then bypass both the access rules that the API applies to every call and the logs that the API keeps.
 
 ## Test the paths you believe are closed
 
@@ -56,9 +54,11 @@ A check that is written down but not required stops nothing. A team's documents 
 
 Then the documents list careful checks, but no change has to pass them.
 
-Three parts close these gaps. The checks live in one shared workflow. Each service repo keeps only a short workflow that calls the shared one. And one GitHub setting makes the *fixed checks* required, so a pull request that fails one of them cannot merge. A fixed check has no AI model in it, so it gives the same answer for the same change. A *golden path* (the one standard way to build, deploy, and run a service) can be set up the same way.
+Three actions close these gaps. Keep the checks in one shared workflow. Let each service repo keep only a short workflow that calls the shared one. Then use one GitHub setting to make the *fixed checks* required, so that a pull request that fails one of them cannot merge. A fixed check has no AI model in it, so it gives the same answer for the same change.
 
-The shared API check follows the same idea as the golden path: one place for the check, and one setting that makes it required. Figure 5.1 shows how the shared check and the org ruleset stop a change that breaks the mandate, in any repo. It also shows the order in which the check starts to block.
+The shared API check works in the same way: the check lives in one place, and one setting makes it required. A *golden path* (the one standard way to build, deploy, and run a service) can be set up like this too.
+
+Figure 5.1 shows how the shared check and the org ruleset stop a change that breaks the mandate, in any repo. It also shows the order in which the check starts to block.
 
 ![Figure 5.1. One shared check, required in every repo.](figure-5-1.svg)
 
@@ -66,24 +66,24 @@ Figure 5.1. One shared check, required in every repo.
 
 ## Check every API change with fixed rules
 
-The shared check at the top of Figure 5.1 is a fixed check, so it is safe to let it block a merge. Each of its rules is a yes-or-no question about the *API surface* (the part of a service that other parts can call).
+The shared check at the top of Figure 5.1 is a fixed check, so it is safe to let it block a merge. It runs in *CI* (the checks that run on every pull request). Each of its rules is a yes-or-no question about the *API surface* (the part of a service that other parts can call).
 
-Four rules about the API surface can each have a fixed check:
+The shared check can ask four questions about every pull request:
 
-- **Every API has a contract.** A *linter* (a tool that checks a file against fixed rules) checks each contract. *CI* (the checks that run on every pull request) blocks the release of any API that has no contract.
-- **The code still matches its contract.** A *contract test* calls the API and compares each answer with the contract. A failed contract test blocks the merge.
-- **Every public service lists its routes.** Before the golden path deploys a service, it reads the service's settings file. It refuses a public service that does not list its routes.
-- **Every group of APIs says how callers sign in.** For code that a low-code tool writes, a scanner can read that code on every pull request and check this rule.
+- **Does every API have a contract?** The check fails if an API has no contract. A *linter* (a tool that checks a file against fixed rules) then checks each contract.
+- **Does the code still match its contract?** A *contract test* calls the API and compares each answer with the contract.
+- **Does every public service list its routes?** A script can read the service's settings file, and fail a public service that does not list its routes.
+- **Does every group of APIs say how callers sign in?** When a low-code tool writes the code, a scanner can read that code and check this rule.
 
-Figure 5.1 puts the four checks into one shared check, so that every repo gets every rule.
+If the answer to any question is no, the pull request cannot merge. All four questions sit in one shared check, so every repo gets every rule.
 
-No rule in the list needs a person to judge it. Each rule asks about a fact that a script can read in the change, so the check can block the merge with no argument about the answer.
+No question in the list needs a person to judge it. Each one asks about a fact that a tool can check, so there is no argument about the answer.
 
 ## Keep one shared copy of the check
 
 Keeping the rules in one check also avoids a second problem: two copies of one rule that disagree. The check is code, so it can drift like any other code.
 
-The demo shop shows how fast copies disagree. It needed one rule in two places: in its CI workflow, and in a script that runs the same work on a laptop. So the rule was written twice, on the same afternoon and from the same sentence. Within the hour, the same AI review report passed the copy in CI and stopped the laptop run, because one copy matched the text more strictly than the other. Of the four cases where the laptop run behaved differently from CI, three had this cause: one rule, written twice.[^2]
+The demo shop shows how fast copies disagree. It wrote one rule twice on the same afternoon: once in its CI workflow, and once in a script that runs the same work on a laptop. Within the hour, the two copies disagreed. One copy was stricter than the other, so the same AI review report passed in CI and stopped the run on the laptop.[^2]
 
 The fix moved the rule into one script that both places call. A test fails if any workflow or script holds its own copy of the rule.
 
@@ -93,14 +93,13 @@ For the shared API check, the same kind of test costs only a few lines. It fails
 
 One copy of each rule does not help if a team can turn the check off. A team can delete a workflow from its own repo, or turn off the setting in its repo that requires a check. Only the owners of the organization can change an org ruleset. So make each shared check required in an org ruleset, not in each repo.
 
-The next question is who may *bypass* the check, that is, merge a pull request while the check fails. Some standards let a team bypass a rule whenever it has a good reason. In my experience, teams under pressure learn to click past a check that only warns. A bypass that a team can grant itself turns the check into a warning. It is a back door in the process rather than in the network.
+The next question is who may *bypass* the check, that is, merge a pull request while the check fails. Some standards let a team bypass a rule whenever it has a good reason. In my experience, teams under pressure learn to click past a check that only warns. A bypass that a team can grant itself turns the check into a warning.
 
-So set strict rules for a bypass:
+So set strict rules for a bypass of the shared API check:
 
-- No team can bypass a fixed check, not even with a written reason.
-- Only a few named people may bypass a shared check. Each bypass is logged, so that someone can ask why.
-
-The shared API check takes both rules.
+- No team can give itself a bypass, not even with a written reason.
+- Only a few named people may bypass the check.
+- Each bypass is logged, so that someone can ask why.
 
 ## Roll out a new check in steps
 

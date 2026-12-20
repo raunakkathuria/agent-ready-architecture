@@ -34,24 +34,24 @@ The three layers in Figure 3.1 are stacked by how long each one lasts.
 
 The Introduction described how my team designed these layers at Deriv, for low-code tools, before agents could write the code. The data was the part that Deriv owned and would keep. The API logic could move to other tools. The user application was the easiest part to replace. In the LEGO® terms of Chapter 2, the data layer is the baseplate, and the bricks above it join through their studs (the API contracts).
 
-Then the user application and the API logic layer changed at different speeds. AI agents rewrote the web app and the mobile app as code. The design of the apps was already final, so the agents kept it, and the new apps replaced the low-code apps. The Introduction describes the next step: rebuilding the apps from the spec, on the line of Part 2. The API logic layer changed piece by piece. Agents kept the low-code services running, while services written as code began to replace them, as Chapter 4 explains.
+Then the user application and the API logic layer changed at different speeds. AI agents rewrote the web app and the mobile app as code, and the new apps replaced the low-code apps. The design of the apps was already final, so the agents kept it. The API logic layer changed one part at a time. Agents kept the low-code services running, while services written as code began to replace them, as Chapter 4 explains.
 
-So put parts that change at different speeds in different layers. Then one layer can be rebuilt as a whole while the layer under it changes one part at a time.
+So put parts that change at different speeds in different layers. Then you can replace the apps as a whole, while the services under them change one at a time.
 
 ## One service decides what its data means
 
-Splitting the system into layers also splits the work. Each piece of work must go to one layer, including the work of deciding what the data means.
+Splitting the system into layers also splits the work, including the work of deciding what the data means. The service that owns the data should do that work once, and tell the other services the result.
 
-When a customer's status changes, other services need to know what the change means for them. In this design, the service that owned the customer data told them through an *event* (a message saying that a record has changed). Two questions decided which layer did the work:
+When a customer's status changes, other services need to know what the customer may now do. In this design, the service that owned the customer data told them through an *event* (a message saying that a record has changed). Two questions decided how the event worked:
 
-1. **Where does the event come from?** The API raises it. A *database trigger* (code that the database runs when a row changes) does not.
-2. **What does the event carry?** If it carried the raw status, every service that read it would have to work out what that status allows. The same business logic would then live in each of those services. So we asked the service that owned the data to work out what the customer may now do, and to put those permissions in the event.
+1. **What does the event carry?** We asked the service that owned the data to work out what the customer may now do, and to put those permissions in the event. If the event carried only the raw status, every service that read it would have to work out what that status allows. The same business logic would then live in each of those services.
+2. **Where does the event come from?** The API raises it. A *database trigger* (code that the database runs when a row changes) does not.
 
 So the status stays a plain record in the data layer. Its meaning is worked out once, by the service that owns the data, and the other services do not repeat that work.
 
 ## Gateway and identity provider each do one job
 
-The event story kept the business logic inside one service of the API logic layer. Every call from the user application reaches the services of that layer through one of two parts, and the design gives each of them one job:
+Business logic belongs in the services, not in the parts in front of them. Every call from the user application reaches the services of the API logic layer through one of two parts, and the design gives each of them one job:
 
 - The **identity provider** takes login and sign-up. It stores as little personal data as it can. The customer's profile and the results of identity checks live in the data layer.
 - The **API gateway** takes every other call. It limits how often a caller may call, checks which websites may call, and sends each call to the right service. It holds no business logic.
@@ -76,25 +76,21 @@ The rules so far keep each layer to its own job. They hold only if the calls bet
 
 The same design also forbids shortcuts around the contract, such as the user application querying the database, or two layers sharing database credentials. Each shortcut joins two layers outside the contract. A change on one side can then break the other side, and the contract gives no warning, because it does not describe the shortcut.
 
-A caller that knows only the contract keeps working when the part behind the contract changes, as long as the contract stays the same.
+So allow no shortcuts, and keep the contract the same. Then you can change what is behind it without breaking any caller.
 
 ## Agents change the system from the spec
 
-The layers and their contracts describe the system. The AI agents that change the system do not sit in any of the three layers. They work one level above them, from the spec, one spec delta at a time.
+The layers and their contracts describe the system. The AI agents are not part of any layer. They change the system, and they start from the spec, one spec delta at a time.
 
 The spec describes the product as a customer meets it, not layer by layer. The demo shop writes one spec for each *capability*. A capability is one thing that the product does for the customer, such as the catalog or orders. The demo shop's instructions for writing specs say: "A capability is a slice of the product, not a layer of it."[^2] So the spec of each capability covers both the API and the page that the customer uses.
 
 One spec delta can therefore touch more than one layer. A new field on a page may need a change to the API as well. Each part of the change still needs only its own layer and the contracts at its edges. If the contract itself must change, it changes first, and both sides build against the new contract, as Chapter 4 explains.
 
-The agent can still reach everything that the company has written down, through a small map of where each document lives, which Chapter 10 describes. The agent uses the map the way a reader uses the index of a book. It looks up what the change needs, rather than reading everything at once.
+Sometimes a change needs more than its own layers and contracts. Then the agent uses a small map that says where each company document lives, which Chapter 10 describes. It uses the map the way a reader uses the index of a book, and looks up only what the change needs.
 
 ## With layers, an agent reads less of the system
 
-Reading only one layer and its contracts is the main reason layers suit agents. A system split in this way is called *modular*, and it gives an agent *less context to manage*.
-
-*Modular* means that the system is built from separate parts, and each part has a fixed way in: its API. *Less context to manage* means less for the agent to read. To make one change, the agent reads the spec delta, the code that it changes, and the API contracts at the edges of that code. For a change to a screen, that is the user application and the contract below it, as the blue band in Figure 3.1 shows. The agent does not need the insides of the API logic layer or the data layer.
-
-So far this is a claim of the design. No one has yet measured how much less an agent reads in a layered system, or whether it then makes fewer mistakes.
+The main reason layers suit agents is that an agent has less to read. To change a screen, it reads the spec delta, the user application, and the contract below it, as the blue band in Figure 3.1 shows. It does not need the insides of the API logic layer or the data layer. A system built from separate parts like this, each with a fixed way in, is called *modular*.
 
 The saving lasts only while the layer rules hold. If a fee is copied into the web app, the agent that changes the fee must read both the web app and the API logic layer. If the user application reads the database, the agent that changes a table must read the user application as well. Each broken rule makes the blue band in Figure 3.1 wider.
 

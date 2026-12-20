@@ -22,7 +22,7 @@ Here is the whole idea in five steps:
 - **Answer "unknown" instead of guessing.** When an agent cannot check a value against its home, the agent says so and gives the reason. When two systems disagree, the fact waits until a named person settles it.
 - **Earn trust: show only what you can prove.** The product shows customers only what a fact supports. The company keeps its agents on test data and totals, away from the data of any one customer.
 
-Figure 7.1 groups the five steps into three bands: what you rent, what you own, and how you earn trust. You can replace a tool because the data stays, and a fact reaches a customer only after it is checked against that data. The rules engine sits with the rented tools, and its rule files and facts sit with your data, as Chapter 6 advised.
+Figure 7.1 groups the five steps into three bands: what you rent, what you own, and how you earn trust. You can replace a tool because the data stays, and a fact reaches a customer only after it is checked against that data. The rules engine is one of the rented tools, so you can replace it too. Its rule files and facts stay with your data, as Chapter 6 advised.
 
 ![Figure 7.1. Tools that you can replace, the data that you own, and the trust that you earn.](figure-7-1.svg)
 
@@ -32,7 +32,7 @@ Figure 7.1. Tools that you can replace, the data that you own, and the trust tha
 
 The tools at the top of Figure 7.1 are the easiest part to copy. One model can be much better than another for a given job, but every company can buy the same models from the same providers. As I wrote in a post, "The model is no longer what separates you."[^2]
 
-The other tools are on sale to everyone too: coding tools, database services, and rules engines. Even the line of Part 2 can be copied, because the demo shop runs it in public.[^3]
+The other tools are on sale to everyone too: coding tools, database services, and rules engines. Even the way of working that Part 2 describes can be copied, because the demo shop runs it in public.[^3]
 
 So no tool can be a moat, because a competitor can buy the same tool. What a competitor cannot buy is what your company has built up on its own: its data and its customers' trust.
 
@@ -48,7 +48,7 @@ That question changed the plan. While the database was still small, the team bui
 - **A full copy.** The data was copied continuously to a data warehouse (a database for analysis that the team controls).
 - **A restore.** The team set up a way to rebuild the database from the schema files and the full copy, without the hosted service.
 
-Later, the team tested the restore. It rebuilt the database in staging on another cloud's database service, and put it under load there. The restore worked, and the team stayed with the service. I learned then that a real choice has value even when you never use it.
+Later, the team tested the restore. It rebuilt the database in staging on another cloud's database service, and put it under load there. The restore worked, and the team stayed with the service. But now it had a real choice, because it knew that it could restore the data without the service.
 
 A legal right to your data is not data sovereignty. You have data sovereignty only when you can restore the data without the service, and you know that only after you have done it once.
 
@@ -75,7 +75,7 @@ The home depends on who decides the value. For a value that the company decides,
 The facts register keeps track of these homes. It is an index: for each fact, it holds an ID that never changes, and it points that ID to the fact's home. It also keeps a checked copy of each value, with the date of the check, and a daily sync refreshes that copy from the home. If the sync has not refreshed a value in time, the register refuses to give it out. Three rules keep the register honest:
 
 - **Only production counts.** A fact's home is a live system, never a document, a spreadsheet, or the website.
-- **Apps cite facts and never supply them.** In the design, apps, specs, and agents cite a fact by its ID and resolve it through the register. For a decision, such as who pays a fee, they ask the rules engine's API. A number written into an app's code is only a copy.
+- **Apps cite facts and never supply them.** In the design, an app, a spec, or an agent names a fact by its ID, and the register gives it the value. For a decision, such as who pays a fee, it asks the rules engine's API. A number written into an app's code would be one more copy to keep right.
 - **A wrong fact is fixed in its home.** If the rules engine holds a wrong value, the team fixes the rules engine, not the register.
 
 With these rules, every page, app, and agent that reads a fact gets the same value.
@@ -90,11 +90,11 @@ An index that points to each fact's home also needs a way to say what it does no
 
 There is no fourth state for a good guess. A guess that an agent made while it built the register shows why.
 
-The payments system added a marker to the name of one payment option, and the other systems did not know what the marker meant. The agent saw the marker and guessed that it meant "retired". On that guess, it built a guard in the code, stopped two facts from being updated, and wrote three paragraphs of notes. Nothing in that work said that it rested on a guess. The register's rules say that anything built on a guess looks as trustworthy as the checked facts around it.
+The payments system added a marker to the name of one payment option, and the other systems did not know what the marker meant. The agent saw the marker and guessed that it meant "retired". On that guess, it built a guard in the code, stopped two facts from being updated, and wrote three paragraphs of notes. Nothing in that work said that it rested on a guess. That is the danger: work built on a guess looks as trustworthy as the checked facts around it.
 
-The guess was taken out, and a rule took its place. When the daily sync finds two systems that disagree about a fact, the register does not pick one. It marks the fact contested, and the fact waits for a person. Here, a person on the payments team confirmed what the marker means.
+The guess was taken out, and the register got a new rule. When the daily sync finds two systems that disagree about a fact, the register does not pick one. It marks the fact contested, and the fact waits for a person. For this marker, a person on the payments team confirmed what it means.
 
-The guess had been close, but until a person confirmed it, nobody could tell it from a checked fact. A refusal costs one more run after a person answers, but this guess had spread into code and notes before anyone checked it.
+Answering "unknown" costs less than guessing. A person gives the answer, and the agent runs once more. This guess had spread into code and notes before anyone checked it. It was close to the truth, but until a person confirmed it, nobody could tell it from a checked fact.
 
 ## Say only what you can prove
 
@@ -102,19 +102,17 @@ Data is one half of the moat. The other half is your customers' trust, and it re
 
 Agents put that record at risk, because they write claims faster than anyone can check them. A rule that lives only in a document may not stop them. So put each rule about what the product may claim into the spec, and add a test that fails the build when a page breaks it.
 
-As Chapter 1 explains, agents are non-deterministic, so the system must check their work. But a check is only as good as what it checks against: your specs and your facts.
-
-A stricter rule goes further than a test for each rule. Every claim on a page must point to a fact in the register, and a claim with no fact stays off the page, whatever the spec allows.
+You can be stricter still. Make every claim on a page point to a fact in the register. If a claim has no fact, leave it off the page, even if the spec allows it.
 
 ## Keep each customer's data away from agents
 
 Customers also trust you with their own data: their names, their documents, and their money. So make it a rule that agents work with test data or totals, never with any one customer's data.
 
-The rule changes how agents are built. An agent that tests the live product the way a new customer would uses only test accounts. It does not accept a customer's account ID, and it hides codes and passwords. Another agent built a guide from a data API using only totals and reference data (the shared lists that describe no single customer).
+The rule changes how agents are built. An agent that tests the live product the way a new customer would uses only test accounts. It does not accept a customer's account ID, and it hides codes and passwords. Another agent built a guide using only totals and shared lists that describe no single customer.
 
 The same idea keeps personal data out of rented tools: as Chapter 3 showed, the identity provider holds as little personal data as it can.
 
-Here the two halves of the moat meet: a company that loses its customers' data also loses much of the trust that brought those customers.
+A company that loses its customers' data also loses much of their trust.
 
 ## For leaders
 

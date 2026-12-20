@@ -18,7 +18,7 @@ This list explains the terms that this book uses, in alphabetical order. Each en
 
 **Back door.** Any way to the data or the logic that goes around the API. Chapters 4 and 5.
 
-**Blast radius.** What an attacker could delete, encrypt, lock, or redirect from one way into your systems. Chapter 18.
+**Blast radius.** How much damage an attacker could do from one way into your systems. Chapter 18.
 
 **Build check.** The one fixed check that decides whether the work is done: a command with no AI model in it. Chapter 11.
 

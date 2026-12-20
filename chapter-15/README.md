@@ -14,9 +14,9 @@ Chapter 14 showed the checks that run before a release. The Verifier checks one 
 
 So a separate agent, the *discovery agent*, uses the live product like a new customer. It knows nothing about the code, and it remembers nothing from its last run. It runs on a schedule, nightly or daily, and reports bugs and screens that confuse customers.
 
-A bug counts only with proof. Usually, the proof is a test that the line writes for the finding. The test must fail on the live product. Each finding becomes a new issue, and it goes through the line like any other change. Discovery gives advice, but it never blocks a change. It has no spec of its own to block against, so its findings must first become issues and tests.
+A bug counts only with proof. Usually, the proof is a test that the line writes for the finding. The test must fail on the live product. Each finding becomes a new issue, and it goes through the line like any other change. Discovery gives advice, but it never blocks a change. The Verifier can block a change because it compares the change with a spec. The discovery agent has no spec to compare with, so its findings must first become issues and tests.
 
-Figure 15.1 shows this flow from the top down. A cheap model sorts the agent's findings, and a test for each likely bug runs against the live product. If the test fails, the bug becomes a new issue for the line. If the test passes, the finding is closed with its report. If the test cannot run, the result is inconclusive, never a pass. At the bottom, discovery only advises, and tests with no AI model in them block a change.
+Figure 15.1 shows this flow from the top down. A cheap model sorts the agent's findings, and a test for each likely bug runs against the live product. If the test fails, the bug becomes a new issue for the line. If the test passes, the finding is closed with its report. If the test cannot run, the result is inconclusive, never a pass.
 
 ![Figure 15.1. A bug counts only when a test proves it.](figure-15-1.svg)
 
@@ -34,9 +34,9 @@ So an agent or a person who did not build the product must also use it, as a str
 
 A discovery agent does not follow a test script that lists each click, because a stranger would not. The agent gets a *customer journey*, written as a skill: a goal and its main steps, such as signing up and placing a first order. The journey sets where the agent goes, and the agent chooses what to try on the way. It tries odd inputs, presses a button twice, and uses a name with an emoji. On a live product, the agent uses only accounts that are marked as test accounts, so no real money moves.
 
-The agent also stays random on purpose. Each run behaves like a new customer who has never seen the journey. So two runs can find different things: one run recorded two usability problems, and the next recorded none. Chapter 14 showed that a model's judgment changes from run to run. That is a weakness in a check that blocks a change, but it helps discovery, because real new customers differ too.
+The agent also behaves a little differently on each run. This is on purpose, because real new customers differ too. So two runs can find different things: one run recorded two usability problems, and the next recorded none. Chapter 14 showed that a model's judgment changes from run to run. That is a weakness in a check that blocks a change, but it helps discovery.
 
-Where the customer is also matters. Some problems appear only in one country, such as a wrong currency, or an outside service that times out from one place. So a discovery agent can run the critical journeys from the countries where most customers are. When it hits the same service error from one country again and again, it files an issue with screenshots, and the finding becomes a test. No engineer on call has to be paged.
+Where the customer is also matters. Some problems appear only in one country, such as a wrong currency, or an outside service that times out from one place. So a discovery agent can run the critical journeys from the countries where most customers are. When it hits the same service error from one country again and again, it files an issue with screenshots, and the finding becomes a test.
 
 A discovery agent needs a strong model, because it must judge what a customer would find wrong, with no spec to compare against. Chapter 13 explained why the strongest models go where mistakes are hardest to catch.
 
@@ -46,7 +46,7 @@ A discovery agent that reports everything it suspects soon loses its readers. In
 
 The team fixed this with one rule, that a bug is real only when a test reproduces it. Each finding now goes through two steps before a person sees it. First, a cheap model sorts the findings and drops those that are clearly not problems in the product. Then a stronger model writes a test for each likely bug and runs it against the live product. If the test fails, the bug is confirmed. If the test cannot run at all, the result is "inconclusive", never a pass.
 
-A finding that does not reproduce is not thrown away. The demo shop from Chapter 8 closes it with the full report attached. If someone reports the same problem again, triage reopens it with both reports, and the line tries again to reproduce it. In the words of the demo shop's design notes, "two independent sightings become the evidence the first run lacked."[^2]
+A finding that does not reproduce is not thrown away. The demo shop from Chapter 8 closes it with the full report attached. If someone reports the same problem again, triage reopens it with both reports, and the line tries again to reproduce it.[^2]
 
 A team stops reading a report that is often wrong, and then it also misses the findings that are right. The proof rule keeps the reports worth reading.
 
@@ -54,17 +54,19 @@ A team stops reading a report that is often wrong, and then it also misses the f
 
 No agent fixes a finding on the spot. The finding becomes a new issue and enters the line like any request. Triage decides what kind of work it is, as Chapter 8 showed. A confirmed bug gets a failing test. Every finding goes through Gate 1 and gets a spec delta, like any other change.
 
-The demo shop shows a finding that was not a bug yet. At the time, its line explored the main branch on a schedule. One run found that the names and codes of items were written into the page without escaping. Escaping turns the special characters of a text into plain text, so that a browser shows the text and never runs it as code. Without escaping, the page was open to the stored cross-site scripting from Chapter 14. But no attacker could reach the problem yet, because customers cannot edit items. So triage did not treat the finding as a bug to reproduce; it sorted it as a change to make the product safer.
+Not every finding is a bug to reproduce. In the demo shop, a scheduled run on the main branch once found a weakness that no attacker could use yet. The names and codes of items were written into the page without escaping. Escaping turns the special characters of a text into plain text, so that a browser shows the text and never runs it as code. Without escaping, the page was open to the stored cross-site scripting from Chapter 14. But customers cannot edit items, so no attacker could reach the problem. Triage did not ask for a test that reproduces a bug. It sorted the finding as a change to make the product safer.
 
-The issue still went through the whole line. Seven minutes after the run filed it, the Planner's spec delta was waiting at Gate 1. The first delta covered four places on the page. The spec reviewers found two more, and the person at Gate 1 passed them to the Planner. So the final delta covered all six. Chapter 14 described what the reviewer then found in the code.[^3]
+The issue still went through the whole line, and the review before Gate 1 made the spec delta more complete. The Planner's first spec delta covered four places on the page. The spec reviewers found two more, and the person at Gate 1 passed them to the Planner. So the final delta covered all six.[^3]
 
-Not every finding has one right answer. A crash has a right answer, so a test can prove it and the line can fix it. A page that works but confuses customers has no right answer that a test can check. If an agent fixed that page on its own, it would be making a product decision with no spec behind it. So a confusing page also gets a spec delta, and a person decides at Gate 1. Every kind of finding follows the same path.
+A page that confuses customers is different from a crash. A test can prove a crash. No test can prove that a page confuses customers, because the page works. How to change the page is a product decision, so no agent may make it alone. The page gets a spec delta too, and a person decides at Gate 1.
 
-A line that files its own issues could also keep itself busy forever. The demo shop later switched its exploration to start by hand, because each scheduled run started new work every morning. Chapter 9 described the stop rule that limits this loop: an issue that the line filed may start work, but an issue filed by that work waits for a person.
+A line that files its own issues could also keep itself busy forever. The stop rule from Chapter 9 limits this. The line may start work on an issue that it filed itself. If that work leads to another issue, the new one waits for a person.
+
+The demo shop later switched its exploration to start by hand, because each scheduled run started new work every morning. The book's design still runs discovery on a schedule. Start it by hand when it finds problems faster than your team can handle them.
 
 ## Discovery advises, and never blocks a change
 
-Because every finding goes through the line, a discovery agent only gives advice. A daily hunt for bugs can end with "can release" or "hold". The person who decides on the next release can use that advice. The findings become issues. The hunt never blocks a change by itself.
+Because every finding goes through the line, a discovery agent only gives advice. At the end of a daily run, it can say "can release" or "hold". The person who decides on the next release can use that advice. The agent never blocks a change by itself.
 
 Chapter 14 explained that some findings from an AI model block a change, such as a broken requirement that the Verifier finds. Those findings are checked against the spec of the change. A discovery agent has no change to block and no spec to check against. Its finding is a judgment until a test proves it.
 
