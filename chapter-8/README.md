@@ -190,7 +190,7 @@ Chapter 9 asks how one change, a bug or a feature, moves along the line from a r
 
 [← Previous](../part-2/) · [Contents](../README.md) · [Next →](../chapter-9/)
 
-**[Buy the book as a PDF or EPUB on Leanpub](https://leanpub.com/agent-ready-architecture)**
+**[Buy the book as a PDF or EPUB on Leanpub](https://leanpub.com/agent-ready-architecture)**. The [paperback](https://www.amazon.com/dp/B0HXFSWSWS) and the [Kindle edition](https://www.amazon.com/dp/B0HXFZ4DN3) are on Amazon.
 
 [^1]: Toyota Motor Corporation, ["Toyota Production System"](https://global.toyota/en/company/vision-and-philosophy/production-system/).
 

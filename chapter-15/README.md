@@ -88,7 +88,7 @@ Chapter 16 asks how the system can also fix the cause of each fault, and get bet
 
 [← Previous](../chapter-14/) · [Contents](../README.md) · [Next →](../chapter-16/)
 
-**[Buy the book as a PDF or EPUB on Leanpub](https://leanpub.com/agent-ready-architecture)**
+**[Buy the book as a PDF or EPUB on Leanpub](https://leanpub.com/agent-ready-architecture)**. The [paperback](https://www.amazon.com/dp/B0HXFSWSWS) and the [Kindle edition](https://www.amazon.com/dp/B0HXFZ4DN3) are on Amazon.
 
 [^1]: Edsger W. Dijkstra, ["The Humble Programmer"](https://www.cs.utexas.edu/~EWD/transcriptions/EWD03xx/EWD340.html), his Turing Award lecture, 1972.
 

@@ -115,7 +115,7 @@ Chapter 3 asks why you should divide an architecture into layers.
 
 [← Previous](../chapter-1/) · [Contents](../README.md) · [Next →](../chapter-3/)
 
-**[Buy the book as a PDF or EPUB on Leanpub](https://leanpub.com/agent-ready-architecture)**
+**[Buy the book as a PDF or EPUB on Leanpub](https://leanpub.com/agent-ready-architecture)**. The [paperback](https://www.amazon.com/dp/B0HXFSWSWS) and the [Kindle edition](https://www.amazon.com/dp/B0HXFZ4DN3) are on Amazon.
 
 [^1]: The LEGO Group, ["Celebrating 60 years of LEGO® bricks and endless creativity"](https://www.lego.com/en-us/aboutus/news/2019/october/lego-60th-anniversary), 2018.
 

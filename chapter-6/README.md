@@ -113,6 +113,6 @@ Chapter 7 asks why data and trust form the most important moat (a lasting advant
 
 [← Previous](../chapter-5/) · [Contents](../README.md) · [Next →](../chapter-7/)
 
-**[Buy the book as a PDF or EPUB on Leanpub](https://leanpub.com/agent-ready-architecture)**
+**[Buy the book as a PDF or EPUB on Leanpub](https://leanpub.com/agent-ready-architecture)**. The [paperback](https://www.amazon.com/dp/B0HXFSWSWS) and the [Kindle edition](https://www.amazon.com/dp/B0HXFZ4DN3) are on Amazon.
 
 [^1]: Business Rules Group, ["The Business Rules Manifesto"](https://www.businessrulesgroup.org/brmanifesto.htm), version 2.0, edited by Ronald G. Ross, 2003, article 2.3.

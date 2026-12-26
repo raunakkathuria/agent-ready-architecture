@@ -107,7 +107,7 @@ Chapter 2 asks why a system built from standard parts, like LEGO® bricks, can c
 
 [← Previous](../part-1/) · [Contents](../README.md) · [Next →](../chapter-2/)
 
-**[Buy the book as a PDF or EPUB on Leanpub](https://leanpub.com/agent-ready-architecture)**
+**[Buy the book as a PDF or EPUB on Leanpub](https://leanpub.com/agent-ready-architecture)**. The [paperback](https://www.amazon.com/dp/B0HXFSWSWS) and the [Kindle edition](https://www.amazon.com/dp/B0HXFZ4DN3) are on Amazon.
 
 [^1]: Kent Beck, ["90% of My Skills Are Now Worth $0"](https://newsletter.kentbeck.com/p/90-of-my-skills-are-now-worth-0), April 19, 2023. Beck first wrote these words in a tweet, on the day that he got over his reluctance to try ChatGPT. The post repeats them in its last section. In the post he writes that he does not have the answer for which skills are in the 90% and which are in the 10%.
 

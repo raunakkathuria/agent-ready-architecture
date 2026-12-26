@@ -110,7 +110,7 @@ Chapter 17 asks why no person needs to approve the work between the two gates.
 
 [← Previous](../chapter-15/) · [Contents](../README.md) · [Next →](../chapter-17/)
 
-**[Buy the book as a PDF or EPUB on Leanpub](https://leanpub.com/agent-ready-architecture)**
+**[Buy the book as a PDF or EPUB on Leanpub](https://leanpub.com/agent-ready-architecture)**. The [paperback](https://www.amazon.com/dp/B0HXFSWSWS) and the [Kindle edition](https://www.amazon.com/dp/B0HXFZ4DN3) are on Amazon.
 
 [^1]: Paul Batalden, as told in ["Like Magic? ('Every system is perfectly designed…')"](https://www.ihi.org/insights/magic-every-system-perfectly-designed), Institute for Healthcare Improvement, 2015.
 

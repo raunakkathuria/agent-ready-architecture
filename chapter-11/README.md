@@ -137,7 +137,7 @@ Chapter 12 asks how these standards, and the team's judgment, reach every agent 
 
 [← Previous](../chapter-10/) · [Contents](../README.md) · [Next →](../chapter-12/)
 
-**[Buy the book as a PDF or EPUB on Leanpub](https://leanpub.com/agent-ready-architecture)**
+**[Buy the book as a PDF or EPUB on Leanpub](https://leanpub.com/agent-ready-architecture)**. The [paperback](https://www.amazon.com/dp/B0HXFSWSWS) and the [Kindle edition](https://www.amazon.com/dp/B0HXFZ4DN3) are on Amazon.
 
 [^1]: [Principles behind the Agile Manifesto](https://agilemanifesto.org/principles.html), 2001.
 

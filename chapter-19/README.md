@@ -239,7 +239,7 @@ Chapter 20 asks what agents that design and build whole products mean for the fu
 
 [← Previous](../part-3/) · [Contents](../README.md) · [Next →](../chapter-20/)
 
-**[Buy the book as a PDF or EPUB on Leanpub](https://leanpub.com/agent-ready-architecture)**
+**[Buy the book as a PDF or EPUB on Leanpub](https://leanpub.com/agent-ready-architecture)**. The [paperback](https://www.amazon.com/dp/B0HXFSWSWS) and the [Kindle edition](https://www.amazon.com/dp/B0HXFZ4DN3) are on Amazon.
 
 [^1]: John Stuart Mill, [*On Liberty*](https://archive.org/details/onlibertyxero00milluoft), 1859, chapter 2, "Of the Liberty of Thought and Discussion".
 

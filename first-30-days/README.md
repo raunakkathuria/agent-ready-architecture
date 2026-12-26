@@ -29,4 +29,4 @@ The first three run on the line, and the line needs the floor of checks and the 
 
 [← Previous](../acknowledgments/) · [Contents](../README.md) · [Next →](../ten-questions/)
 
-**[Buy the book as a PDF or EPUB on Leanpub](https://leanpub.com/agent-ready-architecture)**
+**[Buy the book as a PDF or EPUB on Leanpub](https://leanpub.com/agent-ready-architecture)**. The [paperback](https://www.amazon.com/dp/B0HXFSWSWS) and the [Kindle edition](https://www.amazon.com/dp/B0HXFZ4DN3) are on Amazon.

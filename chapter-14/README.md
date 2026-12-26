@@ -168,7 +168,7 @@ Chapter 15 asks who tests the whole product after the release, with fresh eyes.
 
 [← Previous](../chapter-13/) · [Contents](../README.md) · [Next →](../chapter-15/)
 
-**[Buy the book as a PDF or EPUB on Leanpub](https://leanpub.com/agent-ready-architecture)**
+**[Buy the book as a PDF or EPUB on Leanpub](https://leanpub.com/agent-ready-architecture)**. The [paperback](https://www.amazon.com/dp/B0HXFSWSWS) and the [Kindle edition](https://www.amazon.com/dp/B0HXFZ4DN3) are on Amazon.
 
 [^1]: Richard Feynman, ["Cargo Cult Science"](https://calteches.library.caltech.edu/51/2/CargoCult.htm), a talk to graduating students at Caltech in 1974.
 

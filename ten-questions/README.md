@@ -23,4 +23,4 @@ Each no names the chapter to read next. If question 3 or question 4 is a no, sta
 
 [← Previous](../first-30-days/) · [Contents](../README.md) · [Next →](../related-work/)
 
-**[Buy the book as a PDF or EPUB on Leanpub](https://leanpub.com/agent-ready-architecture)**
+**[Buy the book as a PDF or EPUB on Leanpub](https://leanpub.com/agent-ready-architecture)**. The [paperback](https://www.amazon.com/dp/B0HXFSWSWS) and the [Kindle edition](https://www.amazon.com/dp/B0HXFZ4DN3) are on Amazon.

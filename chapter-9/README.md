@@ -107,7 +107,7 @@ Chapter 10 asks what goes into the line, and which parts of product development 
 
 [← Previous](../chapter-8/) · [Contents](../README.md) · [Next →](../chapter-10/)
 
-**[Buy the book as a PDF or EPUB on Leanpub](https://leanpub.com/agent-ready-architecture)**
+**[Buy the book as a PDF or EPUB on Leanpub](https://leanpub.com/agent-ready-architecture)**. The [paperback](https://www.amazon.com/dp/B0HXFSWSWS) and the [Kindle edition](https://www.amazon.com/dp/B0HXFZ4DN3) are on Amazon.
 
 [^1]: Frederick P. Brooks, Jr., ["No Silver Bullet: Essence and Accidents of Software Engineering"](https://www.cs.unc.edu/techreports/86-020.pdf), University of North Carolina, 1986.
 

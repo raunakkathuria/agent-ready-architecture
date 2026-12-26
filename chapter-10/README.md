@@ -124,7 +124,7 @@ Chapter 11 asks which rules in the two shared parts are non-negotiable, and why 
 
 [← Previous](../chapter-9/) · [Contents](../README.md) · [Next →](../chapter-11/)
 
-**[Buy the book as a PDF or EPUB on Leanpub](https://leanpub.com/agent-ready-architecture)**
+**[Buy the book as a PDF or EPUB on Leanpub](https://leanpub.com/agent-ready-architecture)**. The [paperback](https://www.amazon.com/dp/B0HXFSWSWS) and the [Kindle edition](https://www.amazon.com/dp/B0HXFZ4DN3) are on Amazon.
 
 [^1]: Warren Buffett, [letter to the shareholders of Berkshire Hathaway, 2007](https://www.berkshirehathaway.com/letters/2007ltr.pdf).
 

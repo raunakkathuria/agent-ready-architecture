@@ -128,7 +128,7 @@ Chapter 8 asks how to turn product development into an assembly line.
 
 [← Previous](../chapter-6/) · [Contents](../README.md) · [Next →](../part-2/)
 
-**[Buy the book as a PDF or EPUB on Leanpub](https://leanpub.com/agent-ready-architecture)**
+**[Buy the book as a PDF or EPUB on Leanpub](https://leanpub.com/agent-ready-architecture)**. The [paperback](https://www.amazon.com/dp/B0HXFSWSWS) and the [Kindle edition](https://www.amazon.com/dp/B0HXFZ4DN3) are on Amazon.
 
 [^1]: Martin Kleppmann, Adam Wiggins, Peter van Hardenberg, and Mark McGranaghan, ["Local-first software: You own your data, in spite of the cloud"](https://www.inkandswitch.com/essay/local-first/#conclusions), Ink & Switch, 2019. The quote is from the section "Conclusions".
 

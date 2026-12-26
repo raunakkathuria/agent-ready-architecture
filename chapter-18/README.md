@@ -200,7 +200,7 @@ Chapter 19 asks how agents can design and build a product that does not exist ye
 
 [← Previous](../chapter-17/) · [Contents](../README.md) · [Next →](../part-3/)
 
-**[Buy the book as a PDF or EPUB on Leanpub](https://leanpub.com/agent-ready-architecture)**
+**[Buy the book as a PDF or EPUB on Leanpub](https://leanpub.com/agent-ready-architecture)**. The [paperback](https://www.amazon.com/dp/B0HXFSWSWS) and the [Kindle edition](https://www.amazon.com/dp/B0HXFZ4DN3) are on Amazon.
 
 [^1]: Jerome H. Saltzer and Michael D. Schroeder, ["The Protection of Information in Computer Systems"](https://www.cs.virginia.edu/~evans/cs551/saltzer/), 1975, section "Design Principles", the principle of least privilege.
 

@@ -97,7 +97,7 @@ Chapter 18 asks why security and compliance are non-negotiable when agents build
 
 [← Previous](../chapter-16/) · [Contents](../README.md) · [Next →](../chapter-18/)
 
-**[Buy the book as a PDF or EPUB on Leanpub](https://leanpub.com/agent-ready-architecture)**
+**[Buy the book as a PDF or EPUB on Leanpub](https://leanpub.com/agent-ready-architecture)**. The [paperback](https://www.amazon.com/dp/B0HXFSWSWS) and the [Kindle edition](https://www.amazon.com/dp/B0HXFZ4DN3) are on Amazon.
 
 [^1]: Charles Babbage, [*On the Economy of Machinery and Manufactures*](https://archive.org/details/oneconomyofmac00babb), 1832, chapter 8, "Registering Operations".
 

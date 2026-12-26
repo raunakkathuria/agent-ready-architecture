@@ -28,4 +28,4 @@ LEGO® and the brick configuration are trademarks of the LEGO Group, which does 
 
 [← Previous](../dedication/) · [Contents](../README.md) · [Next →](../introduction/)
 
-**[Buy the book as a PDF or EPUB on Leanpub](https://leanpub.com/agent-ready-architecture)**
+**[Buy the book as a PDF or EPUB on Leanpub](https://leanpub.com/agent-ready-architecture)**. The [paperback](https://www.amazon.com/dp/B0HXFSWSWS) and the [Kindle edition](https://www.amazon.com/dp/B0HXFZ4DN3) are on Amazon.

@@ -92,7 +92,7 @@ Chapter 14 asks who checks that the code does what the spec delta says, and why 
 
 [← Previous](../chapter-12/) · [Contents](../README.md) · [Next →](../chapter-14/)
 
-**[Buy the book as a PDF or EPUB on Leanpub](https://leanpub.com/agent-ready-architecture)**
+**[Buy the book as a PDF or EPUB on Leanpub](https://leanpub.com/agent-ready-architecture)**. The [paperback](https://www.amazon.com/dp/B0HXFSWSWS) and the [Kindle edition](https://www.amazon.com/dp/B0HXFZ4DN3) are on Amazon.
 
 [^1]: Adam Smith, [*An Inquiry into the Nature and Causes of the Wealth of Nations*](https://archive.org/details/aninquiryintothe03300gut), 1776, book 1, chapter 1.
 

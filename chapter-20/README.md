@@ -130,6 +130,6 @@ Keep building, and start with one question for your own product: which part will
 
 [← Previous](../chapter-19/) · [Contents](../README.md) · [Next →](../acknowledgments/)
 
-**[Buy the book as a PDF or EPUB on Leanpub](https://leanpub.com/agent-ready-architecture)**
+**[Buy the book as a PDF or EPUB on Leanpub](https://leanpub.com/agent-ready-architecture)**. The [paperback](https://www.amazon.com/dp/B0HXFSWSWS) and the [Kindle edition](https://www.amazon.com/dp/B0HXFZ4DN3) are on Amazon.
 
 [^1]: Alan Kay said this at a meeting at Xerox PARC in 1971, as he later recalled. Quote Investigator traces it in ["We Cannot Predict the Future, But We Can Invent It"](https://quoteinvestigator.com/2012/09/27/invent-the-future/).

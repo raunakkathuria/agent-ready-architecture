@@ -26,4 +26,4 @@ Chapter 8 starts where every change starts: how does a request become a released
 
 [← Previous](../chapter-7/) · [Contents](../README.md) · [Next →](../chapter-8/)
 
-**[Buy the book as a PDF or EPUB on Leanpub](https://leanpub.com/agent-ready-architecture)**
+**[Buy the book as a PDF or EPUB on Leanpub](https://leanpub.com/agent-ready-architecture)**. The [paperback](https://www.amazon.com/dp/B0HXFSWSWS) and the [Kindle edition](https://www.amazon.com/dp/B0HXFZ4DN3) are on Amazon.

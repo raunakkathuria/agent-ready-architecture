@@ -89,7 +89,7 @@ V2 took a sixteen-month rebuild and a war room. You do not need either one to st
 
 [← Previous](../preface/) · [Contents](../README.md) · [Next →](../part-1/)
 
-**[Buy the book as a PDF or EPUB on Leanpub](https://leanpub.com/agent-ready-architecture)**
+**[Buy the book as a PDF or EPUB on Leanpub](https://leanpub.com/agent-ready-architecture)**. The [paperback](https://www.amazon.com/dp/B0HXFSWSWS) and the [Kindle edition](https://www.amazon.com/dp/B0HXFZ4DN3) are on Amazon.
 
 [^1]: Augusto Marietti, ["The API Mandate: How a mythical memo from Jeff Bezos changed software forever"](https://konghq.com/blog/enterprise/api-mandate), Kong, 2022. Kong quotes the rule from Steve Yegge's account of 2011, not from the memo itself.
 

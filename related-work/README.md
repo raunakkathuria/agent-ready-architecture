@@ -42,7 +42,7 @@ The book has two cases where a whole spec comes first. A product with no spec ge
 
 [← Previous](../ten-questions/) · [Contents](../README.md) · [Next →](../glossary/)
 
-**[Buy the book as a PDF or EPUB on Leanpub](https://leanpub.com/agent-ready-architecture)**
+**[Buy the book as a PDF or EPUB on Leanpub](https://leanpub.com/agent-ready-architecture)**. The [paperback](https://www.amazon.com/dp/B0HXFSWSWS) and the [Kindle edition](https://www.amazon.com/dp/B0HXFZ4DN3) are on Amazon.
 
 [^1]: [Spec Kit](https://github.com/github/spec-kit), GitHub's toolkit for spec-driven development. Its page says: "Define what to build and why, then turn the specification into a plan, tasks, and working code."
 

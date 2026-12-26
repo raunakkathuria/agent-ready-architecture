@@ -15,4 +15,4 @@ Chapter 19 starts with the first problem: how do agents build a whole new produc
 
 [← Previous](../chapter-18/) · [Contents](../README.md) · [Next →](../chapter-19/)
 
-**[Buy the book as a PDF or EPUB on Leanpub](https://leanpub.com/agent-ready-architecture)**
+**[Buy the book as a PDF or EPUB on Leanpub](https://leanpub.com/agent-ready-architecture)**. The [paperback](https://www.amazon.com/dp/B0HXFSWSWS) and the [Kindle edition](https://www.amazon.com/dp/B0HXFZ4DN3) are on Amazon.

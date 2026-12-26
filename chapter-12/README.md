@@ -109,7 +109,7 @@ Chapter 13 asks which agents work on the line, and what each one may and may not
 
 [← Previous](../chapter-11/) · [Contents](../README.md) · [Next →](../chapter-13/)
 
-**[Buy the book as a PDF or EPUB on Leanpub](https://leanpub.com/agent-ready-architecture)**
+**[Buy the book as a PDF or EPUB on Leanpub](https://leanpub.com/agent-ready-architecture)**. The [paperback](https://www.amazon.com/dp/B0HXFSWSWS) and the [Kindle edition](https://www.amazon.com/dp/B0HXFZ4DN3) are on Amazon.
 
 [^1]: Alfred North Whitehead, [*An Introduction to Mathematics*](https://archive.org/details/introductiontoma00whitiala), 1911, chapter 5, "The Symbolism of Mathematics".
 

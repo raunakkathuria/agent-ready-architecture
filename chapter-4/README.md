@@ -129,7 +129,7 @@ Chapter 5 asks how to enforce the API mandate: the rule that the parts of a syst
 
 [← Previous](../chapter-3/) · [Contents](../README.md) · [Next →](../chapter-5/)
 
-**[Buy the book as a PDF or EPUB on Leanpub](https://leanpub.com/agent-ready-architecture)**
+**[Buy the book as a PDF or EPUB on Leanpub](https://leanpub.com/agent-ready-architecture)**. The [paperback](https://www.amazon.com/dp/B0HXFSWSWS) and the [Kindle edition](https://www.amazon.com/dp/B0HXFZ4DN3) are on Amazon.
 
 [^1]: Werner Vogels, ["10 Lessons from 10 Years of Amazon Web Services"](https://www.allthingsdistributed.com/2016/03/10-lessons-from-10-years-of-aws.html), All Things Distributed, 2016. The quote is from lesson 5, "APIs are forever".
 
