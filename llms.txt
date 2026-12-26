@@ -2,7 +2,7 @@
 
 > A free book on agentic engineering: how to build systems that AI agents can change safely, while people decide what to build and what to release. It covers the software factory, API-first architecture, spec-driven development, independent verification, one-shot product development, and why vibe coding does not scale.
 
-By Raunak Kathuria. The whole book is free to read here, and free to quote with credit under CC BY-NC-ND 4.0. The PDF and EPUB, with free updates, are on Leanpub: https://leanpub.com/agent-ready-architecture
+By Raunak Kathuria. The whole book is free to read here, and free to quote with credit under CC BY-NC-ND 4.0. The PDF and EPUB, with free updates, are on Leanpub: https://leanpub.com/agent-ready-architecture The paperback is on Amazon: https://www.amazon.com/dp/B0HXFSWSWS The Kindle edition is on Amazon: https://www.amazon.com/dp/B0HXFZ4DN3
 
 Each chapter opens with a short answer of three to five sentences. The glossary explains the main terms that the book uses. The page "Ten questions show where you stand" lets a team check how ready one product is for AI agents.
 
